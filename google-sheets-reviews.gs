@@ -85,7 +85,7 @@ function doGet(e) {
     }));
   const payload = JSON.stringify({ reviews: reviews });
   const callback = e && e.parameter && e.parameter.callback;
-  if (callback && /^[A-Za-z_$][0-9A-Za-z_$\\.]*$/.test(callback)) {
+  if (callback && /^[A-Za-z_$][0-9A-Za-z_$\.]*$/.test(callback)) {
     return ContentService.createTextOutput(callback + '(' + payload + ');')
       .setMimeType(ContentService.MimeType.JAVASCRIPT);
   }
@@ -110,7 +110,7 @@ function saveBooking_(params) {
   const preferredLocation = cleanCell_(params['Preferred Location or City'] || params.preferredLocation, 160);
   const details = cleanCell_(params['Session Details'] || params.details, 2000);
 
-  if (!name || !email || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) ||
+  if (!name || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
       !shootType || !packageName || !sessionLocation) {
     throw new Error('Please complete the required booking fields.');
   }
@@ -152,8 +152,8 @@ function saveBooking_(params) {
 
   let notificationStatus = 'SENT';
   const amountText = total === '' ? 'Custom event quote required' :
-    'Package total: $' + total.toFixed(2) + '\\n50% deposit: $' + deposit.toFixed(2) +
-    '\\nRemaining balance: $' + balance.toFixed(2);
+    'Package total: $' + total.toFixed(2) + '\n50% deposit: $' + deposit.toFixed(2) +
+    '\nRemaining balance: $' + balance.toFixed(2);
   const body = [
     'A new NFMS Photography booking request was submitted.',
     '',
@@ -174,7 +174,7 @@ function saveBooking_(params) {
     '',
     'Initial status: NEW REQUEST',
     'Review availability before sending a Square payment link.'
-  ].join('\\n');
+  ].join('\n');
   try {
     MailApp.sendEmail({
       to: OWNER_EMAIL,
