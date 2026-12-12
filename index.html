@@ -40,6 +40,12 @@
     .cta{background:linear-gradient(rgba(0,0,0,.82),rgba(0,0,0,.9)),radial-gradient(ellipse at center,#241d11,#090909 72%);text-align:center}
     .cta h2{font-size:clamp(40px,6vw,64px);margin:12px 0}.cta p{color:var(--muted)}
     footer{padding:36px 0;border-top:1px solid #ffffff20;text-align:center;color:var(--muted);font-size:12px}footer .brand{display:block;margin-bottom:10px}
+    .music-player{position:fixed;z-index:900;left:16px;right:16px;bottom:14px;max-width:620px;margin:auto;display:flex;align-items:center;gap:14px;padding:12px 16px;background:rgba(15,15,15,.96);border:1px solid #8e713c;box-shadow:0 8px 30px #0009;backdrop-filter:blur(12px)}
+    .music-meta{min-width:0;flex:1}.music-kicker{display:block;color:var(--gold);font-size:9px;letter-spacing:2px;text-transform:uppercase}.music-title{display:block;color:var(--cream);font-family:Georgia,serif;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.music-artist{display:block;color:var(--muted);font-size:11px}
+    .music-player audio{width:min(240px,48%);height:34px;accent-color:var(--gold)}.music-note{display:none;color:var(--muted);font-size:10px}
+    body{padding-bottom:90px}
+    @media(max-width:520px){.music-player{left:8px;right:8px;bottom:8px;padding:9px 11px;gap:9px}.music-title{font-size:13px}.music-player audio{width:48%;height:32px}.music-kicker{font-size:8px}.music-artist{font-size:10px}}
+
     @media(max-width:800px){.navlinks{gap:12px;font-size:9px}.services-grid{grid-template-columns:repeat(2,1fr)}.intro-grid{grid-template-columns:1fr;gap:32px}.steps{grid-template-columns:1fr;gap:25px}.gallery{grid-template-columns:repeat(2,1fr)}.hero{min-height:700px}}
     @media(max-width:520px){.wrap{width:min(100% - 32px,1160px)}.topbar{padding:17px 0}.brand{font-size:15px}.navlinks a:nth-child(2){display:none}.hero{background-position:58% center}.hero p{font-size:14px}section{padding:76px 0}.services-grid{gap:8px}.service{min-height:105px;padding:20px 13px}.service h3{font-size:18px}.category-head h3{font-size:23px}.category-head span{font-size:9px}.gallery{gap:8px}}
   </style>
@@ -95,10 +101,30 @@
   <div class="actions" style="justify-content:center"><a class="btn primary" href="mailto:nfms.entertainment@gmail.com?subject=Photography%20Booking%20Inquiry">Email Me About Your Session</a><a class="btn" href="https://www.instagram.com/nfms.photography/" target="_blank" rel="noopener">Instagram @nfms.photography</a></div>
 </div></section>
 </main>
+<div class="music-player" aria-label="NFMS music player">
+  <div class="music-meta">
+    <span class="music-kicker">Now playing</span>
+    <span class="music-title" id="music-title">Do Ya Thing</span>
+    <span class="music-artist" id="music-artist">NFMS ky</span>
+    <span class="music-note" id="music-note">Add your MP3 to assets/music to enable playback.</span>
+  </div>
+  <audio id="site-audio" controls preload="none">
+    <source src="assets/music/NFMS-ky-Do-Ya-Thing.mp3" type="audio/mpeg">
+    Your browser does not support audio playback.
+  </audio>
+</div>
 <footer><div class="wrap"><span class="brand">NFMS PHOTOGRAPHY</span>© <span id="year"></span> NFMS Photography. All Rights Reserved.</div></footer>
 
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
+const siteAudio = document.getElementById('site-audio');
+const musicNote = document.getElementById('music-note');
+siteAudio.addEventListener('error', () => {
+  musicNote.style.display = 'block';
+  musicNote.textContent = 'Upload assets/music/NFMS-ky-Do-Ya-Thing.mp3 to enable playback.';
+});
+siteAudio.addEventListener('canplay', () => { musicNote.style.display = 'none'; });
+
 
 /*
   Portfolio photos use numbered filenames inside their matching assets folder.
@@ -108,12 +134,12 @@ document.getElementById('year').textContent = new Date().getFullYear();
 */
 const galleries = [
   {title:'Portraits', folder:'portraits', prefixes:['portrait','portraits']},
+  {title:'Fashion / Modeling', folder:'fashion-modeling', prefixes:['fashion','modeling','fashion-modeling']},
+  {title:'Weddings', folder:'weddings', prefixes:['wedding','weddings']},
+  {title:'Graduations', folder:'graduations', prefixes:['graduation','graduations','grad']},
   {title:'Events', folder:'events', prefixes:['event','events']},
   {title:'Birthdays & Celebrations', folder:'celebrations', prefixes:['celebration','celebrations','birthday']},
   {title:'Lifestyle', folder:'lifestyle', prefixes:['lifestyle']},
-  {title:'Weddings', folder:'weddings', prefixes:['wedding','weddings']},
-  {title:'Graduations', folder:'graduations', prefixes:['graduation','graduations','grad']},
-  {title:'Fashion / Modeling', folder:'fashion-modeling', prefixes:['fashion','modeling','fashion-modeling']},
   {title:'Business / Branding', folder:'business-branding', prefixes:['business','branding','business-branding']}
 ];
 const root = document.getElementById('portfolio-galleries');
