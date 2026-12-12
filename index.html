@@ -294,9 +294,9 @@ function updateDepositEstimate() {
   if (atPhotographer) price *= 0.8;
   const retainer = price * 0.5;
   const balance = price - retainer;
-  depositEstimate.innerHTML = '<strong>Estimated package total:  + price.toFixed(2) +
-    ' · 50% booking retainer:  + retainer.toFixed(2) +
-    ' · Remaining balance:  + balance.toFixed(2) +
+  depositEstimate.innerHTML = '<strong>Estimated package total: $' + price.toFixed(2) +
+    ' · 50% booking retainer: $' + retainer.toFixed(2) +
+    ' · Remaining balance: $' + balance.toFixed(2) +
     '</strong><br>Additional locations, services, and applicable travel fees are separate. Final amounts will be confirmed with you.';
 }
 packageChoice.addEventListener('change', updateDepositEstimate);
@@ -304,11 +304,41 @@ locationChoice.addEventListener('change', updateDepositEstimate);
 
 const siteAudio = document.getElementById('site-audio');
 const musicNote = document.getElementById('music-note');
+const musicTitle = document.getElementById('music-title');
+const musicArtist = document.getElementById('music-artist');
+const musicTracks = [
+  {title:'Do Ya Thing', file:'NFMS-ky-Do-Ya-Thing.mp3'},
+  {title:'Dream Girl', file:'NFMS-ky-Dream-Girl.mp3'},
+  {title:'Enough Is Enough', file:'NFMS-ky-Enough-Is-Enough.mp3'},
+  {title:'Greatness', file:'NFMS-ky-Greatness.mp3'},
+  {title:'In My Zone', file:'NFMS-ky-In-My-Zone.mp3'},
+  {title:'In The Way', file:'NFMS-ky-In-The-Way.mp3'},
+  {title:'Sunset', file:'NFMS-ky-Sunset.mp3'}
+];
+let remainingTracks = [];
+function playRandomTrack() {
+  if (!remainingTracks.length) remainingTracks = musicTracks.map((_, index) => index);
+  const pick = Math.floor(Math.random() * remainingTracks.length);
+  const track = musicTracks[remainingTracks.splice(pick, 1)[0]];
+  siteAudio.src = 'assets/music/' + track.file;
+  musicTitle.textContent = track.title;
+  musicArtist.textContent = 'NFMS ky';
+  siteAudio.load();
+  const playAttempt = siteAudio.play();
+  if (playAttempt && typeof playAttempt.catch === 'function') {
+    playAttempt.catch(() => {
+      musicNote.style.display = 'block';
+      musicNote.textContent = 'Press play to hear a randomly selected NFMS track.';
+    });
+  }
+}
 siteAudio.addEventListener('error', () => {
   musicNote.style.display = 'block';
-  musicNote.textContent = 'Upload assets/music/NFMS-ky-Do-Ya-Thing.mp3 to enable playback.';
+  musicNote.textContent = 'The selected track could not be loaded. Please try another track.';
 });
 siteAudio.addEventListener('canplay', () => { musicNote.style.display = 'none'; });
+siteAudio.addEventListener('ended', playRandomTrack);
+playRandomTrack();
 
 const galleries = [
   {title:'Portraits', folder:'portraits', prefixes:['portrait','portraits']},
