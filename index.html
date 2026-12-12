@@ -76,9 +76,9 @@
     footer{padding:36px 0;border-top:1px solid #ffffff20;text-align:center;color:var(--muted);font-size:12px}footer .brand{display:block;margin-bottom:10px}
     .music-player{position:fixed;z-index:900;left:16px;right:16px;bottom:14px;max-width:620px;margin:auto;display:flex;align-items:center;gap:14px;padding:12px 16px;background:rgba(15,15,15,.96);border:1px solid #8e713c;box-shadow:0 8px 30px #0009;backdrop-filter:blur(12px)}
     .music-meta{min-width:0;flex:1}.music-kicker{display:block;color:var(--gold);font-size:9px;letter-spacing:2px;text-transform:uppercase}.music-title{display:block;color:var(--cream);font-family:Georgia,serif;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.music-artist{display:block;color:var(--muted);font-size:11px}
-    .music-player audio{width:min(240px,48%);height:34px;accent-color:var(--gold)}.music-note{display:none;color:var(--muted);font-size:10px}
+    .music-controls{display:flex;align-items:center;gap:8px;flex-shrink:0}.music-control{border:1px solid #8e713c;background:#17130c;color:var(--gold-light);padding:9px 13px;font:10px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer}.music-control:hover{background:#2a2112}.music-note{display:none;color:var(--muted);font-size:10px}
     body{padding-bottom:90px}
-    @media(max-width:520px){.music-player{left:8px;right:8px;bottom:8px;padding:9px 11px;gap:9px}.music-title{font-size:13px}.music-player audio{width:48%;height:32px}.music-kicker{font-size:8px}.music-artist{font-size:10px}}
+    @media(max-width:520px){.music-player{left:8px;right:8px;bottom:8px;padding:9px 11px;gap:9px}.music-title{font-size:13px}.music-controls{gap:5px}.music-control{padding:8px 9px;font-size:9px}.music-kicker{font-size:8px}.music-artist{font-size:10px}}
 
     @media(max-width:800px){.navlinks{gap:12px;font-size:9px}.services-grid{grid-template-columns:repeat(2,1fr)}.intro-grid{grid-template-columns:1fr;gap:32px}.steps{grid-template-columns:1fr;gap:25px}.gallery{grid-template-columns:repeat(2,1fr)}.hero{min-height:700px}}
     @media(max-width:520px){.wrap{width:min(100% - 32px,1160px)}.topbar{padding:14px 0}.nav{align-items:center;flex-wrap:wrap;gap:8px}.brand{font-size:15px}.navlinks{width:100%;max-width:none;justify-content:center;flex-wrap:wrap;gap:8px 14px;font-size:9px}.navlinks a:nth-child(2){display:inline}.hero{background-position:58% center}.hero p{font-size:14px}section{padding:76px 0}.services-grid{gap:8px}.service{min-height:105px;padding:20px 13px}.service h3{font-size:18px}.category-head h3{font-size:23px}.category-head span{font-size:9px}.gallery{gap:8px}}
@@ -142,7 +142,7 @@
     <article class="package"><h3>Full Session</h3><div class="package-price">$200</div><ul><li>2-hour session</li><li>40 professionally edited photos</li><li>Up to 2 locations</li><li>Up to 4 looks</li></ul></article>
     <article class="package"><h3>Event Coverage</h3><div class="package-price">Inquire</div><ul><li>50+ professionally edited photos</li><li>Coverage time and pricing customized</li><li>Locations and looks vary by event</li><li>Custom quote based on your needs</li></ul></article>
   </div>
-  <div class="discount-note"><strong>Save 20% At The Photographer's Location</strong><p>Available on standard session packages only. Discount does not apply to event coverage, additional services, additional locations, or travel fees.</p><p><b>Discounted package prices:</b> Quick $40 · Basic $60 · Standard $80 · Premium $120 · Full $160</p></div>
+  <div class="discount-note"><strong>Save 20% At The Photographer's Location</strong><p>Available on standard session packages only. Discount does not apply to event coverage, additional services, additional locations, or travel fees.</p></div>
   <div class="policy-grid">
     <article class="policy-card"><h3>Location Policy</h3><div class="policy-copy"><p>Sessions may take place at the photographer's location or at a mutually agreed-upon location. Additional locations are $25 each. Travel time between locations is included in your scheduled session time. Additional travel fees may apply outside the standard service area.</p></div></article>
     <article class="policy-card"><h3>Outfits &amp; Looks</h3><div class="policy-copy"><p>A look means a complete outfit or style change. Outfit changes count toward your scheduled session time. Please arrive prepared with outfits, accessories, and anything you'd like included. Additional looks may be possible depending on the package and remaining time.</p></div></article>
@@ -194,29 +194,7 @@
   </div>
 </div></section>
 
-<section class="collab" id="collaborate"><div class="wrap booking-layout">
-  <div class="booking-copy"><div class="eyebrow">New Faces. Fresh Perspectives.</div><h2 style="font-size:clamp(38px,5vw,56px);line-height:1.1">Let's Create<br><span style="color:var(--gold-light);font-style:italic">Together.</span></h2>
-    <p>Are you a new model, an aspiring model, or someone interested in building a portfolio? NFMS Photography welcomes collaboration inquiries from creatives who are excited to develop concepts, create strong images, and bring fresh ideas to life.</p>
-    <p>Tell me a little about yourself, your experience, and the kind of work you want to create. Collaboration details, expectations, image usage, and any compensation or trade arrangements will be discussed and agreed upon before a shoot is confirmed.</p>
-  </div>
-  <form class="booking-form" action="https://formsubmit.co/nfms.entertainment@gmail.com" method="POST">
-    <input type="hidden" name="_subject" value="New NFMS Photography Model Collaboration Inquiry">
-    <input type="hidden" name="_template" value="table">
-    <input type="hidden" name="_captcha" value="true">
-    <div class="form-grid">
-      <div class="form-field"><label for="model-name">Your Name *</label><input id="model-name" name="Name" type="text" autocomplete="name" required></div>
-      <div class="form-field"><label for="model-email">Email Address *</label><input id="model-email" name="Email" type="email" autocomplete="email" required></div>
-      <div class="form-field"><label for="model-social">Instagram / Social Handle</label><input id="model-social" name="Social Handle" type="text" placeholder="@yourhandle"></div>
-      <div class="form-field"><label for="model-experience">Modeling Experience</label><select id="model-experience" name="Modeling Experience"><option value="">Choose one</option><option>New to modeling</option><option>Aspiring model / building a portfolio</option><option>Some experience</option><option>Experienced model</option><option>Other creative / interested in a concept</option></select></div>
-      <div class="form-field full"><label for="model-portfolio">Portfolio or Social Link</label><input id="model-portfolio" name="Portfolio or Social Link" type="url" placeholder="https://"></div>
-      <div class="form-field"><label for="model-location">Your City / Area</label><input id="model-location" name="City / Area" type="text" autocomplete="address-level2"></div>
-      <div class="form-field"><label for="model-availability">Availability</label><input id="model-availability" name="Availability" type="text" placeholder="Weekdays, weekends, flexible..."></div>
-      <div class="form-field full"><label for="model-vision">Tell Me About Your Vision *</label><textarea id="model-vision" name="Collaboration Vision" required placeholder="What styles, concepts, or types of photos are you interested in creating?"></textarea></div>
-    </div>
-    <button class="btn primary form-submit" type="submit">Send Collaboration Inquiry</button>
-    <p class="form-disclaimer">This form is an inquiry, not a confirmed booking or promise of paid work. Details and expectations will be discussed before any collaboration is agreed upon.</p>
-  </form>
-</div></section>
+
 
 <section class="booking" id="booking"><div class="wrap booking-layout">
   <div class="booking-copy"><div class="eyebrow">Let's Plan Your Session</div><h2 style="font-size:clamp(38px,5vw,56px);line-height:1.1">Ready When<br><span style="color:var(--gold-light);font-style:italic">You Are.</span></h2>
@@ -245,6 +223,30 @@
   </form>
 </div></section>
 
+<section class="collab" id="collaborate"><div class="wrap booking-layout">
+  <div class="booking-copy"><div class="eyebrow">New Faces. Fresh Perspectives.</div><h2 style="font-size:clamp(38px,5vw,56px);line-height:1.1">Let's Create<br><span style="color:var(--gold-light);font-style:italic">Together.</span></h2>
+    <p>Are you a new model, an aspiring model, or someone interested in building a portfolio? NFMS Photography welcomes collaboration inquiries from creatives who are excited to develop concepts, create strong images, and bring fresh ideas to life.</p>
+    <p>Tell me a little about yourself, your experience, and the kind of work you want to create. Collaboration details, expectations, image usage, and any compensation or trade arrangements will be discussed and agreed upon before a shoot is confirmed.</p>
+  </div>
+  <form class="booking-form" action="https://formsubmit.co/nfms.entertainment@gmail.com" method="POST">
+    <input type="hidden" name="_subject" value="New NFMS Photography Model Collaboration Inquiry">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_captcha" value="true">
+    <div class="form-grid">
+      <div class="form-field"><label for="model-name">Your Name *</label><input id="model-name" name="Name" type="text" autocomplete="name" required></div>
+      <div class="form-field"><label for="model-email">Email Address *</label><input id="model-email" name="Email" type="email" autocomplete="email" required></div>
+      <div class="form-field"><label for="model-social">Instagram / Social Handle</label><input id="model-social" name="Social Handle" type="text" placeholder="@yourhandle"></div>
+      <div class="form-field"><label for="model-experience">Modeling Experience</label><select id="model-experience" name="Modeling Experience"><option value="">Choose one</option><option>New to modeling</option><option>Aspiring model / building a portfolio</option><option>Some experience</option><option>Experienced model</option><option>Other creative / interested in a concept</option></select></div>
+      <div class="form-field full"><label for="model-portfolio">Portfolio or Social Link</label><input id="model-portfolio" name="Portfolio or Social Link" type="url" placeholder="https://"></div>
+      <div class="form-field"><label for="model-location">Your City / Area</label><input id="model-location" name="City / Area" type="text" autocomplete="address-level2"></div>
+      <div class="form-field"><label for="model-availability">Availability</label><input id="model-availability" name="Availability" type="text" placeholder="Weekdays, weekends, flexible..."></div>
+      <div class="form-field full"><label for="model-vision">Tell Me About Your Vision *</label><textarea id="model-vision" name="Collaboration Vision" required placeholder="What styles, concepts, or types of photos are you interested in creating?"></textarea></div>
+    </div>
+    <button class="btn primary form-submit" type="submit">Send Collaboration Inquiry</button>
+    <p class="form-disclaimer">This form is an inquiry, not a confirmed booking or promise of paid work. Details and expectations will be discussed before any collaboration is agreed upon.</p>
+  </form>
+</div></section>
+
 <section class="cta" id="contact"><div class="wrap">
   <div class="eyebrow">Let's Create Something Lasting</div><h2>Your Moment.<br><span style="color:var(--gold-light);font-style:italic">My Perspective.</span></h2>
   <p>Based in Virginia · Serving Virginia, the DMV &amp; surrounding areas · Custom quotes available</p>
@@ -253,15 +255,16 @@
 </main>
 <div class="music-player" aria-label="NFMS music player">
   <div class="music-meta">
-    <span class="music-kicker">Now playing</span>
+    <span class="music-kicker">NFMS Radio · Now Playing</span>
     <span class="music-title" id="music-title">Do Ya Thing</span>
     <span class="music-artist" id="music-artist">NFMS ky</span>
-    <span class="music-note" id="music-note">Add your MP3 to assets/music to enable playback.</span>
+    <span class="music-note" id="music-note" aria-live="polite">Starting music…</span>
   </div>
-  <audio id="site-audio" controls preload="none">
-    <source src="assets/music/NFMS-ky-Do-Ya-Thing.mp3" type="audio/mpeg">
-    Your browser does not support audio playback.
-  </audio>
+  <div class="music-controls">
+    <button class="music-control" id="music-play" type="button" aria-label="Play music">Play</button>
+    <button class="music-control" id="music-shuffle" type="button" aria-label="Shuffle to another song">Shuffle</button>
+  </div>
+  <audio id="site-audio" preload="none" playsinline></audio>
 </div>
 <footer><div class="wrap"><span class="brand">NFMS PHOTOGRAPHY</span>© <span id="year"></span> NFMS Photography. All Rights Reserved.</div></footer>
 
@@ -306,6 +309,8 @@ const siteAudio = document.getElementById('site-audio');
 const musicNote = document.getElementById('music-note');
 const musicTitle = document.getElementById('music-title');
 const musicArtist = document.getElementById('music-artist');
+const musicPlay = document.getElementById('music-play');
+const musicShuffle = document.getElementById('music-shuffle');
 const musicTracks = [
   {title:'Do Ya Thing', file:'NFMS-ky-Do-Ya-Thing.mp3'},
   {title:'Dream Girl', file:'NFMS-ky-Dream-Girl.mp3'},
@@ -316,29 +321,68 @@ const musicTracks = [
   {title:'Sunset', file:'NFMS-ky-Sunset.mp3'}
 ];
 let remainingTracks = [];
-function playRandomTrack() {
-  if (!remainingTracks.length) remainingTracks = musicTracks.map((_, index) => index);
+let currentTrack = null;
+function chooseRandomTrack() {
+  if (!remainingTracks.length) {
+    remainingTracks = musicTracks.map((_, index) => index);
+    if (currentTrack !== null && remainingTracks.length > 1) {
+      remainingTracks = remainingTracks.filter(index => index !== currentTrack);
+    }
+  }
   const pick = Math.floor(Math.random() * remainingTracks.length);
-  const track = musicTracks[remainingTracks.splice(pick, 1)[0]];
+  currentTrack = remainingTracks.splice(pick, 1)[0];
+  const track = musicTracks[currentTrack];
   siteAudio.src = 'assets/music/' + track.file;
   musicTitle.textContent = track.title;
   musicArtist.textContent = 'NFMS ky';
   siteAudio.load();
-  const playAttempt = siteAudio.play();
-  if (playAttempt && typeof playAttempt.catch === 'function') {
-    playAttempt.catch(() => {
-      musicNote.style.display = 'block';
-      musicNote.textContent = 'Press play to hear a randomly selected NFMS track.';
-    });
+}
+async function startMusic() {
+  try {
+    if (!siteAudio.src) chooseRandomTrack();
+    await siteAudio.play();
+    musicPlay.textContent = 'Pause';
+    musicPlay.setAttribute('aria-label','Pause music');
+    musicNote.style.display = 'none';
+  } catch (error) {
+    musicPlay.textContent = 'Play';
+    musicPlay.setAttribute('aria-label','Play music');
+    musicNote.style.display = 'block';
+    musicNote.textContent = 'Your browser may block automatic sound. Press Play to listen.';
   }
 }
+function shuffleMusic() {
+  chooseRandomTrack();
+  startMusic();
+}
+musicPlay.addEventListener('click', () => {
+  if (siteAudio.paused) startMusic();
+  else {
+    siteAudio.pause();
+    musicPlay.textContent = 'Play';
+    musicPlay.setAttribute('aria-label','Play music');
+  }
+});
+musicShuffle.addEventListener('click', shuffleMusic);
 siteAudio.addEventListener('error', () => {
   musicNote.style.display = 'block';
-  musicNote.textContent = 'The selected track could not be loaded. Please try another track.';
+  musicNote.textContent = 'This track could not be loaded. Please check that the music files are uploaded.';
 });
-siteAudio.addEventListener('canplay', () => { musicNote.style.display = 'none'; });
-siteAudio.addEventListener('ended', playRandomTrack);
-playRandomTrack();
+siteAudio.addEventListener('ended', () => {
+  chooseRandomTrack();
+  startMusic();
+});
+siteAudio.addEventListener('play', () => {
+  musicPlay.textContent = 'Pause';
+  musicPlay.setAttribute('aria-label','Pause music');
+});
+siteAudio.addEventListener('pause', () => {
+  musicPlay.textContent = 'Play';
+  musicPlay.setAttribute('aria-label','Play music');
+});
+document.querySelector('.music-player').addEventListener('contextmenu', event => event.preventDefault());
+chooseRandomTrack();
+startMusic();
 
 const galleries = [
   {title:'Portraits', folder:'portraits', prefixes:['portrait','portraits']},
