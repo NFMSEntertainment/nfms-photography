@@ -21,6 +21,22 @@
     .btn.primary{background:var(--gold);color:#111}.btn:hover{background:var(--gold-light);color:#111;border-color:var(--gold-light)}
     section{padding:105px 0}.section-head{text-align:center;max-width:700px;margin:0 auto 48px}.section-head h2{font-size:clamp(36px,5vw,56px);margin:12px 0}.section-head p{color:var(--muted)}
     .goldline{width:54px;height:1px;background:var(--gold);margin:22px auto}
+    .section-head h2{line-height:1.12;text-wrap:balance}
+    .experience-title{font-size:clamp(38px,6vw,62px)!important;line-height:1.06!important;letter-spacing:-.6px}
+    .experience-title span{display:inline-block;color:var(--gold-light);font-style:italic;margin-top:5px}
+    .steps{align-items:stretch}.step{padding:22px 18px 0 0}
+    .review-layout{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;text-align:left}
+    .review-form{background:#111;border:1px solid #ffffff25;padding:26px}
+    .review-form h3,.review-list h3{font:26px Georgia,serif;color:var(--gold-light);margin:0 0 16px}
+    .review-form .form-field{margin-bottom:14px}
+    .review-form button{width:100%;cursor:pointer}
+    .review-status{font-size:12px;color:var(--gold-light);margin:12px 0 0;min-height:20px}
+    .review-list{display:grid;gap:12px}
+    .review-card{padding:18px 20px;background:#111;border:1px solid #ffffff20}
+    .review-card .review-stars{color:var(--gold-light);letter-spacing:3px}
+    .review-card p{color:var(--muted);margin:9px 0}
+    .review-card strong{font-size:12px;color:var(--cream);letter-spacing:1px}
+    .review-empty{color:var(--muted);font-size:14px;padding:20px;border:1px dashed #ffffff30}
     .intro{background:#0e0e0e}.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}.intro h2{font-size:clamp(38px,5vw,58px);line-height:1.1;margin:14px 0}.intro p{color:var(--muted)}
     .intro-mark{border:1px solid #8e713c;padding:45px;text-align:center;min-height:300px;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(ellipse at center,#201a10,#0b0b0b 70%)}
     .intro-mark strong{font-family:Georgia,serif;font-size:clamp(38px,6vw,68px);font-weight:400;color:var(--gold-light);letter-spacing:5px}.intro-mark span{font-size:10px;letter-spacing:4px;color:var(--muted);text-transform:uppercase}
@@ -97,14 +113,14 @@
     .faq-item[open] summary:after{content:'−'}
     .faq-item p{max-width:800px;margin:0;padding:0 36px 22px 0;color:var(--muted);font-size:14px}
     .collab{background:#0e0e0e}
-    @media(max-width:520px){.review-feature{padding:30px 18px}.faq-item summary{font-size:18px;padding:18px 34px 18px 0}.faq-item summary:after{top:13px}}
+    @media(max-width:800px){.review-layout{grid-template-columns:1fr}}\n    @media(max-width:520px){.review-form{padding:20px 16px}.experience-title{font-size:clamp(34px,9vw,46px)!important}.faq-item summary{font-size:18px;padding:18px 34px 18px 0}.faq-item summary:after{top:13px}}
 
   </style>
 </head>
 <body>
 <header class="topbar"><div class="wrap nav">
   <a class="brand" href="#home">NFMS PHOTOGRAPHY</a>
-  <nav class="navlinks"><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#portfolio">Portfolio</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a><a href="#collaborate">Collaborate</a><a href="#booking">Book</a></nav>
+  <nav class="navlinks"><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#portfolio">Portfolio</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a><a href="#booking">Book</a><a href="#collaborate">Collaborate</a></nav>
 </div></header>
 
 <main>
@@ -159,7 +175,7 @@
 </div></section>
 
 <section id="experience"><div class="wrap">
-  <div class="section-head"><div class="eyebrow">A Personal Process</div><h2>From First Hello To Final Frame</h2><div class="goldline"></div><p>A considered experience, built around your vision from the first conversation to the finished photographs.</p></div>
+  <div class="section-head"><div class="eyebrow">A Personal Process</div><h2 class="experience-title">From First Hello<br><span>To Final Hello</span></h2><div class="goldline"></div><p>A considered experience, built around your vision from the first conversation to the finished photographs.</p></div>
   <div class="steps">
     <article class="step"><b>01</b><h3>Tell Me Your Vision</h3><p>Share the occasion, the look you love, and what you want your photographs to say.</p></article>
     <article class="step"><b>02</b><h3>Make It Yours</h3><p>I’ll discuss the details with you, plan the session, and make sure everything feels considered.</p></article>
@@ -170,13 +186,21 @@
 
 <section class="reviews" id="reviews"><div class="wrap">
   <div class="section-head"><div class="eyebrow">Client Experiences</div><h2>Words That Matter</h2><div class="goldline"></div>
-  <p>Every session is personal. The trust clients place in NFMS Photography means everything, and their feedback helps others feel confident taking that first step.</p></div>
-  <div class="review-feature">
-    <span class="review-mark">“</span>
-    <h3>Your Experience Could Be Shared Here.</h3>
-    <p>Client reviews will be added with permission. If we have worked together, I would love to hear what you thought about your experience.</p>
-    <a class="btn" href="mailto:nfms.entertainment@gmail.com?subject=NFMS%20Photography%20Client%20Feedback">Share Your Experience</a>
+  <p>Your experience matters. Share a few words about your session and help future clients know what to expect.</p></div>
+  <div class="review-layout">
+    <form class="review-form" id="client-review-form" method="POST" target="review-submit-frame">
+      <h3>Share Your Experience</h3>
+      <div class="form-field"><label for="review-name">Your Name *</label><input id="review-name" name="name" type="text" maxlength="60" required placeholder="Name to display"></div>
+      <div class="form-field"><label for="review-rating">Your Rating *</label><select id="review-rating" name="rating" required><option value="">Choose a rating</option><option value="5">★★★★★ — Excellent</option><option value="4">★★★★☆ — Great</option><option value="3">★★★☆☆ — Good</option><option value="2">★★☆☆☆ — Fair</option><option value="1">★☆☆☆☆ — Needs improvement</option></select></div>
+      <div class="form-field"><label for="review-message">Your Review *</label><textarea id="review-message" name="review" maxlength="1200" required placeholder="Tell us about your photography experience..."></textarea></div>
+      <div class="form-field"><label><input type="checkbox" name="permission" value="yes" required style="width:auto;margin-right:8px">I give NFMS Photography permission to display this review on the website.</label></div>
+      <button class="btn primary form-submit" type="submit">Submit Review</button>
+      <p class="form-disclaimer">Reviews are checked before they appear publicly. Please do not include private contact information.</p>
+      <p class="review-status" id="review-status" aria-live="polite">Reviews will appear here after the review form is connected to its secure review sheet.</p>
+    </form>
+    <div class="review-list"><h3>Client Words</h3><div id="approved-reviews" aria-live="polite"><p class="review-empty">Approved client reviews will appear here.</p></div></div>
   </div>
+  <iframe name="review-submit-frame" id="review-submit-frame" title="Review submission" style="display:none"></iframe>
 </div></section>
 
 <section class="faq" id="faq"><div class="wrap">
@@ -383,6 +407,62 @@ siteAudio.addEventListener('pause', () => {
 document.querySelector('.music-player').addEventListener('contextmenu', event => event.preventDefault());
 chooseRandomTrack();
 startMusic();
+
+// Google Sheets review connection: paste the deployed Apps Script web-app URL here.
+const REVIEWS_API_URL = 'PASTE_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE';
+const reviewForm = document.getElementById('client-review-form');
+const reviewStatus = document.getElementById('review-status');
+const reviewFrame = document.getElementById('review-submit-frame');
+const approvedReviews = document.getElementById('approved-reviews');
+let reviewSubmitted = false;
+function renderNFMSReviews(data) {
+  approvedReviews.replaceChildren();
+  const reviews = data && Array.isArray(data.reviews) ? data.reviews : [];
+  if (!reviews.length) {
+    const empty = document.createElement('p');
+    empty.className = 'review-empty';
+    empty.textContent = 'No approved reviews yet. Be the first to share your experience.';
+    approvedReviews.appendChild(empty);
+    return;
+  }
+  reviews.forEach(review => {
+    const card = document.createElement('article');
+    card.className = 'review-card';
+    const stars = document.createElement('div');
+    stars.className = 'review-stars';
+    stars.textContent = '★'.repeat(Math.max(1,Math.min(5,Number(review.rating)||5))) + '☆'.repeat(5-Math.max(1,Math.min(5,Number(review.rating)||5)));
+    const quote = document.createElement('p');
+    quote.textContent = review.review || '';
+    const author = document.createElement('strong');
+    author.textContent = review.name || 'NFMS Client';
+    card.append(stars,quote,author);
+    approvedReviews.appendChild(card);
+  });
+}
+function loadNFMSReviews() {
+  if (!REVIEWS_API_URL.startsWith('https://script.google.com/macros/s/')) return;
+  const script = document.createElement('script');
+  script.src = REVIEWS_API_URL + '?callback=renderNFMSReviews&ts=' + Date.now();
+  script.onerror = () => { approvedReviews.innerHTML = '<p class="review-empty">Client reviews are temporarily unavailable.</p>'; };
+  document.body.appendChild(script);
+}
+reviewForm.addEventListener('submit', event => {
+  if (!REVIEWS_API_URL.startsWith('https://script.google.com/macros/s/')) {
+    event.preventDefault();
+    reviewStatus.textContent = 'The review form is ready. It will accept submissions once the Google review sheet is connected.';
+    return;
+  }
+  reviewSubmitted = true;
+  reviewForm.action = REVIEWS_API_URL;
+  reviewStatus.textContent = 'Submitting your review…';
+});
+reviewFrame.addEventListener('load', () => {
+  if (!reviewSubmitted) return;
+  reviewSubmitted = false;
+  reviewForm.reset();
+  reviewStatus.textContent = 'Thank you! Your review was submitted and will appear after approval.';
+});
+loadNFMSReviews();
 
 const galleries = [
   {title:'Portraits', folder:'portraits', prefixes:['portrait','portraits']},
