@@ -82,6 +82,7 @@
     .deposit-estimate strong{color:var(--gold-light)}
     .form-submit{width:100%;cursor:pointer;font:inherit}
     .form-disclaimer{font-size:11px;color:var(--muted);margin:12px 0 0}
+    .booking-status{font-size:13px;color:var(--gold-light);min-height:20px;margin:12px 0 0}
     .email-guidance{margin-top:20px;padding-top:18px;border-top:1px solid #ffffff20}
     @media(max-width:800px){.packages{grid-template-columns:repeat(2,1fr)}.booking-layout{grid-template-columns:1fr;gap:25px}}
     @media(max-width:520px){.packages{grid-template-columns:1fr}.policy-grid{grid-template-columns:1fr}.booking-form{padding:18px}.form-grid{grid-template-columns:1fr}.form-field.full{grid-column:auto}}
@@ -226,10 +227,8 @@
     <p>Still deciding, have questions, or need help planning your shoot? Email directly and we can talk through your ideas.</p>
     <a class="btn" href="mailto:nfms.entertainment@gmail.com?subject=Photography%20Guidance%20Inquiry">Email Me For Guidance</a>
   </div>
-  <form class="booking-form" action="https://formsubmit.co/nfms.entertainment@gmail.com" method="POST">
-    <input type="hidden" name="_subject" value="New NFMS Photography Booking Request">
-    <input type="hidden" name="_template" value="table">
-    <input type="hidden" name="_captcha" value="true">
+  <form id="booking-request-form" class="booking-form" action="#" method="POST" target="booking-submit-frame">
+    <input type="hidden" name="formType" value="booking">
     <div class="form-grid">
       <div class="form-field"><label for="client-name">Your Name *</label><input id="client-name" name="Name" type="text" autocomplete="name" required></div>
       <div class="form-field"><label for="client-email">Email Address *</label><input id="client-email" name="Email" type="email" autocomplete="email" required></div>
@@ -244,7 +243,9 @@
     <div class="deposit-estimate" id="deposit-estimate" aria-live="polite">Choose a package to see the 50% booking retainer estimate. Event coverage is quoted individually.</div>
     <button class="btn primary form-submit" type="submit">Submit Booking Request</button>
     <p class="form-disclaimer">Your date is not reserved until availability is confirmed and the 50% retainer is received. The retainer is non-refundable. The photographer-location discount applies to standard packages only.</p>
+    <p class="booking-status" id="booking-status" role="status" aria-live="polite"></p>
   </form>
+  <iframe name="booking-submit-frame" id="booking-submit-frame" title="Booking request submission" hidden></iframe>
 </div></section>
 
 <section class="collab" id="collaborate"><div class="wrap booking-layout">
@@ -430,6 +431,23 @@ startMusic();
 
 // Google Sheets review connection: paste the deployed Apps Script web-app URL here.
 const REVIEWS_API_URL = 'https://script.google.com/macros/s/AKfycbyi0_fZQIyi6WkP3RCmkMtuFJwhLffdgXFgjvQRPrImDDDS2CusVf59_7MbWFzSNeVD/exec';
+const bookingForm = document.getElementById('booking-request-form');
+const bookingFrame = document.getElementById('booking-submit-frame');
+const bookingStatus = document.getElementById('booking-status');
+let bookingSubmitted = false;
+bookingForm.addEventListener('submit', () => {
+  bookingSubmitted = true;
+  bookingForm.action = REVIEWS_API_URL;
+  bookingStatus.textContent = 'Sending your booking request…';
+});
+bookingFrame.addEventListener('load', () => {
+  if (!bookingSubmitted) return;
+  bookingSubmitted = false;
+  bookingForm.reset();
+  updateDepositEstimate();
+  bookingStatus.textContent = 'Thank you! Your request has been received. It is not confirmed until NFMS Photography approves the date and receives the 50% deposit.';
+});
+
 const reviewForm = document.getElementById('client-review-form');
 const reviewStatus = document.getElementById('review-status');
 const reviewFrame = document.getElementById('review-submit-frame');
