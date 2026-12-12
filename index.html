@@ -101,10 +101,10 @@
 document.getElementById('year').textContent = new Date().getFullYear();
 
 /*
-  Photo folders are read by trying numbered filenames in sequence.
-  Supported extensions: .jpg and .jpeg
-  Example: assets/portraits/portrait001.jpg
-  The script stops after five consecutive missing numbers once it has found photos.
+  Portfolio photos use numbered filenames inside their matching assets folder.
+  Example: assets/weddings/wedding001.jpg
+  Supported extensions: .jpg, .jpeg, .png and .webp.
+  Each number is checked against every accepted prefix before it counts as missing.
 */
 const galleries = [
   {title:'Portraits', folder:'portraits', prefixes:['portrait','portraits']},
@@ -124,23 +124,36 @@ function buildGallery(item) {
   section.innerHTML = `<div class="category-head"><h3>${item.title}</h3><span>NFMS Photography</span></div><div class="gallery"></div>`;
   const gallery = section.querySelector('.gallery');
   root.appendChild(section);
-  let found = 0, misses = 0, index = 1, prefixIndex = 0, extIndex = 0;
-  const extensions = ['jpg','jpeg'];
 
-  function tryNext() {
-    if (index > 100 || misses >= 5) {
+  let found = 0;
+  let misses = 0;
+  let index = 1;
+  const extensions = ['jpg','jpeg','png','webp'];
+  const candidates = item.prefixes.flatMap(prefix =>
+    extensions.map(ext => `assets/${item.folder}/${prefix}${String(index).padStart(3,'0')}.${ext}`)
+  );
+
+  function checkCandidate(number, candidateIndex) {
+    if (number > 100 || misses >= 5) {
       if (!found) {
         const note = document.createElement('p');
         note.className = 'empty-note';
-        note.textContent = 'Portfolio images will appear here as the numbered photos are matched.';
+        note.textContent = 'Portfolio images will appear here once photos are uploaded with the supported numbered filenames.';
         section.appendChild(note);
       }
       return;
     }
-    const prefix = item.prefixes[prefixIndex];
-    const ext = extensions[extIndex];
-    const number = String(index).padStart(3,'0');
-    const path = `assets/${item.folder}/${prefix}${number}.${ext}`;
+
+    const paths = item.prefixes.flatMap(prefix =>
+      extensions.map(ext => `assets/${item.folder}/${prefix}${String(number).padStart(3,'0')}.${ext}`)
+    );
+
+    if (candidateIndex >= paths.length) {
+      misses++;
+      checkCandidate(number + 1, 0);
+      return;
+    }
+
     const img = new Image();
     img.onload = () => {
       const figure = document.createElement('figure');
@@ -148,24 +161,15 @@ function buildGallery(item) {
       img.loading = 'lazy';
       figure.appendChild(img);
       gallery.appendChild(figure);
-      found++; misses = 0;
-      advance();
+      found++;
+      misses = 0;
+      checkCandidate(number + 1, 0);
     };
-    img.onerror = () => advance(true);
-    img.src = path;
+    img.onerror = () => checkCandidate(number, candidateIndex + 1);
+    img.src = paths[candidateIndex];
   }
-  function advance(missing=false) {
-    if (missing) misses++;
-    extIndex++;
-    if (extIndex >= extensions.length) {
-      extIndex = 0; prefixIndex++;
-      if (prefixIndex >= item.prefixes.length) {
-        prefixIndex = 0; index++;
-      }
-    }
-    tryNext();
-  }
-  tryNext();
+
+  checkCandidate(index, 0);
 }
 galleries.forEach(buildGallery);
 
