@@ -211,7 +211,10 @@ function doPost(e) {
   return ContentService.createTextOutput('Thank you. Your review has been submitted for approval.');
 }
 
-// Run this once from the Apps Script editor to authorize owner email alerts.
-function authorizeNFMSNotifications() {
-  return MailApp.getRemainingDailyQuota();
+// Run this once from the Apps Script editor after pasting this code.
+// It creates the Bookings tab and requests permission for owner email alerts.
+function setupNFMSBookingTracker() {
+  getBookingsSheet_();
+  MailApp.getRemainingDailyQuota();
+  return 'NFMS booking tracker is ready.';
 }
