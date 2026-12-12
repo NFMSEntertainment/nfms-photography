@@ -82,12 +82,29 @@
 
     @media(max-width:800px){.navlinks{gap:12px;font-size:9px}.services-grid{grid-template-columns:repeat(2,1fr)}.intro-grid{grid-template-columns:1fr;gap:32px}.steps{grid-template-columns:1fr;gap:25px}.gallery{grid-template-columns:repeat(2,1fr)}.hero{min-height:700px}}
     @media(max-width:520px){.wrap{width:min(100% - 32px,1160px)}.topbar{padding:17px 0}.brand{font-size:15px}.navlinks a:nth-child(2){display:none}.hero{background-position:58% center}.hero p{font-size:14px}section{padding:76px 0}.services-grid{gap:8px}.service{min-height:105px;padding:20px 13px}.service h3{font-size:18px}.category-head h3{font-size:23px}.category-head span{font-size:9px}.gallery{gap:8px}}
+  
+    .reviews{background:#0e0e0e}
+    .review-feature{max-width:760px;margin:auto;padding:38px 28px;text-align:center;border:1px solid #8e713c;background:radial-gradient(ellipse at center,#201a10,#0b0b0b 72%)}
+    .review-mark{display:block;color:var(--gold);font:64px Georgia,serif;line-height:.8}
+    .review-feature h3{font-size:28px;color:var(--gold-light);margin:16px 0 8px}
+    .review-feature p{max-width:560px;margin:0 auto 22px;color:var(--muted)}
+    .faq{background:#090909}
+    .faq-list{max-width:900px;margin:auto;border-top:1px solid #ffffff25}
+    .faq-item{border-bottom:1px solid #ffffff25;padding:0 4px}
+    .faq-item summary{position:relative;cursor:pointer;list-style:none;padding:21px 42px 21px 0;color:var(--gold-light);font:21px Georgia,serif}
+    .faq-item summary::-webkit-details-marker{display:none}
+    .faq-item summary:after{content:'+';position:absolute;right:5px;top:15px;color:var(--gold);font:28px Arial,sans-serif}
+    .faq-item[open] summary:after{content:'−'}
+    .faq-item p{max-width:800px;margin:0;padding:0 36px 22px 0;color:var(--muted);font-size:14px}
+    .collab{background:#0e0e0e}
+    @media(max-width:520px){.review-feature{padding:30px 18px}.faq-item summary{font-size:18px;padding:18px 34px 18px 0}.faq-item summary:after{top:13px}}
+
   </style>
 </head>
 <body>
 <header class="topbar"><div class="wrap nav">
   <a class="brand" href="#home">NFMS PHOTOGRAPHY</a>
-  <nav class="navlinks"><a href="#about">About</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#portfolio">Portfolio</a><a href="#booking">Book</a></nav>
+  <nav class="navlinks"><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#portfolio">Portfolio</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a><a href="#collaborate">Collaborate</a><a href="#booking">Book</a></nav>
 </div></header>
 
 <main>
@@ -150,6 +167,57 @@
   </div>
 </div></section>
 
+
+<section class="reviews" id="reviews"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">Client Experiences</div><h2>Words That Matter</h2><div class="goldline"></div>
+  <p>Every session is personal. The trust clients place in NFMS Photography means everything, and their feedback helps others feel confident taking that first step.</p></div>
+  <div class="review-feature">
+    <span class="review-mark">“</span>
+    <h3>Your Experience Could Be Shared Here.</h3>
+    <p>Client reviews will be added with permission. If we have worked together, I would love to hear what you thought about your experience.</p>
+    <a class="btn" href="mailto:nfms.entertainment@gmail.com?subject=NFMS%20Photography%20Client%20Feedback">Share Your Experience</a>
+  </div>
+</div></section>
+
+<section class="faq" id="faq"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">Good To Know</div><h2>Frequently Asked Questions</h2><div class="goldline"></div>
+  <p>A few helpful details before we plan your session. If you have a question that is not covered here, just reach out.</p></div>
+  <div class="faq-list">
+    <details class="faq-item"><summary>How do I book a photography session?</summary><p>Choose a package and submit the booking request form. I will follow up to discuss your details and confirm availability. Your date is secured only after availability is confirmed and the 50% non-refundable retainer is received.</p></details>
+    <details class="faq-item"><summary>When is the remaining balance due?</summary><p>The remaining balance is due before or on the day of your session. Any additional locations, services, or applicable travel fees will be discussed and confirmed separately.</p></details>
+    <details class="faq-item"><summary>How many edited photos will I receive?</summary><p>Each package includes a set number of professionally edited images, listed in the Packages &amp; Pricing section. Additional images may be available for purchase depending on the session.</p></details>
+    <details class="faq-item"><summary>How will I receive my photos?</summary><p>Final edited images are delivered digitally. Delivery details will be shared after your session. If you have a deadline or are planning around a special event, please mention it when you inquire.</p></details>
+    <details class="faq-item"><summary>Can I bring multiple outfits or change locations?</summary><p>Yes, within the limits of your selected package. A look means a complete outfit or style change, and outfit changes count toward your session time. Additional locations are $25 each; travel time between locations also counts toward your scheduled time.</p></details>
+    <details class="faq-item"><summary>What if I need to reschedule?</summary><p>Sessions may be rescheduled up to two times, subject to availability. At least 24 hours' notice is appreciated. The booking retainer is non-refundable.</p></details>
+    <details class="faq-item"><summary>Do you photograph events and travel outside Virginia?</summary><p>Event coverage is customized based on the event, duration, location, and coverage requested. NFMS Photography is based in Virginia and serves Virginia, the DMV, and surrounding areas. Additional travel fees may apply outside the standard service area.</p></details>
+    <details class="faq-item"><summary>Can you help me plan the look or creative direction?</summary><p>Absolutely. Share your ideas, inspiration, outfits, and the feeling you want your images to capture. We can discuss poses, locations, and creative direction before your session.</p></details>
+  </div>
+</div></section>
+
+<section class="collab" id="collaborate"><div class="wrap booking-layout">
+  <div class="booking-copy"><div class="eyebrow">New Faces. Fresh Perspectives.</div><h2 style="font-size:clamp(38px,5vw,56px);line-height:1.1">Let's Create<br><span style="color:var(--gold-light);font-style:italic">Together.</span></h2>
+    <p>Are you a new model, an aspiring model, or someone interested in building a portfolio? NFMS Photography welcomes collaboration inquiries from creatives who are excited to develop concepts, create strong images, and bring fresh ideas to life.</p>
+    <p>Tell me a little about yourself, your experience, and the kind of work you want to create. Collaboration details, expectations, image usage, and any compensation or trade arrangements will be discussed and agreed upon before a shoot is confirmed.</p>
+  </div>
+  <form class="booking-form" action="https://formsubmit.co/nfms.entertainment@gmail.com" method="POST">
+    <input type="hidden" name="_subject" value="New NFMS Photography Model Collaboration Inquiry">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_captcha" value="true">
+    <div class="form-grid">
+      <div class="form-field"><label for="model-name">Your Name *</label><input id="model-name" name="Name" type="text" autocomplete="name" required></div>
+      <div class="form-field"><label for="model-email">Email Address *</label><input id="model-email" name="Email" type="email" autocomplete="email" required></div>
+      <div class="form-field"><label for="model-social">Instagram / Social Handle</label><input id="model-social" name="Social Handle" type="text" placeholder="@yourhandle"></div>
+      <div class="form-field"><label for="model-experience">Modeling Experience</label><select id="model-experience" name="Modeling Experience"><option value="">Choose one</option><option>New to modeling</option><option>Aspiring model / building a portfolio</option><option>Some experience</option><option>Experienced model</option><option>Other creative / interested in a concept</option></select></div>
+      <div class="form-field full"><label for="model-portfolio">Portfolio or Social Link</label><input id="model-portfolio" name="Portfolio or Social Link" type="url" placeholder="https://"></div>
+      <div class="form-field"><label for="model-location">Your City / Area</label><input id="model-location" name="City / Area" type="text" autocomplete="address-level2"></div>
+      <div class="form-field"><label for="model-availability">Availability</label><input id="model-availability" name="Availability" type="text" placeholder="Weekdays, weekends, flexible..."></div>
+      <div class="form-field full"><label for="model-vision">Tell Me About Your Vision *</label><textarea id="model-vision" name="Collaboration Vision" required placeholder="What styles, concepts, or types of photos are you interested in creating?"></textarea></div>
+    </div>
+    <button class="btn primary form-submit" type="submit">Send Collaboration Inquiry</button>
+    <p class="form-disclaimer">This form is an inquiry, not a confirmed booking or promise of paid work. Details and expectations will be discussed before any collaboration is agreed upon.</p>
+  </form>
+</div></section>
+
 <section class="booking" id="booking"><div class="wrap booking-layout">
   <div class="booking-copy"><div class="eyebrow">Let's Plan Your Session</div><h2 style="font-size:clamp(38px,5vw,56px);line-height:1.1">Ready When<br><span style="color:var(--gold-light);font-style:italic">You Are.</span></h2>
     <p>If you know which package you want, send a booking request below. Submitting the form is an inquiry, not a confirmed reservation. NFMS Photography will follow up to confirm availability and provide payment details.</p>
@@ -197,12 +265,10 @@
 </div>
 <footer><div class="wrap"><span class="brand">NFMS PHOTOGRAPHY</span>© <span id="year"></span> NFMS Photography. All Rights Reserved.</div></footer>
 
-<script>
 
+<script>
 document.getElementById('year').textContent = new Date().getFullYear();
 
-// Display an estimated 50% booking retainer. The final amount is confirmed
-// after availability and any applicable location or travel fees are discussed.
 const packageChoice = document.getElementById('package-choice');
 const locationChoice = document.getElementById('location-choice');
 const depositEstimate = document.getElementById('deposit-estimate');
@@ -228,375 +294,10 @@ function updateDepositEstimate() {
   if (atPhotographer) price *= 0.8;
   const retainer = price * 0.5;
   const balance = price - retainer;
-  depositEstimate.innerHTML = '<strong>Estimated package total: 
-const siteAudio = document.getElementById('site-audio');
-const musicNote = document.getElementById('music-note');
-siteAudio.addEventListener('error', () => {
-  musicNote.style.display = 'block';
-  musicNote.textContent = 'Upload assets/music/NFMS-ky-Do-Ya-Thing.mp3 to enable playback.';
-});
-siteAudio.addEventListener('canplay', () => { musicNote.style.display = 'none'; });
-
-
-/*
-  Portfolio photos use numbered filenames inside their matching assets folder.
-  Example: assets/weddings/wedding001.jpg
-  Supported extensions: .jpg, .jpeg, .png and .webp.
-  Each number is checked against every accepted prefix before it counts as missing.
-*/
-const galleries = [
-  {title:'Portraits', folder:'portraits', prefixes:['portrait','portraits']},
-  {title:'Fashion / Modeling', folder:'fashion-modeling', prefixes:['fashion','modeling','fashion-modeling']},
-  {title:'Weddings', folder:'weddings', prefixes:['wedding','weddings']},
-  {title:'Graduations', folder:'graduations', prefixes:['graduation','graduations','grad']},
-  {title:'Events', folder:'events', prefixes:['event','events']},
-  {title:'Birthdays & Celebrations', folder:'celebrations', prefixes:['celebration','celebrations','birthday']},
-  {title:'Lifestyle', folder:'lifestyle', prefixes:['lifestyle']},
-  {title:'Business / Branding', folder:'business-branding', prefixes:['business','branding','business-branding']}
-];
-const root = document.getElementById('portfolio-galleries');
-
-function buildGallery(item) {
-  const section = document.createElement('div');
-  section.className = 'category';
-  section.innerHTML = `<div class="category-head"><h3>${item.title}</h3><span>NFMS Photography</span></div><div class="gallery"></div>`;
-  const gallery = section.querySelector('.gallery');
-  root.appendChild(section);
-
-  let found = 0;
-  let misses = 0;
-  let index = 1;
-  const extensions = ['jpg','jpeg','png','webp'];
-  const candidates = item.prefixes.flatMap(prefix =>
-    extensions.map(ext => `assets/${item.folder}/${prefix}${String(index).padStart(3,'0')}.${ext}`)
-  );
-
-  function checkCandidate(number, candidateIndex) {
-    if (number > 100 || misses >= 5) {
-      if (!found) {
-        const note = document.createElement('p');
-        note.className = 'empty-note';
-        note.textContent = 'Portfolio images will appear here once photos are uploaded with the supported numbered filenames.';
-        section.appendChild(note);
-      }
-      return;
-    }
-
-    const paths = item.prefixes.flatMap(prefix =>
-      extensions.map(ext => `assets/${item.folder}/${prefix}${String(number).padStart(3,'0')}.${ext}`)
-    );
-
-    if (candidateIndex >= paths.length) {
-      misses++;
-      checkCandidate(number + 1, 0);
-      return;
-    }
-
-    const img = new Image();
-    img.onload = () => {
-      const figure = document.createElement('figure');
-      img.alt = `${item.title} photography by NFMS Photography`;
-      img.loading = 'lazy';
-      figure.appendChild(img);
-      gallery.appendChild(figure);
-      found++;
-      misses = 0;
-      checkCandidate(number + 1, 0);
-    };
-    img.onerror = () => checkCandidate(number, candidateIndex + 1);
-    img.src = paths[candidateIndex];
-  }
-
-  checkCandidate(index, 0);
-}
-galleries.forEach(buildGallery);
-
-// Full-size image viewer: tap any portfolio photo to open it, then tap the
-// close button, the dark backdrop, or press Escape to return to the gallery.
-const lightbox = document.createElement('div');
-lightbox.className = 'lightbox';
-lightbox.setAttribute('role','dialog');
-lightbox.setAttribute('aria-modal','true');
-lightbox.setAttribute('aria-label','Full-size portfolio photograph');
-lightbox.innerHTML = '<div class="lightbox-caption">NFMS PHOTOGRAPHY</div><button class="lightbox-close" type="button" aria-label="Close full-size image">×</button><img alt="">';
-document.body.appendChild(lightbox);
-const lightboxImage = lightbox.querySelector('img');
-const closeLightboxButton = lightbox.querySelector('.lightbox-close');
-let previouslyFocused = null;
-
-function closeLightbox() {
-  lightbox.classList.remove('open');
-  document.body.classList.remove('lightbox-open');
-  lightboxImage.removeAttribute('src');
-  if (previouslyFocused) previouslyFocused.focus();
-}
-
-root.addEventListener('click', event => {
-  const image = event.target.closest('.gallery img');
-  if (!image) return;
-  previouslyFocused = image;
-  lightboxImage.src = image.currentSrc || image.src;
-  lightboxImage.alt = image.alt;
-  lightbox.classList.add('open');
-  document.body.classList.add('lightbox-open');
-  closeLightboxButton.focus();
-});
-closeLightboxButton.addEventListener('click', closeLightbox);
-lightbox.addEventListener('click', event => {
-  if (event.target === lightbox) closeLightbox();
-});
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
-});
-</script>
-</body>
-</html> + price.toFixed(2) +
-    ' · 50% booking retainer: 
-const siteAudio = document.getElementById('site-audio');
-const musicNote = document.getElementById('music-note');
-siteAudio.addEventListener('error', () => {
-  musicNote.style.display = 'block';
-  musicNote.textContent = 'Upload assets/music/NFMS-ky-Do-Ya-Thing.mp3 to enable playback.';
-});
-siteAudio.addEventListener('canplay', () => { musicNote.style.display = 'none'; });
-
-
-/*
-  Portfolio photos use numbered filenames inside their matching assets folder.
-  Example: assets/weddings/wedding001.jpg
-  Supported extensions: .jpg, .jpeg, .png and .webp.
-  Each number is checked against every accepted prefix before it counts as missing.
-*/
-const galleries = [
-  {title:'Portraits', folder:'portraits', prefixes:['portrait','portraits']},
-  {title:'Fashion / Modeling', folder:'fashion-modeling', prefixes:['fashion','modeling','fashion-modeling']},
-  {title:'Weddings', folder:'weddings', prefixes:['wedding','weddings']},
-  {title:'Graduations', folder:'graduations', prefixes:['graduation','graduations','grad']},
-  {title:'Events', folder:'events', prefixes:['event','events']},
-  {title:'Birthdays & Celebrations', folder:'celebrations', prefixes:['celebration','celebrations','birthday']},
-  {title:'Lifestyle', folder:'lifestyle', prefixes:['lifestyle']},
-  {title:'Business / Branding', folder:'business-branding', prefixes:['business','branding','business-branding']}
-];
-const root = document.getElementById('portfolio-galleries');
-
-function buildGallery(item) {
-  const section = document.createElement('div');
-  section.className = 'category';
-  section.innerHTML = `<div class="category-head"><h3>${item.title}</h3><span>NFMS Photography</span></div><div class="gallery"></div>`;
-  const gallery = section.querySelector('.gallery');
-  root.appendChild(section);
-
-  let found = 0;
-  let misses = 0;
-  let index = 1;
-  const extensions = ['jpg','jpeg','png','webp'];
-  const candidates = item.prefixes.flatMap(prefix =>
-    extensions.map(ext => `assets/${item.folder}/${prefix}${String(index).padStart(3,'0')}.${ext}`)
-  );
-
-  function checkCandidate(number, candidateIndex) {
-    if (number > 100 || misses >= 5) {
-      if (!found) {
-        const note = document.createElement('p');
-        note.className = 'empty-note';
-        note.textContent = 'Portfolio images will appear here once photos are uploaded with the supported numbered filenames.';
-        section.appendChild(note);
-      }
-      return;
-    }
-
-    const paths = item.prefixes.flatMap(prefix =>
-      extensions.map(ext => `assets/${item.folder}/${prefix}${String(number).padStart(3,'0')}.${ext}`)
-    );
-
-    if (candidateIndex >= paths.length) {
-      misses++;
-      checkCandidate(number + 1, 0);
-      return;
-    }
-
-    const img = new Image();
-    img.onload = () => {
-      const figure = document.createElement('figure');
-      img.alt = `${item.title} photography by NFMS Photography`;
-      img.loading = 'lazy';
-      figure.appendChild(img);
-      gallery.appendChild(figure);
-      found++;
-      misses = 0;
-      checkCandidate(number + 1, 0);
-    };
-    img.onerror = () => checkCandidate(number, candidateIndex + 1);
-    img.src = paths[candidateIndex];
-  }
-
-  checkCandidate(index, 0);
-}
-galleries.forEach(buildGallery);
-
-// Full-size image viewer: tap any portfolio photo to open it, then tap the
-// close button, the dark backdrop, or press Escape to return to the gallery.
-const lightbox = document.createElement('div');
-lightbox.className = 'lightbox';
-lightbox.setAttribute('role','dialog');
-lightbox.setAttribute('aria-modal','true');
-lightbox.setAttribute('aria-label','Full-size portfolio photograph');
-lightbox.innerHTML = '<div class="lightbox-caption">NFMS PHOTOGRAPHY</div><button class="lightbox-close" type="button" aria-label="Close full-size image">×</button><img alt="">';
-document.body.appendChild(lightbox);
-const lightboxImage = lightbox.querySelector('img');
-const closeLightboxButton = lightbox.querySelector('.lightbox-close');
-let previouslyFocused = null;
-
-function closeLightbox() {
-  lightbox.classList.remove('open');
-  document.body.classList.remove('lightbox-open');
-  lightboxImage.removeAttribute('src');
-  if (previouslyFocused) previouslyFocused.focus();
-}
-
-root.addEventListener('click', event => {
-  const image = event.target.closest('.gallery img');
-  if (!image) return;
-  previouslyFocused = image;
-  lightboxImage.src = image.currentSrc || image.src;
-  lightboxImage.alt = image.alt;
-  lightbox.classList.add('open');
-  document.body.classList.add('lightbox-open');
-  closeLightboxButton.focus();
-});
-closeLightboxButton.addEventListener('click', closeLightbox);
-lightbox.addEventListener('click', event => {
-  if (event.target === lightbox) closeLightbox();
-});
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
-});
-</script>
-</body>
-</html> + retainer.toFixed(2) +
-    ' · Remaining balance: 
-const siteAudio = document.getElementById('site-audio');
-const musicNote = document.getElementById('music-note');
-siteAudio.addEventListener('error', () => {
-  musicNote.style.display = 'block';
-  musicNote.textContent = 'Upload assets/music/NFMS-ky-Do-Ya-Thing.mp3 to enable playback.';
-});
-siteAudio.addEventListener('canplay', () => { musicNote.style.display = 'none'; });
-
-
-/*
-  Portfolio photos use numbered filenames inside their matching assets folder.
-  Example: assets/weddings/wedding001.jpg
-  Supported extensions: .jpg, .jpeg, .png and .webp.
-  Each number is checked against every accepted prefix before it counts as missing.
-*/
-const galleries = [
-  {title:'Portraits', folder:'portraits', prefixes:['portrait','portraits']},
-  {title:'Fashion / Modeling', folder:'fashion-modeling', prefixes:['fashion','modeling','fashion-modeling']},
-  {title:'Weddings', folder:'weddings', prefixes:['wedding','weddings']},
-  {title:'Graduations', folder:'graduations', prefixes:['graduation','graduations','grad']},
-  {title:'Events', folder:'events', prefixes:['event','events']},
-  {title:'Birthdays & Celebrations', folder:'celebrations', prefixes:['celebration','celebrations','birthday']},
-  {title:'Lifestyle', folder:'lifestyle', prefixes:['lifestyle']},
-  {title:'Business / Branding', folder:'business-branding', prefixes:['business','branding','business-branding']}
-];
-const root = document.getElementById('portfolio-galleries');
-
-function buildGallery(item) {
-  const section = document.createElement('div');
-  section.className = 'category';
-  section.innerHTML = `<div class="category-head"><h3>${item.title}</h3><span>NFMS Photography</span></div><div class="gallery"></div>`;
-  const gallery = section.querySelector('.gallery');
-  root.appendChild(section);
-
-  let found = 0;
-  let misses = 0;
-  let index = 1;
-  const extensions = ['jpg','jpeg','png','webp'];
-  const candidates = item.prefixes.flatMap(prefix =>
-    extensions.map(ext => `assets/${item.folder}/${prefix}${String(index).padStart(3,'0')}.${ext}`)
-  );
-
-  function checkCandidate(number, candidateIndex) {
-    if (number > 100 || misses >= 5) {
-      if (!found) {
-        const note = document.createElement('p');
-        note.className = 'empty-note';
-        note.textContent = 'Portfolio images will appear here once photos are uploaded with the supported numbered filenames.';
-        section.appendChild(note);
-      }
-      return;
-    }
-
-    const paths = item.prefixes.flatMap(prefix =>
-      extensions.map(ext => `assets/${item.folder}/${prefix}${String(number).padStart(3,'0')}.${ext}`)
-    );
-
-    if (candidateIndex >= paths.length) {
-      misses++;
-      checkCandidate(number + 1, 0);
-      return;
-    }
-
-    const img = new Image();
-    img.onload = () => {
-      const figure = document.createElement('figure');
-      img.alt = `${item.title} photography by NFMS Photography`;
-      img.loading = 'lazy';
-      figure.appendChild(img);
-      gallery.appendChild(figure);
-      found++;
-      misses = 0;
-      checkCandidate(number + 1, 0);
-    };
-    img.onerror = () => checkCandidate(number, candidateIndex + 1);
-    img.src = paths[candidateIndex];
-  }
-
-  checkCandidate(index, 0);
-}
-galleries.forEach(buildGallery);
-
-// Full-size image viewer: tap any portfolio photo to open it, then tap the
-// close button, the dark backdrop, or press Escape to return to the gallery.
-const lightbox = document.createElement('div');
-lightbox.className = 'lightbox';
-lightbox.setAttribute('role','dialog');
-lightbox.setAttribute('aria-modal','true');
-lightbox.setAttribute('aria-label','Full-size portfolio photograph');
-lightbox.innerHTML = '<div class="lightbox-caption">NFMS PHOTOGRAPHY</div><button class="lightbox-close" type="button" aria-label="Close full-size image">×</button><img alt="">';
-document.body.appendChild(lightbox);
-const lightboxImage = lightbox.querySelector('img');
-const closeLightboxButton = lightbox.querySelector('.lightbox-close');
-let previouslyFocused = null;
-
-function closeLightbox() {
-  lightbox.classList.remove('open');
-  document.body.classList.remove('lightbox-open');
-  lightboxImage.removeAttribute('src');
-  if (previouslyFocused) previouslyFocused.focus();
-}
-
-root.addEventListener('click', event => {
-  const image = event.target.closest('.gallery img');
-  if (!image) return;
-  previouslyFocused = image;
-  lightboxImage.src = image.currentSrc || image.src;
-  lightboxImage.alt = image.alt;
-  lightbox.classList.add('open');
-  document.body.classList.add('lightbox-open');
-  closeLightboxButton.focus();
-});
-closeLightboxButton.addEventListener('click', closeLightbox);
-lightbox.addEventListener('click', event => {
-  if (event.target === lightbox) closeLightbox();
-});
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
-});
-</script>
-</body>
-</html> + balance.toFixed(2) + '</strong><br>Additional locations, services, and applicable travel fees are separate. Final amounts will be confirmed with you.';
+  depositEstimate.innerHTML = '<strong>Estimated package total:  + price.toFixed(2) +
+    ' · 50% booking retainer:  + retainer.toFixed(2) +
+    ' · Remaining balance:  + balance.toFixed(2) +
+    '</strong><br>Additional locations, services, and applicable travel fees are separate. Final amounts will be confirmed with you.';
 }
 packageChoice.addEventListener('change', updateDepositEstimate);
 locationChoice.addEventListener('change', updateDepositEstimate);
@@ -609,13 +310,6 @@ siteAudio.addEventListener('error', () => {
 });
 siteAudio.addEventListener('canplay', () => { musicNote.style.display = 'none'; });
 
-
-/*
-  Portfolio photos use numbered filenames inside their matching assets folder.
-  Example: assets/weddings/wedding001.jpg
-  Supported extensions: .jpg, .jpeg, .png and .webp.
-  Each number is checked against every accepted prefix before it counts as missing.
-*/
 const galleries = [
   {title:'Portraits', folder:'portraits', prefixes:['portrait','portraits']},
   {title:'Fashion / Modeling', folder:'fashion-modeling', prefixes:['fashion','modeling','fashion-modeling']},
@@ -631,17 +325,12 @@ const root = document.getElementById('portfolio-galleries');
 function buildGallery(item) {
   const section = document.createElement('div');
   section.className = 'category';
-  section.innerHTML = `<div class="category-head"><h3>${item.title}</h3><span>NFMS Photography</span></div><div class="gallery"></div>`;
+  section.innerHTML = '<div class="category-head"><h3>' + item.title + '</h3><span>NFMS Photography</span></div><div class="gallery"></div>';
   const gallery = section.querySelector('.gallery');
   root.appendChild(section);
-
   let found = 0;
   let misses = 0;
-  let index = 1;
   const extensions = ['jpg','jpeg','png','webp'];
-  const candidates = item.prefixes.flatMap(prefix =>
-    extensions.map(ext => `assets/${item.folder}/${prefix}${String(index).padStart(3,'0')}.${ext}`)
-  );
 
   function checkCandidate(number, candidateIndex) {
     if (number > 100 || misses >= 5) {
@@ -653,21 +342,18 @@ function buildGallery(item) {
       }
       return;
     }
-
     const paths = item.prefixes.flatMap(prefix =>
-      extensions.map(ext => `assets/${item.folder}/${prefix}${String(number).padStart(3,'0')}.${ext}`)
+      extensions.map(ext => 'assets/' + item.folder + '/' + prefix + String(number).padStart(3,'0') + '.' + ext)
     );
-
     if (candidateIndex >= paths.length) {
       misses++;
       checkCandidate(number + 1, 0);
       return;
     }
-
     const img = new Image();
     img.onload = () => {
       const figure = document.createElement('figure');
-      img.alt = `${item.title} photography by NFMS Photography`;
+      img.alt = item.title + ' photography by NFMS Photography';
       img.loading = 'lazy';
       figure.appendChild(img);
       gallery.appendChild(figure);
@@ -678,13 +364,10 @@ function buildGallery(item) {
     img.onerror = () => checkCandidate(number, candidateIndex + 1);
     img.src = paths[candidateIndex];
   }
-
-  checkCandidate(index, 0);
+  checkCandidate(1, 0);
 }
 galleries.forEach(buildGallery);
 
-// Full-size image viewer: tap any portfolio photo to open it, then tap the
-// close button, the dark backdrop, or press Escape to return to the gallery.
 const lightbox = document.createElement('div');
 lightbox.className = 'lightbox';
 lightbox.setAttribute('role','dialog');
@@ -702,7 +385,6 @@ function closeLightbox() {
   lightboxImage.removeAttribute('src');
   if (previouslyFocused) previouslyFocused.focus();
 }
-
 root.addEventListener('click', event => {
   const image = event.target.closest('.gallery img');
   if (!image) return;
@@ -721,5 +403,6 @@ document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
 });
 </script>
+
 </body>
 </html>
