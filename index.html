@@ -285,8 +285,9 @@
     <span class="music-note" id="music-note" aria-live="polite">Starting music…</span>
   </div>
   <div class="music-controls">
+    <button class="music-control" id="music-previous" type="button" aria-label="Previous song">Back</button>
     <button class="music-control" id="music-play" type="button" aria-label="Play music">Play</button>
-    <button class="music-control" id="music-shuffle" type="button" aria-label="Shuffle to another song">Shuffle</button>
+    <button class="music-control" id="music-next" type="button" aria-label="Next song">Next</button>
   </div>
   <audio id="site-audio" preload="none" playsinline></audio>
 </div>
@@ -334,7 +335,8 @@ const musicNote = document.getElementById('music-note');
 const musicTitle = document.getElementById('music-title');
 const musicArtist = document.getElementById('music-artist');
 const musicPlay = document.getElementById('music-play');
-const musicShuffle = document.getElementById('music-shuffle');
+const musicPrevious = document.getElementById('music-previous');
+const musicNext = document.getElementById('music-next');
 const musicTracks = [
   {title:'Do Ya Thing', file:'NFMS-ky-Do-Ya-Thing.mp3'},
   {title:'Dream Girl', file:'NFMS-ky-Dream-Girl.mp3'},
@@ -346,7 +348,9 @@ const musicTracks = [
 ];
 let remainingTracks = [];
 let currentTrack = null;
+let previousTracks = [];
 function chooseRandomTrack() {
+  if (currentTrack !== null) previousTracks.push(currentTrack);
   if (!remainingTracks.length) {
     remainingTracks = musicTracks.map((_, index) => index);
     if (currentTrack !== null && remainingTracks.length > 1) {
@@ -360,6 +364,25 @@ function chooseRandomTrack() {
   musicTitle.textContent = track.title;
   musicArtist.textContent = 'NFMS ky';
   siteAudio.load();
+}
+function playNextTrack() {
+  chooseRandomTrack();
+  startMusic();
+}
+function playPreviousTrack() {
+  if (!previousTracks.length) {
+    siteAudio.currentTime = 0;
+    startMusic();
+    return;
+  }
+  if (currentTrack !== null) remainingTracks.push(currentTrack);
+  currentTrack = previousTracks.pop();
+  const track = musicTracks[currentTrack];
+  siteAudio.src = 'assets/music/' + track.file;
+  musicTitle.textContent = track.title;
+  musicArtist.textContent = 'NFMS ky';
+  siteAudio.load();
+  startMusic();
 }
 async function startMusic() {
   try {
@@ -375,10 +398,6 @@ async function startMusic() {
     musicNote.textContent = 'Your browser may block automatic sound. Press Play to listen.';
   }
 }
-function shuffleMusic() {
-  chooseRandomTrack();
-  startMusic();
-}
 musicPlay.addEventListener('click', () => {
   if (siteAudio.paused) startMusic();
   else {
@@ -387,7 +406,8 @@ musicPlay.addEventListener('click', () => {
     musicPlay.setAttribute('aria-label','Play music');
   }
 });
-musicShuffle.addEventListener('click', shuffleMusic);
+musicPrevious.addEventListener('click', playPreviousTrack);
+musicNext.addEventListener('click', playNextTrack);
 siteAudio.addEventListener('error', () => {
   musicNote.style.display = 'block';
   musicNote.textContent = 'This track could not be loaded. Please check that the music files are uploaded.';
