@@ -1,15 +1,12 @@
 /**
  * NFMS Photography - Google Sheets reviews and booking tracker
- *
- * This script is bound to the NFMS Google Sheet.
- * Web app deployment: Execute as Me; Who has access: Anyone.
- *
- * Reviews are saved as PENDING and only displayed after approval.
- * Booking requests are saved to the Bookings tab as NEW REQUEST.
- * The photographer reviews availability before sending a Square deposit link.
+ * Uses the explicitly configured NFMS spreadsheet.
+ * Reviews remain pending until approved; bookings start as NEW REQUEST.
  */
 
+const SPREADSHEET_ID = '18aKCShT7EZRdBxSVEheQgfiibCKvy4xtUBQnzxwdyxM';
 const OWNER_EMAIL = 'nfms.entertainment@gmail.com';
+
 const REVIEW_HEADERS = ['Submitted At', 'Name', 'Rating', 'Review', 'Status', 'Display Permission'];
 const BOOKING_HEADERS = [
   'Submitted At', 'Booking ID', 'Customer Name', 'Email', 'Phone',
@@ -25,8 +22,12 @@ const BOOKING_STATUSES = [
 ];
 const DEPOSIT_STATUSES = ['NOT SENT', 'PAYMENT LINK SENT', 'PAID'];
 
+function getSpreadsheet_() {
+  return SpreadsheetApp.openById(SPREADSHEET_ID);
+}
+
 function getReviewSheet_() {
-  const spreadsheet = SpreadsheetApp.getActiveSpreadsheet();
+  const spreadsheet = getSpreadsheet_();
   let sheet = spreadsheet.getSheetByName('Reviews');
   if (!sheet) sheet = spreadsheet.insertSheet('Reviews');
   if (sheet.getLastRow() === 0) {
@@ -37,9 +38,10 @@ function getReviewSheet_() {
 }
 
 function getBookingsSheet_() {
-  const spreadsheet = SpreadsheetApp.getActiveSpreadsheet();
+  const spreadsheet = getSpreadsheet_();
   let sheet = spreadsheet.getSheetByName('Bookings');
   if (!sheet) sheet = spreadsheet.insertSheet('Bookings');
+
   if (sheet.getLastRow() === 0) {
     sheet.getRange(1, 1, 1, BOOKING_HEADERS.length).setValues([BOOKING_HEADERS]);
     sheet.setFrozenRows(1);
@@ -56,6 +58,7 @@ function getBookingsSheet_() {
     sheet.setColumnWidth(17, 280);
     sheet.setColumnWidth(19, 260);
   }
+
   const statusRule = SpreadsheetApp.newDataValidation()
     .requireValueInList(BOOKING_STATUSES, true)
     .setAllowInvalid(false)
@@ -64,8 +67,10 @@ function getBookingsSheet_() {
     .requireValueInList(DEPOSIT_STATUSES, true)
     .setAllowInvalid(false)
     .build();
+
   sheet.getRange(2, 15, Math.max(sheet.getMaxRows() - 1, 1), 1).setDataValidation(statusRule);
   sheet.getRange(2, 16, Math.max(sheet.getMaxRows() - 1, 1), 1).setDataValidation(depositRule);
+
   if (!sheet.getFilter()) {
     sheet.getRange(1, 1, sheet.getMaxRows(), BOOKING_HEADERS.length).createFilter();
   }
@@ -76,16 +81,18 @@ function doGet(e) {
   const sheet = getReviewSheet_();
   const rows = sheet.getDataRange().getValues();
   const reviews = rows.slice(1)
-    .filter(row => String(row[4]).toUpperCase() === 'APPROVED' && String(row[5]).toLowerCase() === 'yes')
+    .filter(row => String(row[4]).toUpperCase() === 'APPROVED' &&
+                   String(row[5]).toLowerCase() === 'yes')
     .reverse()
     .map(row => ({
       name: String(row[1]).slice(0, 60),
       rating: Math.max(1, Math.min(5, Number(row[2]) || 5)),
       review: String(row[3]).slice(0, 1200)
     }));
+
   const payload = JSON.stringify({ reviews: reviews });
   const callback = e && e.parameter && e.parameter.callback;
-  if (callback && /^[A-Za-z_$][0-9A-Za-z_$\.]*$/.test(callback)) {
+  if (callback && /^[A-Za-z_$][0-9A-Za-z_$.]*$/.test(callback)) {
     return ContentService.createTextOutput(callback + '(' + payload + ');')
       .setMimeType(ContentService.MimeType.JAVASCRIPT);
   }
@@ -122,17 +129,19 @@ function saveBooking_(params) {
     'Premium Session - $150': 150,
     'Full Session - $200': 200
   };
+
   let total = Object.prototype.hasOwnProperty.call(prices, packageName) ? prices[packageName] : '';
   if (total !== '' && sessionLocation.toLowerCase().indexOf("photographer's location") !== -1) {
     total = Math.round(total * 0.8 * 100) / 100;
   }
+
   const deposit = total === '' ? '' : Math.round(total * 0.5 * 100) / 100;
   const balance = total === '' ? '' : Math.round((total - deposit) * 100) / 100;
   const bookingId = 'NFMS-' + Utilities.getUuid().slice(0, 8).toUpperCase();
   const now = new Date();
-
   const sheet = getBookingsSheet_();
   const lock = LockService.getScriptLock();
+
   lock.waitLock(10000);
   let rowNumber;
   try {
@@ -151,9 +160,12 @@ function saveBooking_(params) {
   }
 
   let notificationStatus = 'SENT';
-  const amountText = total === '' ? 'Custom event quote required' :
-    'Package total: $' + total.toFixed(2) + '\n50% deposit: $' + deposit.toFixed(2) +
-    '\nRemaining balance: $' + balance.toFixed(2);
+  const amountText = total === ''
+    ? 'Custom event quote required'
+    : 'Package total: $' + total.toFixed(2) +
+      '\n50% deposit: $' + deposit.toFixed(2) +
+      '\nRemaining balance: $' + balance.toFixed(2);
+
   const body = [
     'A new NFMS Photography booking request was submitted.',
     '',
@@ -175,6 +187,7 @@ function saveBooking_(params) {
     'Initial status: NEW REQUEST',
     'Review availability before sending a Square payment link.'
   ].join('\n');
+
   try {
     MailApp.sendEmail({
       to: OWNER_EMAIL,
@@ -184,12 +197,14 @@ function saveBooking_(params) {
   } catch (error) {
     notificationStatus = 'NOT SENT - authorize email notifications';
   }
+
   sheet.getRange(rowNumber, 20).setValue(notificationStatus);
   return bookingId;
 }
 
 function doPost(e) {
   const params = e && e.parameter ? e.parameter : {};
+
   if (String(params.formType || '').toLowerCase() === 'booking') {
     try {
       const bookingId = saveBooking_(params);
@@ -199,20 +214,20 @@ function doPost(e) {
     }
   }
 
-  // Existing client-review form remains supported.
+  // Existing customer review submission remains supported.
   const name = String(params.name || '').trim().slice(0, 60);
   const rating = Number(params.rating);
   const review = String(params.review || '').trim().slice(0, 1200);
   const permission = String(params.permission || '').toLowerCase() === 'yes';
+
   if (!name || !review || !Number.isInteger(rating) || rating < 1 || rating > 5 || !permission) {
     return ContentService.createTextOutput('Please complete all required fields and grant display permission.');
   }
+
   getReviewSheet_().appendRow([new Date(), name, rating, review, 'PENDING', 'yes']);
   return ContentService.createTextOutput('Thank you. Your review has been submitted for approval.');
 }
 
-// Run this once from the Apps Script editor after pasting this code.
-// It creates the Bookings tab and requests permission for owner email alerts.
 function setupNFMSBookingTracker() {
   getBookingsSheet_();
   MailApp.getRemainingDailyQuota();
