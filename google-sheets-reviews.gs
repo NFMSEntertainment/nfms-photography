@@ -202,15 +202,27 @@ function saveBooking_(params) {
   return bookingId;
 }
 
+function bookingResponse_(success, message) {
+  const payload = JSON.stringify({
+    type: 'nfms-booking-result',
+    success: Boolean(success),
+    message: String(message || '')
+  });
+  const page = '<!doctype html><html><head><meta charset="utf-8"></head><body><script>' +
+    'window.parent.postMessage(' + payload + ', "*");' +
+    '<\/script></body></html>';
+  return HtmlService.createHtmlOutput(page);
+}
+
 function doPost(e) {
   const params = e && e.parameter ? e.parameter : {};
 
   if (String(params.formType || '').toLowerCase() === 'booking') {
     try {
       const bookingId = saveBooking_(params);
-      return ContentService.createTextOutput('Booking request received: ' + bookingId);
+      return bookingResponse_(true, 'Booking request received. Reference: ' + bookingId);
     } catch (error) {
-      return ContentService.createTextOutput('Booking request could not be saved: ' + error.message);
+      return bookingResponse_(false, error && error.message ? error.message : 'Unknown booking error.');
     }
   }
 
