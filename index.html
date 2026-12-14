@@ -142,10 +142,10 @@
 <section id="services"><div class="wrap">
   <div class="section-head"><div class="eyebrow">What I Photograph</div><h2>Services</h2><div class="goldline"></div><p>Thoughtfully captured experiences, from personal portraits to the occasions that bring people together.</p></div>
   <div class="services-grid">
-    <div class="service"><h3>Portraits</h3></div><div class="service"><h3>Events</h3></div>
-    <div class="service"><h3>Birthdays &amp; Celebrations</h3></div><div class="service"><h3>Lifestyle</h3></div>
-    <div class="service"><h3>Weddings</h3></div><div class="service"><h3>Graduations</h3></div>
-    <div class="service"><h3>Fashion / Modeling</h3></div><div class="service"><h3>Business / Branding</h3></div>
+    <a class="service" href="#gallery-portraits"><h3>Portraits</h3></a><a class="service" href="#gallery-events"><h3>Events</h3></a>
+    <a class="service" href="#gallery-celebrations"><h3>Birthdays &amp; Celebrations</h3></a><a class="service" href="#gallery-lifestyle"><h3>Lifestyle</h3></a>
+    <a class="service" href="#gallery-weddings"><h3>Weddings</h3></a><a class="service" href="#gallery-graduations"><h3>Graduations</h3></a>
+    <a class="service" href="#gallery-fashion-modeling"><h3>Fashion / Modeling</h3></a><a class="service" href="#gallery-business-branding"><h3>Business / Branding</h3></a>
   </div>
 </div></section>
 
@@ -153,7 +153,7 @@
   <div class="section-head"><div class="eyebrow">Simple, Thoughtful Options</div><h2>Packages &amp; Pricing</h2><div class="goldline"></div><p>Choose the session that fits your vision. Every delivered image is professionally edited and provided digitally.</p></div>
   <div class="packages">
     <article class="package"><h3>Quick Shoot</h3><div class="package-price">$50</div><ul><li>30-minute session</li><li>3 professionally edited photos</li><li>1 location</li><li>1 look</li></ul></article>
-    <article class="package"><h3>Basic Session</h3><div class="package-price">$75</div><ul><li>45-minute session</li><li>7 professionally edited photos</li><li>1 location</li><li>1 look</li></ul></article>
+    <article class="package"><h3>NFMS Session</h3><div class="package-price">$75</div><ul><li>45-minute session</li><li>7 professionally edited photos</li><li>1 location</li><li>1 look</li></ul></article>
     <article class="package featured"><h3>Standard Session</h3><div class="package-price">$100</div><ul><li>1-hour session</li><li>15 professionally edited photos</li><li>1 location</li><li>Up to 2 looks</li></ul></article>
     <article class="package"><h3>Premium Session</h3><div class="package-price">$150</div><ul><li>1.5-hour session</li><li>25 professionally edited photos</li><li>Up to 2 locations</li><li>Up to 3 looks</li></ul></article>
     <article class="package"><h3>Full Session</h3><div class="package-price">$200</div><ul><li>2-hour session</li><li>40 professionally edited photos</li><li>Up to 2 locations</li><li>Up to 4 looks</li></ul></article>
@@ -208,7 +208,7 @@
       <div class="form-field"><label for="client-email">Email Address *</label><input id="client-email" name="Email" type="email" autocomplete="email" required></div>
       <div class="form-field"><label for="client-phone">Phone Number</label><input id="client-phone" name="Phone" type="tel" autocomplete="tel"></div>
       <div class="form-field"><label for="shoot-type">Type Of Shoot *</label><select id="shoot-type" name="Shoot Type" required><option value="">Select one</option><option>Portraits</option><option>Fashion / Modeling</option><option>Wedding</option><option>Graduation</option><option>Event</option><option>Birthday / Celebration</option><option>Lifestyle</option><option>Business / Branding</option><option>Other</option></select></div>
-      <div class="form-field"><label for="package-choice">Package *</label><select id="package-choice" name="Selected Package" required><option value="">Choose a package</option><option value="Quick Shoot - $50">Quick Shoot — $50</option><option value="Basic Session - $75">Basic Session — $75</option><option value="Standard Session - $100">Standard Session — $100</option><option value="Premium Session - $150">Premium Session — $150</option><option value="Full Session - $200">Full Session — $200</option><option value="Event Coverage - Custom Quote">Event Coverage — Custom Quote</option></select></div>
+      <div class="form-field"><label for="package-choice">Package *</label><select id="package-choice" name="Selected Package" required><option value="">Choose a package</option><option value="Quick Shoot - $50">Quick Shoot — $50</option><option value="NFMS Session - $75">NFMS Session — $75</option><option value="Standard Session - $100">Standard Session — $100</option><option value="Premium Session - $150">Premium Session — $150</option><option value="Full Session - $200">Full Session — $200</option><option value="Event Coverage - Custom Quote">Event Coverage — Custom Quote</option></select></div>
       <div class="form-field"><label for="shoot-date">Preferred Date</label><input id="shoot-date" name="Preferred Date" type="date"></div>
       <div class="form-field"><label for="location-choice">Session Location *</label><select id="location-choice" name="Session Location" required><option value="">Choose a location option</option><option value="Photographer's location (20% package discount)">Photographer's location — 20% package discount</option><option value="Mutually agreed location">Mutually agreed location</option><option value="Not sure yet - please discuss">Not sure yet</option></select></div>
       <div class="form-field"><label for="location-details">Preferred Location / City</label><input id="location-details" name="Preferred Location or City" type="text" placeholder="City or location idea"></div>
@@ -311,7 +311,7 @@ const locationChoice = document.getElementById('location-choice');
 const depositEstimate = document.getElementById('deposit-estimate');
 const packagePrices = {
   'Quick Shoot - $50': 50,
-  'Basic Session - $75': 75,
+  'NFMS Session - $75': 75,
   'Standard Session - $100': 100,
   'Premium Session - $150': 150,
   'Full Session - $200': 200
@@ -538,6 +538,7 @@ const root = document.getElementById('portfolio-galleries');
 function buildGallery(item) {
   const section = document.createElement('div');
   section.className = 'category';
+  section.id = 'gallery-' + item.folder;
   section.innerHTML = '<div class="category-head"><h3>' + item.title + '</h3><span>NFMS Photography</span></div><div class="gallery"></div>';
   const gallery = section.querySelector('.gallery');
   root.appendChild(section);
