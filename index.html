@@ -227,7 +227,7 @@
     <p>Still deciding, have questions, or need help planning your shoot? Email directly and we can talk through your ideas.</p>
     <a class="btn" href="mailto:nfms.entertainment@gmail.com?subject=Photography%20Guidance%20Inquiry">Email Me For Guidance</a>
   </div>
-  <form id="booking-request-form" class="booking-form" action="#" method="POST" target="booking-submit-frame">
+  <form id="booking-request-form" class="booking-form" action="https://script.google.com/macros/s/AKfycbyi0_fZQIyi6WkP3RCmkMtuFJwhLffdgXFgjvQRPrImDDDS2CusVf59_7MbWFzSNeVD/exec" method="POST" target="booking-submit-frame">
     <input type="hidden" name="formType" value="booking">
     <div class="form-grid">
       <div class="form-field"><label for="client-name">Your Name *</label><input id="client-name" name="Name" type="text" autocomplete="name" required></div>
@@ -435,17 +435,30 @@ const bookingForm = document.getElementById('booking-request-form');
 const bookingFrame = document.getElementById('booking-submit-frame');
 const bookingStatus = document.getElementById('booking-status');
 let bookingSubmitted = false;
+let bookingResponseTimer = null;
 bookingForm.addEventListener('submit', () => {
   bookingSubmitted = true;
-  bookingForm.action = REVIEWS_API_URL;
   bookingStatus.textContent = 'Sending your booking request…';
+  if (bookingResponseTimer) clearTimeout(bookingResponseTimer);
+  bookingResponseTimer = setTimeout(() => {
+    if (!bookingSubmitted) return;
+    bookingSubmitted = false;
+    bookingStatus.textContent = 'We could not verify that your request reached NFMS Photography. Please email nfms.entertainment@gmail.com so your inquiry is not missed.';
+  }, 15000);
 });
-bookingFrame.addEventListener('load', () => {
-  if (!bookingSubmitted) return;
+window.addEventListener('message', event => {
+  if (event.source !== bookingFrame.contentWindow) return;
+  const response = event.data;
+  if (!response || response.type !== 'nfms-booking-result') return;
+  if (bookingResponseTimer) clearTimeout(bookingResponseTimer);
   bookingSubmitted = false;
-  bookingForm.reset();
-  updateDepositEstimate();
-  bookingStatus.textContent = 'Thank you! Your request has been received. It is not confirmed until NFMS Photography approves the date and receives the 50% deposit.';
+  if (response.success) {
+    bookingForm.reset();
+    updateDepositEstimate();
+    bookingStatus.textContent = 'Thank you! Your booking request was received. It is not confirmed until NFMS Photography approves the date and receives the 50% deposit.';
+  } else {
+    bookingStatus.textContent = 'Your booking request could not be saved: ' + (response.message || 'Please email nfms.entertainment@gmail.com for help.');
+  }
 });
 
 const reviewForm = document.getElementById('client-review-form');
