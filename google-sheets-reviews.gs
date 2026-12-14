@@ -124,7 +124,7 @@ function saveBooking_(params) {
 
   const prices = {
     'Quick Shoot - $50': 50,
-    'Basic Session - $75': 75,
+    'NFMS Session - $75': 75,
     'Standard Session - $100': 100,
     'Premium Session - $150': 150,
     'Full Session - $200': 200
