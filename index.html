@@ -618,6 +618,32 @@
       }
     }
 
+
+    /* MOBILE CATEGORY CAROUSEL: one centered folder per swipe */
+    @media(max-width:600px){
+      .category-carousel-wrap{
+        grid-template-columns:30px minmax(0,1fr) 30px;
+        gap:5px;
+      }
+      .category-carousel{
+        gap:12px;
+        padding:8px 7% 18px;
+        scroll-snap-type:x mandatory;
+        scroll-padding-inline:7%;
+        scroll-behavior:smooth;
+        -webkit-overflow-scrolling:touch;
+        touch-action:pan-x pan-y;
+      }
+      .category-tile{
+        flex:0 0 86%;
+        width:86%;
+        min-width:0;
+        scroll-snap-align:center;
+        scroll-snap-stop:always;
+      }
+      .category-arrow{width:30px;height:40px}
+    }
+
   </style>
 </head>
 <body>
@@ -1127,7 +1153,8 @@ categoryCarousel.addEventListener('focusin', pauseCarousel);
 categoryCarousel.addEventListener('focusout', resumeCarousel);
 function animateCategoryCarousel() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  if (!carouselPaused && categoryCarousel.scrollWidth > categoryCarousel.clientWidth) {
+  if (!window.matchMedia('(max-width:600px)').matches &&
+      !carouselPaused && categoryCarousel.scrollWidth > categoryCarousel.clientWidth) {
     categoryCarousel.scrollLeft += 0.55;
     const loopPoint = categoryCarousel.scrollWidth / 2;
     if (categoryCarousel.scrollLeft >= loopPoint) categoryCarousel.scrollLeft -= loopPoint;
@@ -1135,16 +1162,30 @@ function animateCategoryCarousel() {
   requestAnimationFrame(animateCategoryCarousel);
 }
 requestAnimationFrame(animateCategoryCarousel);
-document.getElementById('category-prev').addEventListener('click', () => {
+function moveCategoryCarousel(direction) {
   pauseCarousel();
-  categoryCarousel.scrollBy({left:-categoryCarousel.clientWidth * 0.8,behavior:'smooth'});
+  if (window.matchMedia('(max-width:600px)').matches) {
+    const tiles = Array.from(categoryCarousel.querySelectorAll('.category-tile'));
+    if (!tiles.length) return;
+    const viewportCenter = categoryCarousel.getBoundingClientRect().left + categoryCarousel.clientWidth / 2;
+    let currentIndex = 0;
+    let smallestDistance = Infinity;
+    tiles.forEach((tile, index) => {
+      const rect = tile.getBoundingClientRect();
+      const distance = Math.abs((rect.left + rect.width / 2) - viewportCenter);
+      if (distance < smallestDistance) { smallestDistance = distance; currentIndex = index; }
+    });
+    const nextIndex = Math.max(0, Math.min(tiles.length - 1, currentIndex + direction));
+    const target = tiles[nextIndex];
+    const targetCenter = target.offsetLeft + target.offsetWidth / 2;
+    categoryCarousel.scrollTo({left:targetCenter - categoryCarousel.clientWidth / 2,behavior:'smooth'});
+  } else {
+    categoryCarousel.scrollBy({left:direction * categoryCarousel.clientWidth * 0.8,behavior:'smooth'});
+  }
   resumeCarousel();
-});
-document.getElementById('category-next').addEventListener('click', () => {
-  pauseCarousel();
-  categoryCarousel.scrollBy({left:categoryCarousel.clientWidth * 0.8,behavior:'smooth'});
-  resumeCarousel();
-});
+}
+document.getElementById('category-prev').addEventListener('click', () => moveCategoryCarousel(-1));
+document.getElementById('category-next').addEventListener('click', () => moveCategoryCarousel(1));
 function showPortfolioCategory(folder) {
   const selected = document.getElementById('gallery-' + folder);
   if (!selected) return;
