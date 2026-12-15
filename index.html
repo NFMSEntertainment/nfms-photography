@@ -346,7 +346,7 @@
 
 
     /* PERSONAL BRANDING, CLEAN IMAGE FRAMES & CONSISTENT LAYOUT */
-    @import url('https://fonts.googleapis.com/css2?family=Satisfy&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Allura&display=swap');
     .topbar .brand{
       font-family:'Satisfy',cursive;
       font-size:36px;
@@ -458,36 +458,23 @@
 
     /* NFMS infinity identity and smoother handwritten wordmark */
     .topbar .brand{
-      display:inline-flex;
-      align-items:center;
-      gap:8px;
-      white-space:nowrap;
-      font-size:27px;
-      line-height:1;
-      letter-spacing:0;
-      text-shadow:0 2px 16px rgba(0,0,0,.42);
-    }
-    .topbar .header-infinity{
-      display:block;
-      width:76px;
-      height:46px;
-      flex:0 0 auto;
-      color:var(--gold-light);
-      overflow:visible;
-    }
-    .topbar .brand-script{
-      font-family:'Satisfy',cursive;
+      display:inline-block;
+      font-family:'Allura',cursive;
+      font-size:36px;
       font-weight:400;
-      font-size:1.12em;
-      letter-spacing:.1px;
+      letter-spacing:.35px;
+      line-height:1;
+      white-space:nowrap;
+      color:var(--gold-light);
+      text-shadow:0 2px 18px rgba(0,0,0,.38);
     }
     .intro-mark{
-      min-height:300px;
-      padding:clamp(22px,4vw,42px);
-      border:0;
-      border-radius:18px;
-      background:radial-gradient(ellipse at center,rgba(185,154,98,.13),rgba(16,15,14,.2) 68%);
-      box-shadow:none;
+      min-height:0;
+      padding:0;
+      border:0!important;
+      border-radius:0!important;
+      background:transparent!important;
+      box-shadow:none!important;
       overflow:visible;
     }
     .nfms-infinity-logo{display:block;width:min(100%,560px);height:auto;overflow:visible;margin:0 auto}
@@ -528,7 +515,7 @@
       text-transform:none!important;
     }
     @media(max-width:520px){
-      .topbar .brand{font-size:23px;gap:5px}.topbar .header-infinity{width:66px;height:41px}
+      .topbar .brand{font-size:31px}
       .intro-mark{min-height:230px;padding:16px 4px}
       .infinity-flow{font-size:15px;letter-spacing:2.5px}
       .infinity-center{font-size:clamp(29px,8vw,38px);letter-spacing:3px}
@@ -539,7 +526,7 @@
 </head>
 <body>
 <header class="topbar"><div class="wrap nav">
-  <a class="brand" href="#home" aria-label="NFMS Photography"><svg class="header-infinity" viewBox="0 0 120 70" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M60 35 C45 10 12 10 12 35 C12 60 45 60 60 35 C75 10 108 10 108 35 C108 60 75 60 60 35" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><g fill="currentColor" font-family="Georgia,serif" font-size="17" font-weight="600" text-anchor="middle"><text x="29" y="27">N</text><text x="91" y="27">F</text><text x="29" y="57">M</text><text x="91" y="57">S</text></g></svg><span class="brand-script">Photography</span></a>
+  <a class="brand" href="#home">NFMS Photography</a>
   <nav class="navlinks"><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#portfolio">Portfolio</a><a href="#booking">Book</a><a href="#collaborate">Collaborate</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a></nav>
 </div></header>
 
