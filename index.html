@@ -458,12 +458,26 @@
 
     /* NFMS infinity identity and smoother handwritten wordmark */
     .topbar .brand{
-      font-family:'Satisfy',cursive;
-      font-size:34px;
-      font-weight:400;
-      letter-spacing:.15px;
+      display:inline-flex;
+      align-items:baseline;
+      gap:9px;
+      white-space:nowrap;
+      font-size:29px;
       line-height:1.08;
+      letter-spacing:0;
       text-shadow:0 2px 16px rgba(0,0,0,.42);
+    }
+    .topbar .brand-main{
+      font-family:'Playfair Display',Georgia,serif;
+      font-weight:600;
+      font-size:1em;
+      letter-spacing:1.8px;
+    }
+    .topbar .brand-script{
+      font-family:'Satisfy',cursive;
+      font-weight:400;
+      font-size:1.16em;
+      letter-spacing:.1px;
     }
     .intro-mark{
       min-height:300px;
@@ -514,7 +528,7 @@
       text-transform:none!important;
     }
     @media(max-width:520px){
-      .topbar .brand{font-size:30px}
+      .topbar .brand{font-size:25px;gap:7px}
       .intro-mark{min-height:230px;padding:16px 4px}
       .infinity-flow{font-size:15px;letter-spacing:2.5px}
       .infinity-center{font-size:42px}
@@ -525,7 +539,7 @@
 </head>
 <body>
 <header class="topbar"><div class="wrap nav">
-  <a class="brand" href="#home">NFMS Photography</a>
+  <a class="brand" href="#home"><span class="brand-main">NFMS</span> <span class="brand-script">Photography</span></a>
   <nav class="navlinks"><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#portfolio">Portfolio</a><a href="#booking">Book</a><a href="#collaborate">Collaborate</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a></nav>
 </div></header>
 
