@@ -163,6 +163,141 @@
       *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
     }
 
+
+    /* NFMS LUXURY EDITORIAL REDESIGN */
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
+    :root{
+      --black:#100f0e;
+      --panel:#191614;
+      --gold:#b99a62;
+      --gold-light:#dfc99e;
+      --cream:#eee7dc;
+      --muted:#b8aea1;
+      --espresso:#25201c;
+      --ivory:#e8dfd0;
+    }
+    body{font-family:'Montserrat',Arial,sans-serif;line-height:1.72;letter-spacing:.01em;background:var(--black);color:var(--cream)}
+    h1,h2,h3,.brand,.package-price,.music-title,.faq-item summary,.intro-mark strong,.discount-note strong,.step b{
+      font-family:'Playfair Display',Georgia,'Times New Roman',serif;
+    }
+    h1{letter-spacing:-.035em;line-height:1.04}
+    h2{letter-spacing:-.018em}
+    p{line-height:1.75}
+    .eyebrow,.navlinks,.btn,.category-head span,.form-field label,.music-kicker{
+      letter-spacing:2px;
+    }
+    .topbar{background:linear-gradient(180deg,rgba(12,11,10,.82),rgba(12,11,10,.08));backdrop-filter:blur(8px)}
+    .brand{letter-spacing:2.6px}
+    .btn{border-radius:2px 18px 2px 18px;padding:15px 25px}
+    .btn.primary{background:linear-gradient(135deg,#c8ad7c,#a98950);border-color:#c8ad7c}
+    .btn:hover{transform:translateY(-2px)}
+    .intro,.portfolio,.pricing,.booking,.reviews,.collab{
+      position:relative;
+      border-radius:clamp(30px,5vw,66px) clamp(30px,5vw,66px) 0 0;
+      margin-top:-26px;
+      overflow:hidden;
+    }
+    .intro,.portfolio,.pricing,.booking,.reviews,.collab{
+      background-color:#151210;
+      background-image:radial-gradient(ellipse at 50% 0%,rgba(185,154,98,.075),transparent 56%);
+    }
+    .intro{background-color:#151210}
+    .portfolio,.pricing,.reviews,.collab{background-color:#171310}
+    .section-head{margin-bottom:56px}
+    .section-head h2{line-height:1.16}
+    .goldline{width:66px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+    .intro-grid{gap:clamp(36px,6vw,82px)}
+    .intro-mark{
+      border-radius:180px 180px 8px 8px;
+      border-color:#9e8150;
+      background:radial-gradient(ellipse at center,#2b241b,#100f0e 72%);
+      box-shadow:0 22px 60px #0005;
+    }
+    .services-grid{gap:16px}
+    .service{
+      border-radius:2px 2px 26px 2px;
+      background:linear-gradient(145deg,#211c18,#151311);
+      padding:30px 22px;
+      min-height:140px;
+    }
+    .service h3{font-size:23px;line-height:1.2}
+    .category-carousel-wrap{gap:18px}
+    .category-tile{
+      border-radius:190px 190px 8px 8px;
+      border-color:#b99a6255;
+      box-shadow:0 18px 42px #0004;
+    }
+    .category-tile:after{inset:42% 0 0;background:linear-gradient(transparent,rgba(12,11,10,.94))}
+    .category-tile span{left:24px;right:24px;bottom:28px;text-align:center}
+    .category-arrow{border-radius:50%;font-family:Arial,sans-serif}
+    .gallery{gap:18px}
+    .gallery figure{
+      border-radius:2px 2px 24px 2px;
+      border-color:#b99a622b;
+      box-shadow:0 12px 34px #0003;
+    }
+    .gallery figure:nth-child(3n + 2){border-radius:110px 110px 5px 5px}
+    .packages{gap:18px}
+    .package{
+      border-radius:2px 2px 28px 2px;
+      padding:28px;
+      background:linear-gradient(150deg,#211c18,#151311);
+      border-color:#b99a6238;
+    }
+    .package.featured{
+      border-color:var(--gold);
+      background:linear-gradient(150deg,#2a2116,#17130f 72%);
+      box-shadow:0 16px 44px #0004,inset 0 0 0 1px #b99a6224;
+    }
+    .package h3{font-size:27px}
+    .package-price{font-size:38px}
+    .discount-note{
+      border-radius:2px 24px 2px 24px;
+      border-color:#9e8150;
+      background:linear-gradient(120deg,#211b13,#171411);
+    }
+    .policy-card{border-top-color:#9e8150}
+    .booking-form,.review-form{
+      border-radius:3px 3px 30px 3px;
+      background:linear-gradient(145deg,#211c18,#151311);
+      border-color:#b99a6240;
+    }
+    .form-field input,.form-field select,.form-field textarea{
+      border-radius:2px 12px 2px 2px;
+      background:#100f0e;
+      border-color:#b99a6245;
+      font-family:'Montserrat',Arial,sans-serif;
+    }
+    .deposit-estimate{border-radius:2px 14px 2px 2px;background:#211b13;border-left-color:var(--gold)}
+    .step{border-top-color:#9e8150}
+    .review-feature{border-radius:180px 180px 8px 8px;background:radial-gradient(ellipse at center,#2b241b,#100f0e 72%)}
+    .review-card{border-radius:2px 18px 2px 2px;background:#1b1714;border-color:#b99a6238}
+    .faq-list{border-top-color:#b99a6245}
+    .faq-item{border-bottom-color:#b99a6238}
+    .faq-item summary{font-size:22px}
+    .music-player{border-radius:3px 18px 3px 18px;background:rgba(24,20,17,.96);border-color:#9e8150}
+    .music-control{border-radius:2px 12px 2px 12px}
+    footer{border-top-color:#b99a6240}
+    ::selection{background:#b99a62;color:#100f0e}
+    @media(max-width:800px){
+      .intro,.portfolio,.pricing,.booking,.reviews,.collab{margin-top:-18px;border-radius:34px 34px 0 0}
+      .category-tile{border-radius:150px 150px 8px 8px}
+      .review-feature{border-radius:120px 120px 8px 8px}
+    }
+    @media(max-width:520px){
+      body{line-height:1.68}
+      .intro,.portfolio,.pricing,.booking,.reviews,.collab{margin-top:-12px;border-radius:26px 26px 0 0}
+      .category-tile{border-radius:130px 130px 7px 7px}
+      .gallery figure:nth-child(3n + 2){border-radius:65px 65px 4px 4px}
+      .service{min-height:116px;padding:22px 15px}
+      .package{padding:23px}
+      .section-head{margin-bottom:40px}
+      .btn{padding:13px 18px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .btn:hover,.service:hover,.package-link:hover .package{transform:none}
+    }
+
   </style>
 </head>
 <body>
