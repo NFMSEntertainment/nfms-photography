@@ -55,7 +55,7 @@
     .category-arrow:hover{background:var(--gold);color:#090909}
     .category-tile:focus-visible,.category-arrow:focus-visible{outline:2px solid var(--gold-light);outline-offset:3px}
     .category[hidden]{display:none!important}
-    @media(max-width:520px){.category-carousel-wrap{grid-template-columns:32px minmax(0,1fr) 32px;gap:6px}.category-arrow{width:32px;height:42px;font-size:25px}.category-tile{flex-basis:92%;height:340px}.category-tile span{font-size:24px}}
+    @media(max-width:600px){.category-carousel{scroll-snap-type:x mandatory;scroll-padding-inline:7%;scroll-behavior:smooth;touch-action:pan-x;overscroll-behavior-x:contain}.category-tile{flex-basis:86%;scroll-snap-align:center;scroll-snap-stop:always}}\n    @media(max-width:520px){.category-carousel-wrap{grid-template-columns:32px minmax(0,1fr) 32px;gap:6px}.category-arrow{width:32px;height:42px;font-size:25px}.category-tile{height:340px}.category-tile span{font-size:24px}}
     .gallery figure{cursor:zoom-in}
     .lightbox{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;padding:64px 20px 24px}
     .lightbox.open{display:flex}
@@ -1175,7 +1175,7 @@ function moveCategoryCarousel(direction) {
       const distance = Math.abs((rect.left + rect.width / 2) - viewportCenter);
       if (distance < smallestDistance) { smallestDistance = distance; currentIndex = index; }
     });
-    const nextIndex = Math.max(0, Math.min(tiles.length - 1, currentIndex + direction));
+    const nextIndex = (currentIndex + direction + tiles.length) % tiles.length;
     const target = tiles[nextIndex];
     const targetCenter = target.offsetLeft + target.offsetWidth / 2;
     categoryCarousel.scrollTo({left:targetCenter - categoryCarousel.clientWidth / 2,behavior:'smooth'});
