@@ -131,7 +131,37 @@
     .faq-item[open] summary:after{content:'−'}
     .faq-item p{max-width:800px;margin:0;padding:0 36px 22px 0;color:var(--muted);font-size:14px}
     .collab{background:#0e0e0e}
-    @media(max-width:800px){.review-layout{grid-template-columns:1fr}}\n    @media(max-width:520px){.review-form{padding:20px 16px}.experience-title{font-size:clamp(34px,9vw,46px)!important}.faq-item summary{font-size:18px;padding:18px 34px 18px 0}.faq-item summary:after{top:13px}}
+    @media(max-width:800px){.review-layout{grid-template-columns:1fr}}
+    @media(max-width:520px){.review-form{padding:20px 16px}.experience-title{font-size:clamp(34px,9vw,46px)!important}.faq-item summary{font-size:18px;padding:18px 34px 18px 0}.faq-item summary:after{top:13px}}
+
+    /* Final visual polish and accessible interaction states */
+    :focus-visible{outline:2px solid var(--gold-light);outline-offset:4px}
+    .navlinks a{position:relative;transition:color .2s}
+    .navlinks a:after{content:"";position:absolute;left:0;right:100%;bottom:-7px;height:1px;background:var(--gold);transition:right .2s}
+    .navlinks a:hover:after,.navlinks a:focus-visible:after{right:0}
+    .intro-mark{position:relative;overflow:hidden}
+    .intro-mark:before{content:"";position:absolute;inset:12px;border:1px solid #c9a45c35;pointer-events:none}
+    .service{position:relative;overflow:hidden;background:linear-gradient(145deg,#171717,#101010);border-color:#ffffff24}
+    .service:before{content:"";position:absolute;top:0;left:0;width:34px;height:1px;background:var(--gold);transition:width .25s}
+    .service:hover:before,.service:focus-visible:before{width:100%}
+    .gallery{gap:16px}
+    .gallery figure{position:relative;border:1px solid #ffffff18;background:#151515;isolation:isolate}
+    .gallery figure:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.18));opacity:0;transition:opacity .3s;pointer-events:none}
+    .gallery figure:hover:after,.gallery figure:focus-visible:after{opacity:1}
+    .gallery img{will-change:transform}
+    .package{height:100%;background:linear-gradient(145deg,#151515,#101010)}
+    .package-link:hover .package{transform:translateY(-3px)}
+    .package.featured{box-shadow:inset 0 0 0 1px #c9a45c18}
+    .btn,.music-control,.category-arrow{transition:background .2s,color .2s,border-color .2s,transform .2s}
+    .btn:focus-visible,.music-control:focus-visible,.category-arrow:focus-visible{outline:2px solid var(--gold-light);outline-offset:3px}
+    .booking-form,.review-form{box-shadow:0 18px 50px #0003}
+    .form-field input:focus-visible,.form-field select:focus-visible,.form-field textarea:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+    @media(max-width:800px){.gallery{gap:12px}}
+    @media(max-width:520px){.gallery{gap:9px}.gallery figure{aspect-ratio:4/5}}
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+    }
 
   </style>
 </head>
@@ -599,6 +629,7 @@ categoryCarousel.addEventListener('mouseleave', resumeCarousel);
 categoryCarousel.addEventListener('focusin', pauseCarousel);
 categoryCarousel.addEventListener('focusout', resumeCarousel);
 function animateCategoryCarousel() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if (!carouselPaused && categoryCarousel.scrollWidth > categoryCarousel.clientWidth) {
     categoryCarousel.scrollLeft += 0.55;
     const loopPoint = categoryCarousel.scrollWidth / 2;
@@ -674,6 +705,9 @@ function buildGallery(item) {
     const img = new Image();
     img.onload = () => {
       const figure = document.createElement('figure');
+      figure.tabIndex = 0;
+      figure.setAttribute('role','button');
+      figure.setAttribute('aria-label','View full-size ' + item.title + ' photograph');
       img.alt = item.title + ' photography by NFMS Photography';
       img.loading = 'lazy';
       figure.appendChild(img);
@@ -717,15 +751,26 @@ function closeLightbox() {
   lightboxImage.removeAttribute('src');
   if (previouslyFocused) previouslyFocused.focus();
 }
-root.addEventListener('click', event => {
-  const image = event.target.closest('.gallery img');
+function openLightboxFromFigure(figure) {
+  const image = figure && figure.querySelector('img');
   if (!image) return;
-  previouslyFocused = image;
+  previouslyFocused = figure;
   lightboxImage.src = image.currentSrc || image.src;
   lightboxImage.alt = image.alt;
   lightbox.classList.add('open');
   document.body.classList.add('lightbox-open');
   closeLightboxButton.focus();
+}
+root.addEventListener('click', event => {
+  const figure = event.target.closest('.gallery figure');
+  if (figure) openLightboxFromFigure(figure);
+});
+root.addEventListener('keydown', event => {
+  if (event.key !== 'Enter' && event.key !== ' ') return;
+  const figure = event.target.closest('.gallery figure[role="button"]');
+  if (!figure) return;
+  event.preventDefault();
+  openLightboxFromFigure(figure);
 });
 closeLightboxButton.addEventListener('click', closeLightbox);
 lightbox.addEventListener('click', event => {
