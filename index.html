@@ -400,6 +400,7 @@ function playPreviousTrack() {
   siteAudio.load();
   startMusic();
 }
+let musicNeedsGesture = false;
 async function startMusic() {
   try {
     if (!siteAudio.src) chooseRandomTrack();
@@ -407,11 +408,13 @@ async function startMusic() {
     musicPlay.textContent = 'Pause';
     musicPlay.setAttribute('aria-label','Pause music');
     musicNote.style.display = 'none';
+    musicNeedsGesture = false;
   } catch (error) {
     musicPlay.textContent = 'Play';
     musicPlay.setAttribute('aria-label','Play music');
     musicNote.style.display = 'block';
-    musicNote.textContent = 'Your browser may block automatic sound. Press Play to listen.';
+    musicNote.textContent = 'Your browser may block automatic sound. Press Play or interact with the page to listen.';
+    musicNeedsGesture = true;
   }
 }
 musicPlay.addEventListener('click', () => {
@@ -443,6 +446,16 @@ siteAudio.addEventListener('pause', () => {
 document.querySelector('.music-player').addEventListener('contextmenu', event => event.preventDefault());
 chooseRandomTrack();
 startMusic();
+
+// If the browser blocks startup autoplay, start audio on the visitor's first
+// interaction anywhere on the page (without interfering with the player buttons).
+function resumeMusicAfterGesture(event) {
+  if (!musicNeedsGesture) return;
+  if (event.target.closest && event.target.closest('.music-control')) return;
+  startMusic();
+}
+document.addEventListener('pointerdown', resumeMusicAfterGesture);
+document.addEventListener('keydown', resumeMusicAfterGesture);
 
 // Google Sheets review connection: paste the deployed Apps Script web-app URL here.
 const REVIEWS_API_URL = 'https://script.google.com/macros/s/AKfycbyi0_fZQIyi6WkP3RCmkMtuFJwhLffdgXFgjvQRPrImDDDS2CusVf59_7MbWFzSNeVD/exec';
