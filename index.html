@@ -140,7 +140,6 @@
     .navlinks a:after{content:"";position:absolute;left:0;right:100%;bottom:-7px;height:1px;background:var(--gold);transition:right .2s}
     .navlinks a:hover:after,.navlinks a:focus-visible:after{right:0}
     .intro-mark{position:relative;overflow:hidden}
-    .intro-mark:before{content:"";position:absolute;inset:12px;border:1px solid #c9a45c35;pointer-events:none}
     .service{position:relative;overflow:hidden;background:linear-gradient(145deg,#171717,#101010);border-color:#ffffff24}
     .service:before{content:"";position:absolute;top:0;left:0;width:34px;height:1px;background:var(--gold);transition:width .25s}
     .service:hover:before,.service:focus-visible:before{width:100%}
@@ -345,11 +344,122 @@
     }
     @media(prefers-reduced-motion:reduce){.music-player.is-playing .music-live-dot{animation:none}.music-control{transition:none}}
 
+
+    /* PERSONAL BRANDING, CLEAN IMAGE FRAMES & CONSISTENT LAYOUT */
+    @import url('https://fonts.googleapis.com/css2?family=Allura&display=swap');
+    .topbar .brand{
+      font-family:'Allura',cursive;
+      font-size:36px;
+      font-weight:400;
+      letter-spacing:.35px;
+      line-height:1;
+      text-transform:none;
+      color:var(--gold-light);
+      text-shadow:0 2px 18px rgba(0,0,0,.38)
+    }
+    .intro-mark{
+      border:1px solid rgba(185,154,98,.72);
+      border-radius:180px 180px 8px 8px;
+      overflow:hidden;
+      box-sizing:border-box;
+      padding:clamp(30px,5vw,52px);
+    }
+    .intro-mark:before{content:none!important}
+    .intro-mark strong{line-height:1.1}
+    .intro-mark span{
+      max-width:25ch;
+      margin:12px auto 0;
+      font-size:clamp(10px,1vw,12px);
+      letter-spacing:2.2px;
+      line-height:1.65;
+      text-wrap:balance
+    }
+    .category-tile,.gallery figure{overflow:hidden;isolation:isolate}
+    .category-tile img,.gallery figure img{
+      display:block;
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      border-radius:inherit
+    }
+    .category-tile img{object-position:center}
+    .gallery figure img{object-position:center}
+    .services-grid{
+      grid-template-columns:repeat(4,minmax(0,1fr));
+      align-items:stretch;
+      gap:16px
+    }
+    .service{
+      min-width:0;
+      min-height:148px;
+      height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      border-radius:18px;
+      padding:22px 18px;
+      transform:none
+    }
+    .service h3{
+      width:100%;
+      margin:0;
+      font-size:clamp(18px,1.8vw,23px);
+      line-height:1.3;
+      text-wrap:balance;
+      overflow-wrap:normal;
+      hyphens:none
+    }
+    .service:hover{transform:translateY(-3px)}
+    .hero p,.intro p,.section-head>p,.step p,.discount-note p,
+    .policy-copy p,.faq-item p,.review-feature p,.cta p{
+      max-width:62ch;
+      text-wrap:pretty;
+      overflow-wrap:normal;
+      word-break:normal;
+      hyphens:none
+    }
+    .section-head>p{margin-left:auto;margin-right:auto}
+    .faq-item summary{text-wrap:pretty}
+    .form-field input,.form-field select,.form-field textarea{
+      min-width:0;
+      max-width:100%;
+      width:100%;
+      box-sizing:border-box;
+      min-height:48px;
+      font:14px 'Montserrat',Arial,sans-serif
+    }
+    .form-field input[type="date"]{
+      display:block;
+      appearance:auto;
+      -webkit-appearance:auto;
+      min-width:0;
+      max-width:100%;
+      width:100%;
+      height:48px;
+      padding:10px 12px;
+      line-height:normal;
+      color-scheme:dark
+    }
+    @media(max-width:800px){
+      .services-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .service{min-height:132px}
+    }
+    @media(max-width:520px){
+      .topbar .brand{font-size:32px;letter-spacing:.2px}
+      .services-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+      .service{min-height:116px;padding:18px 12px;border-radius:15px}
+      .service h3{font-size:17px;line-height:1.28}
+      .intro-mark{min-height:270px}
+      .intro-mark span{letter-spacing:1.5px}
+      .form-field input[type="date"]{height:46px;padding:9px 10px}
+    }
+
   </style>
 </head>
 <body>
 <header class="topbar"><div class="wrap nav">
-  <a class="brand" href="#home">NFMS PHOTOGRAPHY</a>
+  <a class="brand" href="#home">NFMS Photography</a>
   <nav class="navlinks"><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#portfolio">Portfolio</a><a href="#booking">Book</a><a href="#collaborate">Collaborate</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a></nav>
 </div></header>
 
@@ -365,7 +475,7 @@
   <div><div class="eyebrow">The Vision</div><h2>NFMS<br><span style="color:var(--gold-light);font-style:italic">Perspective.</span></h2>
   <p>I believe a photograph should do more than show what a moment looked like. It should bring you back to how it felt. My approach blends creative direction with genuine moments to create images that feel elevated, personal, and lasting.</p>
   <p>From portraits and celebrations to meaningful milestones, I bring intention to every detail and every frame.</p></div>
-  <div class="intro-mark"><strong>NFMS</strong><span>Photography · Artistry · Perspective</span></div>
+  <div class="intro-mark"><strong>NFMS</strong><span>Nurturing Frames · Meaningful Stories</span></div>
 </div></section>
 
 <section id="experience"><div class="wrap">
@@ -397,7 +507,7 @@
     <a class="package-link" href="#booking" data-package="Full Session - $200" aria-label="Choose Full Session and go to booking"><article class="package"><h3>Full Session</h3><div class="package-price">$200</div><ul><li>2-hour session</li><li>40 professionally edited photos</li><li>Up to 2 locations</li><li>Up to 4 looks</li></ul></article></a>
     <a class="package-link" href="#booking" data-package="Event Coverage - Custom Quote" aria-label="Choose Event Coverage and go to booking"><article class="package"><h3>Event Coverage</h3><div class="package-price">Inquire</div><ul><li>50+ professionally edited photos</li><li>Coverage time and pricing customized</li><li>Locations and looks vary by event</li><li>Custom quote based on your needs</li></ul></article></a>
   </div>
-  <div class="discount-note"><strong>Save 20% At The Photographer's Location</strong><p>Available on standard session packages only. Discount does not apply to event coverage, additional services, additional locations, or travel fees.</p></div>
+  <div class="discount-note"><strong>Save 20% When We Shoot At A Location I Choose</strong><p>Available on standard session packages only. Discount does not apply to event coverage, additional services, additional locations, or travel fees.</p></div>
   <div class="policy-grid">
     <article class="policy-card"><h3>Location Policy</h3><div class="policy-copy"><p>Sessions may take place at the photographer's location or at a mutually agreed-upon location. Additional locations are $25 each. Travel time between locations is included in your scheduled session time. Additional travel fees may apply outside the standard service area.</p></div></article>
     <article class="policy-card"><h3>Outfits &amp; Looks</h3><div class="policy-copy"><p>A look means a complete outfit or style change. Outfit changes count toward your scheduled session time. Please arrive prepared with outfits, accessories, and anything you'd like included. Additional looks may be possible depending on the package and remaining time.</p></div></article>
@@ -432,7 +542,7 @@
       <div class="form-field"><label for="shoot-type">Type Of Shoot *</label><select id="shoot-type" name="Shoot Type" required><option value="">Select one</option><option>Portraits</option><option>Fashion / Modeling</option><option>Wedding</option><option>Graduation</option><option>Event</option><option>Birthday / Celebration</option><option>Lifestyle</option><option>Business / Branding</option><option>Other</option></select></div>
       <div class="form-field"><label for="package-choice">Package *</label><select id="package-choice" name="Selected Package" required><option value="">Choose a package</option><option value="Quick Shoot - $50">Quick Shoot — $50</option><option value="NFMS Session - $75">NFMS Session — $75</option><option value="Standard Session - $100">Standard Session — $100</option><option value="Premium Session - $150">Premium Session — $150</option><option value="Full Session - $200">Full Session — $200</option><option value="Event Coverage - Custom Quote">Event Coverage — Custom Quote</option></select></div>
       <div class="form-field"><label for="shoot-date">Preferred Date</label><input id="shoot-date" name="Preferred Date" type="date"></div>
-      <div class="form-field"><label for="location-choice">Session Location *</label><select id="location-choice" name="Session Location" required><option value="">Choose a location option</option><option value="Photographer's location (20% package discount)">Photographer's location — 20% package discount</option><option value="Mutually agreed location">Mutually agreed location</option><option value="Not sure yet - please discuss">Not sure yet</option></select></div>
+      <div class="form-field"><label for="location-choice">Session Location *</label><select id="location-choice" name="Session Location" required><option value="">Choose a location option</option><option value="Photographer's location (20% package discount)">A Location I Choose — 20% Package Discount</option><option value="Mutually agreed location">Mutually agreed location</option><option value="Not sure yet - please discuss">Not sure yet</option></select></div>
       <div class="form-field"><label for="location-details">Preferred Location / City</label><input id="location-details" name="Preferred Location or City" type="text" placeholder="City or location idea"></div>
       <div class="form-field full"><label for="session-ideas">Tell Me About Your Vision</label><textarea id="session-ideas" name="Session Details" placeholder="Share your ideas, event details, preferred looks, questions, or anything else I should know."></textarea></div>
     </div>
@@ -491,14 +601,14 @@
   <div class="section-head"><div class="eyebrow">Good To Know</div><h2>Frequently Asked Questions</h2><div class="goldline"></div>
   <p>A few helpful details before we plan your session. If you have a question that is not covered here, just reach out.</p></div>
   <div class="faq-list">
-    <details class="faq-item"><summary>How do I book a photography session?</summary><p>Choose a package and submit the booking request form. I will follow up to discuss your details and confirm availability. Your date is secured only after availability is confirmed and the 50% non-refundable retainer is received.</p></details>
-    <details class="faq-item"><summary>When is the remaining balance due?</summary><p>The remaining balance is due before or on the day of your session. Any additional locations, services, or applicable travel fees will be discussed and confirmed separately.</p></details>
-    <details class="faq-item"><summary>How many edited photos will I receive?</summary><p>Each package includes a set number of professionally edited images, listed in the Packages &amp; Pricing section. Additional images may be available for purchase depending on the session.</p></details>
-    <details class="faq-item"><summary>How will I receive my photos?</summary><p>Final edited images are delivered digitally. Delivery details will be shared after your session. If you have a deadline or are planning around a special event, please mention it when you inquire.</p></details>
-    <details class="faq-item"><summary>Can I bring multiple outfits or change locations?</summary><p>Yes, within the limits of your selected package. A look means a complete outfit or style change, and outfit changes count toward your session time. Additional locations are $25 each; travel time between locations also counts toward your scheduled time.</p></details>
-    <details class="faq-item"><summary>What if I need to reschedule?</summary><p>Sessions may be rescheduled up to two times, subject to availability. At least 24 hours' notice is appreciated. The booking retainer is non-refundable.</p></details>
-    <details class="faq-item"><summary>Do you photograph events and travel outside Virginia?</summary><p>Event coverage is customized based on the event, duration, location, and coverage requested. NFMS Photography is based in Virginia and serves Virginia, the DMV, and surrounding areas. Additional travel fees may apply outside the standard service area.</p></details>
-    <details class="faq-item"><summary>Can you help me plan the look or creative direction?</summary><p>Absolutely. Share your ideas, inspiration, outfits, and the feeling you want your images to capture. We can discuss poses, locations, and creative direction before your session.</p></details>
+    <details class="faq-item"><summary>How Do I Book A Photography Session?</summary><p>Choose a package and submit the booking request form. I will follow up to discuss your details and confirm availability. Your date is secured only after availability is confirmed and the 50% non-refundable retainer is received.</p></details>
+    <details class="faq-item"><summary>When Is The Remaining Balance Due?</summary><p>The remaining balance is due before or on the day of your session. Any additional locations, services, or applicable travel fees will be discussed and confirmed separately.</p></details>
+    <details class="faq-item"><summary>How Many Edited Photos Will I Receive?</summary><p>Each package includes a set number of professionally edited images, listed in the Packages &amp; Pricing section. Additional images may be available for purchase depending on the session.</p></details>
+    <details class="faq-item"><summary>How Will I Receive My Photos?</summary><p>Final edited images are delivered digitally. Delivery details will be shared after your session. If you have a deadline or are planning around a special event, please mention it when you inquire.</p></details>
+    <details class="faq-item"><summary>Can I Bring Multiple Outfits Or Change Locations?</summary><p>Yes, within the limits of your selected package. A look means a complete outfit or style change, and outfit changes count toward your session time. Additional locations are $25 each; travel time between locations also counts toward your scheduled time.</p></details>
+    <details class="faq-item"><summary>What If I Need To Reschedule?</summary><p>Sessions may be rescheduled up to two times, subject to availability. At least 24 hours' notice is appreciated. The booking retainer is non-refundable.</p></details>
+    <details class="faq-item"><summary>Do You Photograph Events And Travel Outside Of Virginia?</summary><p>Event coverage is customized based on the event, duration, location, and coverage requested. NFMS Photography is based in Virginia and serves Virginia, the DMV, and surrounding areas. Additional travel fees may apply outside the standard service area.</p></details>
+    <details class="faq-item"><summary>Can You Help Me Plan The Look Or Creative Direction?</summary><p>Absolutely. Share your ideas, inspiration, outfits, and the feeling you want your images to capture. We can discuss poses, locations, and creative direction before your session.</p></details>
   </div>
 </div></section>
 
