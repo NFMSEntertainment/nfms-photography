@@ -43,17 +43,19 @@
     .services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.service{padding:28px 18px;border:1px solid #ffffff20;background:var(--panel);min-height:125px;display:flex;align-items:flex-end;transition:.25s}.service:hover{border-color:var(--gold);transform:translateY(-3px)}.service h3{font-size:21px;margin:0;color:var(--gold-light)}
     .portfolio{background:#0e0e0e}.category{margin:52px 0}.category-head{display:flex;justify-content:space-between;align-items:end;border-bottom:1px solid #ffffff25;padding-bottom:12px;margin-bottom:18px}.category-head h3{font-size:28px;margin:0}.category-head span{font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
     .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.gallery figure{margin:0;aspect-ratio:4/5;background:#171717;overflow:hidden}.gallery img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.gallery figure:hover img{transform:scale(1.04)}.empty-note{color:#817b70;font-size:13px;padding:20px 0}
-    .category-carousel-wrap{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;gap:12px;align-items:center;margin:28px 0 46px}
-    .category-carousel{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 16px;scrollbar-width:thin;scrollbar-color:var(--gold) #242424}
-    .category-tile{position:relative;display:block;flex:0 0 clamp(210px,28%,310px);height:250px;overflow:hidden;border:1px solid #ffffff30;background:linear-gradient(145deg,#292115,#101010);scroll-snap-align:start;text-decoration:none}
-    .category-tile img{width:100%;height:100%;object-fit:cover;display:block;opacity:.72;transition:transform .45s,opacity .45s}
-    .category-tile:hover img{transform:scale(1.06);opacity:.9}
-    .category-tile:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.9))}
-    .category-tile span{position:absolute;z-index:1;left:18px;right:12px;bottom:18px;color:var(--cream);font:24px Georgia,serif}
-    .category-arrow{height:42px;width:42px;border:1px solid var(--gold);background:#17130c;color:var(--gold-light);font-size:30px;line-height:1;cursor:pointer}
+    .category-carousel-wrap{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:14px;align-items:center;margin:30px 0 46px}
+    .category-carousel{display:flex;gap:18px;overflow-x:auto;scroll-behavior:auto;padding:6px 2px 18px;scrollbar-width:none;overscroll-behavior-x:contain}
+    .category-carousel::-webkit-scrollbar{display:none}
+    .category-tile{position:relative;display:block;flex:0 0 clamp(300px,38%,440px);height:330px;overflow:hidden;border:1px solid #ffffff30;background:linear-gradient(145deg,#292115,#101010);text-decoration:none}
+    .category-tile img{width:100%;height:100%;object-fit:cover;display:block;opacity:.76;transition:transform .45s,opacity .45s}
+    .category-tile:hover img{transform:scale(1.06);opacity:.95}
+    .category-tile:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.92))}
+    .category-tile span{position:absolute;z-index:1;left:22px;right:12px;bottom:22px;color:var(--cream);font:clamp(25px,3vw,34px) Georgia,serif}
+    .category-arrow{height:48px;width:48px;border:1px solid var(--gold);background:#17130c;color:var(--gold-light);font-size:34px;line-height:1;cursor:pointer}
     .category-arrow:hover{background:var(--gold);color:#090909}
     .category-tile:focus-visible,.category-arrow:focus-visible{outline:2px solid var(--gold-light);outline-offset:3px}
-    @media(max-width:520px){.category-carousel-wrap{grid-template-columns:30px minmax(0,1fr) 30px;gap:6px}.category-arrow{width:30px;height:38px;font-size:24px}.category-tile{flex-basis:78%;height:220px}.category-tile span{font-size:21px}}
+    .category[hidden]{display:none!important}
+    @media(max-width:520px){.category-carousel-wrap{grid-template-columns:32px minmax(0,1fr) 32px;gap:6px}.category-arrow{width:32px;height:42px;font-size:25px}.category-tile{flex-basis:86%;height:290px}.category-tile span{font-size:24px}}
     .gallery figure{cursor:zoom-in}
     .lightbox{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;padding:64px 20px 24px}
     .lightbox.open{display:flex}
@@ -556,13 +558,70 @@ galleries.forEach(item => {
   item.carouselPreview = preview;
   categoryCarousel.appendChild(tile);
 });
-document.getElementById('category-prev').addEventListener('click', () => categoryCarousel.scrollBy({left:-categoryCarousel.clientWidth * 0.8,behavior:'smooth'}));
-document.getElementById('category-next').addEventListener('click', () => categoryCarousel.scrollBy({left:categoryCarousel.clientWidth * 0.8,behavior:'smooth'}));
+const categoryTiles = Array.from(categoryCarousel.children);
+categoryTiles.forEach(tile => categoryCarousel.appendChild(tile.cloneNode(true)));
+let carouselPaused = false;
+let resumeCarouselTimer;
+const pauseCarousel = () => { carouselPaused = true; clearTimeout(resumeCarouselTimer); };
+const resumeCarousel = () => {
+  clearTimeout(resumeCarouselTimer);
+  resumeCarouselTimer = setTimeout(() => { carouselPaused = false; }, 1800);
+};
+categoryCarousel.addEventListener('pointerdown', pauseCarousel);
+categoryCarousel.addEventListener('pointerup', resumeCarousel);
+categoryCarousel.addEventListener('pointercancel', resumeCarousel);
+categoryCarousel.addEventListener('mouseenter', pauseCarousel);
+categoryCarousel.addEventListener('mouseleave', resumeCarousel);
+categoryCarousel.addEventListener('focusin', pauseCarousel);
+categoryCarousel.addEventListener('focusout', resumeCarousel);
+function animateCategoryCarousel() {
+  if (!carouselPaused && categoryCarousel.scrollWidth > categoryCarousel.clientWidth) {
+    categoryCarousel.scrollLeft += 0.55;
+    const loopPoint = categoryCarousel.scrollWidth / 2;
+    if (categoryCarousel.scrollLeft >= loopPoint) categoryCarousel.scrollLeft -= loopPoint;
+  }
+  requestAnimationFrame(animateCategoryCarousel);
+}
+requestAnimationFrame(animateCategoryCarousel);
+document.getElementById('category-prev').addEventListener('click', () => {
+  pauseCarousel();
+  categoryCarousel.scrollBy({left:-categoryCarousel.clientWidth * 0.8,behavior:'smooth'});
+  resumeCarousel();
+});
+document.getElementById('category-next').addEventListener('click', () => {
+  pauseCarousel();
+  categoryCarousel.scrollBy({left:categoryCarousel.clientWidth * 0.8,behavior:'smooth'});
+  resumeCarousel();
+});
+function showPortfolioCategory(folder) {
+  const selected = document.getElementById('gallery-' + folder);
+  if (!selected) return;
+  root.querySelectorAll('.category').forEach(section => { section.hidden = section !== selected; });
+  selected.scrollIntoView({behavior:'smooth',block:'start'});
+}
+categoryCarousel.addEventListener('click', event => {
+  const tile = event.target.closest('.category-tile');
+  if (!tile) return;
+  event.preventDefault();
+  const folder = tile.getAttribute('href').replace('#gallery-','');
+  showPortfolioCategory(folder);
+  history.replaceState(null,'','#gallery-' + folder);
+});
+document.addEventListener('click', event => {
+  const serviceLink = event.target.closest('.service[href^="#gallery-"]');
+  if (!serviceLink) return;
+  event.preventDefault();
+  const folder = serviceLink.getAttribute('href').replace('#gallery-','');
+  document.getElementById('portfolio').scrollIntoView({behavior:'smooth',block:'start'});
+  showPortfolioCategory(folder);
+  history.replaceState(null,'','#gallery-' + folder);
+});
 
 function buildGallery(item) {
   const section = document.createElement('div');
   section.className = 'category';
   section.id = 'gallery-' + item.folder;
+  section.hidden = true;
   section.innerHTML = '<div class="category-head"><h3>' + item.title + '</h3><span>NFMS Photography</span></div><div class="gallery"></div>';
   const gallery = section.querySelector('.gallery');
   root.appendChild(section);
@@ -595,7 +654,17 @@ function buildGallery(item) {
       img.loading = 'lazy';
       figure.appendChild(img);
       gallery.appendChild(figure);
-      if (found === 0 && item.carouselPreview) item.carouselPreview.src = img.src;
+      if (found === 0 && item.carouselPreview) {
+        item.carouselPreview.src = img.src;
+        const duplicate = item.carouselTile.cloneNode(true);
+        const duplicateImage = duplicate.querySelector('img');
+        if (duplicateImage) duplicateImage.src = img.src;
+        const originals = Array.from(categoryCarousel.children).slice(0, galleries.length);
+        const originalIndex = originals.indexOf(item.carouselTile);
+        if (originalIndex >= 0 && categoryCarousel.children[originalIndex + galleries.length]) {
+          categoryCarousel.children[originalIndex + galleries.length].querySelector('img').src = img.src;
+        }
+      }
       found++;
       misses = 0;
       checkCandidate(number + 1, 0);
