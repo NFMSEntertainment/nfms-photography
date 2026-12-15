@@ -1241,6 +1241,8 @@ function buildGallery(item) {
   let found = 0;
   // Prefer JPEG uploads, which are commonly added alongside older JPG versions.
   const extensions = ['jpeg','jpg','png','webp'];
+  // Change this version whenever gallery uploads are replaced, so browsers request fresh image files.
+  const galleryImageVersion = '20261215-1';
 
   function checkCandidate(number, candidateIndex) {
     // Scan the full numbered range so a missing number never hides later uploads.
@@ -1288,7 +1290,7 @@ function buildGallery(item) {
       checkCandidate(number + 1, 0);
     };
     img.onerror = () => checkCandidate(number, candidateIndex + 1);
-    img.src = paths[candidateIndex];
+    img.src = paths[candidateIndex] + '?v=' + galleryImageVersion;
   }
   checkCandidate(1, 0);
 }
