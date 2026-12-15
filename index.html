@@ -346,9 +346,9 @@
 
 
     /* PERSONAL BRANDING, CLEAN IMAGE FRAMES & CONSISTENT LAYOUT */
-    @import url('https://fonts.googleapis.com/css2?family=Allura&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Satisfy&display=swap');
     .topbar .brand{
-      font-family:'Allura',cursive;
+      font-family:'Satisfy',cursive;
       font-size:36px;
       font-weight:400;
       letter-spacing:.35px;
@@ -455,6 +455,72 @@
       .form-field input[type="date"]{height:48px;padding:10px 10px}
     }
 
+
+    /* NFMS infinity identity and smoother handwritten wordmark */
+    .topbar .brand{
+      font-family:'Satisfy',cursive;
+      font-size:34px;
+      font-weight:400;
+      letter-spacing:.15px;
+      line-height:1.08;
+      text-shadow:0 2px 16px rgba(0,0,0,.42);
+    }
+    .intro-mark{
+      min-height:300px;
+      padding:clamp(22px,4vw,42px);
+      border:0;
+      border-radius:18px;
+      background:radial-gradient(ellipse at center,rgba(185,154,98,.13),rgba(16,15,14,.2) 68%);
+      box-shadow:none;
+      overflow:visible;
+    }
+    .nfms-infinity-logo{display:block;width:min(100%,560px);height:auto;overflow:visible;margin:0 auto}
+    .infinity-stroke{
+      fill:none;
+      stroke:var(--gold-light);
+      stroke-width:3.2;
+      stroke-linecap:round;
+      stroke-linejoin:round;
+      opacity:.88;
+    }
+    .infinity-flow{
+      fill:var(--gold-light);
+      font-family:'Montserrat',Arial,sans-serif;
+      font-size:14px;
+      font-weight:600;
+      letter-spacing:3px;
+    }
+    .infinity-center{
+      fill:var(--cream);
+      stroke:var(--black);
+      stroke-width:8px;
+      paint-order:stroke fill;
+      font-family:'Playfair Display',Georgia,serif;
+      font-size:43px;
+      font-weight:500;
+      letter-spacing:5px;
+    }
+    .nfms-tagline{
+      display:block;
+      max-width:none!important;
+      margin:12px auto 0!important;
+      color:var(--gold-light)!important;
+      font-family:'Playfair Display',Georgia,serif;
+      font-size:clamp(14px,1.7vw,18px)!important;
+      font-style:italic;
+      font-weight:400;
+      letter-spacing:.45px!important;
+      line-height:1.5!important;
+      text-transform:none!important;
+    }
+    @media(max-width:520px){
+      .topbar .brand{font-size:30px}
+      .intro-mark{min-height:230px;padding:16px 4px}
+      .infinity-flow{font-size:15px;letter-spacing:2.5px}
+      .infinity-center{font-size:42px}
+      .nfms-tagline{font-size:14px!important}
+    }
+
   </style>
 </head>
 <body>
@@ -475,7 +541,17 @@
   <div><div class="eyebrow">The Vision</div><h2>NFMS<br><span style="color:var(--gold-light);font-style:italic">Perspective.</span></h2>
   <p>I believe a photograph should do more than show what a moment looked like. It should bring you back to how it felt. My approach blends creative direction with genuine moments to create images that feel elevated, personal, and lasting.</p>
   <p>From portraits and celebrations to meaningful milestones, I bring intention to every detail and every frame.</p></div>
-  <div class="intro-mark"><strong>NFMS</strong><span>Nurturing Frames · Meaningful Stories</span></div>
+  <div class="intro-mark" role="img" aria-label="NFMS infinity emblem with the letters NFMS flowing around the infinity loops and NFMS at the center. Nostalgic Frames, Meaningful Stories.">
+    <svg class="nfms-infinity-logo" viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <path id="nfms-infinity-path" d="M300 150 C220 35 78 42 78 150 C78 258 220 265 300 150 C380 35 522 42 522 150 C522 258 380 265 300 150"/>
+      </defs>
+      <path class="infinity-stroke" d="M300 150 C220 35 78 42 78 150 C78 258 220 265 300 150 C380 35 522 42 522 150 C522 258 380 265 300 150"/>
+      <text class="infinity-flow"><textPath href="#nfms-infinity-path" startOffset="2%">N F M S  ·  N F M S  ·  N F M S  ·  N F M S  ·  N F M S  ·  N F M S  ·</textPath></text>
+      <text class="infinity-center" x="300" y="161" text-anchor="middle">NFMS</text>
+    </svg>
+    <span class="nfms-tagline">Nostalgic Frames · Meaningful Stories</span>
+  </div>
 </div></section>
 
 <section id="experience"><div class="wrap">
