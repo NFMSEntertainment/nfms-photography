@@ -298,6 +298,53 @@
       .btn:hover,.service:hover,.package-link:hover .package{transform:none}
     }
 
+
+    /* NFMS RADIO — MATCHING LUXURY PLAYER */
+    .music-player{
+      max-width:560px;left:50%;right:auto;bottom:22px;transform:translateX(-50%);
+      width:min(calc(100% - 32px),560px);display:grid;
+      grid-template-columns:42px minmax(0,1fr) auto;gap:14px;align-items:center;
+      padding:14px 17px;border:1px solid rgba(185,154,98,.65);
+      border-radius:3px 22px 3px 22px;
+      background:linear-gradient(115deg,rgba(31,26,21,.97),rgba(13,12,11,.98));
+      box-shadow:0 16px 48px rgba(0,0,0,.55),inset 0 1px rgba(255,255,255,.035);
+      backdrop-filter:blur(18px)
+    }
+    .music-brandmark{
+      width:40px;height:40px;display:grid;place-items:center;
+      border:1px solid var(--gold);border-radius:50%;
+      color:var(--gold-light);font:italic 24px 'Playfair Display',Georgia,serif;
+      box-shadow:inset 0 0 18px rgba(185,154,98,.12)
+    }
+    .music-meta{min-width:0;flex:1}
+    .music-kicker{display:flex;align-items:center;gap:7px;color:var(--gold);font:600 8px 'Montserrat',sans-serif;letter-spacing:1.7px}
+    .music-live-dot{width:6px;height:6px;border-radius:50%;background:#8c806c;display:inline-block}
+    .music-player.is-playing .music-live-dot{background:var(--gold-light);box-shadow:0 0 10px var(--gold);animation:nfmsPulse 1.8s ease-in-out infinite}
+    .music-title{display:block;color:var(--cream);font:500 17px 'Playfair Display',Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.35}
+    .music-artist{display:block;color:var(--muted);font:10px 'Montserrat',sans-serif;letter-spacing:.4px}
+    .music-progress{height:2px;background:rgba(232,223,208,.16);margin-top:8px;overflow:hidden}
+    .music-progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,#9e8150,#e1c995);transition:width .2s linear}
+    .music-controls{display:flex;align-items:center;gap:7px;flex-shrink:0}
+    .music-control{display:grid;place-items:center;min-width:34px;height:34px;padding:0;border:1px solid rgba(185,154,98,.5);border-radius:50%;background:transparent;color:var(--gold-light);font:20px 'Montserrat',sans-serif;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+    .music-control:hover{background:rgba(185,154,98,.14);border-color:var(--gold-light);transform:translateY(-1px)}
+    .music-toggle{min-width:68px;height:36px;padding:0 13px;border-radius:2px 13px 2px 13px;background:linear-gradient(130deg,#c8ad7c,#a98950);color:#17130d;border-color:#c8ad7c;font:600 9px 'Montserrat',sans-serif;letter-spacing:1.1px;text-transform:uppercase}
+    .music-toggle:hover{background:var(--gold-light);color:#100f0e}
+    .music-note{display:none;color:var(--muted);font:9px 'Montserrat',sans-serif;line-height:1.4;margin-top:5px}
+    @keyframes nfmsPulse{0%,100%{opacity:.65;box-shadow:0 0 3px var(--gold)}50%{opacity:1;box-shadow:0 0 11px var(--gold)}}
+    body{padding-bottom:112px}
+    @media(max-width:520px){
+      .music-player{bottom:10px;width:calc(100% - 20px);grid-template-columns:32px minmax(0,1fr) auto;gap:9px;padding:10px 11px;border-radius:3px 17px 3px 17px}
+      .music-brandmark{width:31px;height:31px;font-size:19px}
+      .music-kicker{font-size:7px;letter-spacing:1.15px}
+      .music-title{font-size:14px}
+      .music-artist{font-size:9px}
+      .music-controls{gap:4px}
+      .music-control{min-width:29px;height:29px;font-size:18px}
+      .music-toggle{min-width:57px;height:31px;font-size:8px;padding:0 9px}
+      body{padding-bottom:92px}
+    }
+    @media(prefers-reduced-motion:reduce){.music-player.is-playing .music-live-dot{animation:none}.music-control{transition:none}}
+
   </style>
 </head>
 <body>
@@ -461,17 +508,19 @@
   <div class="actions" style="justify-content:center"><a class="btn primary" href="#booking">Submit A Booking Request</a><a class="btn" href="mailto:nfms.entertainment@gmail.com?subject=Photography%20Guidance%20Inquiry">Email Me For Guidance</a><a class="btn" href="https://www.instagram.com/nfms.photography/" target="_blank" rel="noopener">Instagram @nfms.photography</a></div>
 </div></section>
 </main>
-<div class="music-player" aria-label="NFMS music player">
+<div class="music-player" aria-label="NFMS Radio music player">
+  <div class="music-brandmark" aria-hidden="true">N</div>
   <div class="music-meta">
-    <span class="music-kicker">NFMS Radio · Now Playing</span>
+    <span class="music-kicker"><span class="music-live-dot"></span> NFMS RADIO · YOUR SOUNDTRACK</span>
     <span class="music-title" id="music-title">Do Ya Thing</span>
     <span class="music-artist" id="music-artist">NFMS ky</span>
+    <div class="music-progress" aria-hidden="true"><span id="music-progress-fill"></span></div>
     <span class="music-note" id="music-note" aria-live="polite">Starting music…</span>
   </div>
   <div class="music-controls">
-    <button class="music-control" id="music-previous" type="button" aria-label="Previous song">Back</button>
-    <button class="music-control" id="music-play" type="button" aria-label="Play music">Play</button>
-    <button class="music-control" id="music-next" type="button" aria-label="Next song">Next</button>
+    <button class="music-control music-skip" id="music-previous" type="button" aria-label="Previous song" title="Previous song">‹</button>
+    <button class="music-control music-toggle" id="music-play" type="button" aria-label="Play music">Play</button>
+    <button class="music-control music-skip" id="music-next" type="button" aria-label="Next song" title="Next song">›</button>
   </div>
   <audio id="site-audio" preload="none" playsinline></audio>
 </div>
@@ -527,6 +576,8 @@ const musicArtist = document.getElementById('music-artist');
 const musicPlay = document.getElementById('music-play');
 const musicPrevious = document.getElementById('music-previous');
 const musicNext = document.getElementById('music-next');
+const musicProgressFill = document.getElementById('music-progress-fill');
+const musicPlayer = document.querySelector('.music-player');
 const musicTracks = [
   {title:'Distractions', file:'NFMS-ky-Distractions.mp3'},
   {title:'Do Ya Thing', file:'NFMS-ky-Do-Ya-Thing.mp3'},
@@ -610,11 +661,21 @@ siteAudio.addEventListener('ended', () => {
   chooseRandomTrack();
   startMusic();
 });
+siteAudio.addEventListener('timeupdate', () => {
+  if (musicProgressFill && Number.isFinite(siteAudio.duration) && siteAudio.duration > 0) {
+    musicProgressFill.style.width = (siteAudio.currentTime / siteAudio.duration * 100) + '%';
+  }
+});
+siteAudio.addEventListener('loadedmetadata', () => {
+  if (musicProgressFill) musicProgressFill.style.width = '0%';
+});
 siteAudio.addEventListener('play', () => {
+  musicPlayer.classList.add('is-playing');
   musicPlay.textContent = 'Pause';
   musicPlay.setAttribute('aria-label','Pause music');
 });
 siteAudio.addEventListener('pause', () => {
+  musicPlayer.classList.remove('is-playing');
   musicPlay.textContent = 'Play';
   musicPlay.setAttribute('aria-label','Play music');
 });
