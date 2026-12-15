@@ -43,6 +43,17 @@
     .services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.service{padding:28px 18px;border:1px solid #ffffff20;background:var(--panel);min-height:125px;display:flex;align-items:flex-end;transition:.25s}.service:hover{border-color:var(--gold);transform:translateY(-3px)}.service h3{font-size:21px;margin:0;color:var(--gold-light)}
     .portfolio{background:#0e0e0e}.category{margin:52px 0}.category-head{display:flex;justify-content:space-between;align-items:end;border-bottom:1px solid #ffffff25;padding-bottom:12px;margin-bottom:18px}.category-head h3{font-size:28px;margin:0}.category-head span{font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
     .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.gallery figure{margin:0;aspect-ratio:4/5;background:#171717;overflow:hidden}.gallery img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.gallery figure:hover img{transform:scale(1.04)}.empty-note{color:#817b70;font-size:13px;padding:20px 0}
+    .category-carousel-wrap{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;gap:12px;align-items:center;margin:28px 0 46px}
+    .category-carousel{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 16px;scrollbar-width:thin;scrollbar-color:var(--gold) #242424}
+    .category-tile{position:relative;display:block;flex:0 0 clamp(210px,28%,310px);height:250px;overflow:hidden;border:1px solid #ffffff30;background:linear-gradient(145deg,#292115,#101010);scroll-snap-align:start;text-decoration:none}
+    .category-tile img{width:100%;height:100%;object-fit:cover;display:block;opacity:.72;transition:transform .45s,opacity .45s}
+    .category-tile:hover img{transform:scale(1.06);opacity:.9}
+    .category-tile:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.9))}
+    .category-tile span{position:absolute;z-index:1;left:18px;right:12px;bottom:18px;color:var(--cream);font:24px Georgia,serif}
+    .category-arrow{height:42px;width:42px;border:1px solid var(--gold);background:#17130c;color:var(--gold-light);font-size:30px;line-height:1;cursor:pointer}
+    .category-arrow:hover{background:var(--gold);color:#090909}
+    .category-tile:focus-visible,.category-arrow:focus-visible{outline:2px solid var(--gold-light);outline-offset:3px}
+    @media(max-width:520px){.category-carousel-wrap{grid-template-columns:30px minmax(0,1fr) 30px;gap:6px}.category-arrow{width:30px;height:38px;font-size:24px}.category-tile{flex-basis:78%;height:220px}.category-tile span{font-size:21px}}
     .gallery figure{cursor:zoom-in}
     .lightbox{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;padding:64px 20px 24px}
     .lightbox.open{display:flex}
@@ -139,6 +150,15 @@
   <div class="intro-mark"><strong>NFMS</strong><span>Photography · Artistry · Perspective</span></div>
 </div></section>
 
+<section id="experience"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">A Personal Process</div><h2 class="experience-title">A Creative Process.<br><span>A Timeless Result.</span></h2><div class="goldline"></div><p>A considered experience, built around your vision from the first conversation to the finished photographs.</p></div>
+  <div class="steps">
+    <article class="step"><b>01</b><h3>Share Your Vision</h3><p>Share the occasion, the look you love, and what you want your photographs to say.</p></article>
+    <article class="step"><b>02</b><h3>Bring It to Life</h3><p>I’ll discuss the details with you, plan the session, and make sure everything feels considered.</p></article>
+    <article class="step"><b>03</b><h3>Keep the Moment</h3><p>Enjoy a thoughtful, personal photography experience and images made to be revisited for years.</p></article>
+  </div>
+</div></section>
+
 <section id="services"><div class="wrap">
   <div class="section-head"><div class="eyebrow">What I Photograph</div><h2>Services</h2><div class="goldline"></div><p>Thoughtfully captured experiences, from personal portraits to the occasions that bring people together.</p></div>
   <div class="services-grid">
@@ -171,26 +191,10 @@
 </div></section>
 
 <section class="portfolio" id="portfolio"><div class="wrap">
-  <div class="section-head"><div class="eyebrow">Selected Moments</div><h2>The Portfolio</h2><div class="goldline"></div><p>A growing collection of stories, people, and moments seen through the NFMS lens.</p></div>
+  <div class="section-head"><div class="eyebrow">Explore My Work</div><h2>Browse By Category</h2><div class="goldline"></div><p>Swipe through the photography categories, then select one to explore its photographs.</p></div>
+  <div class="category-carousel-wrap"><button class="category-arrow" id="category-prev" type="button" aria-label="Previous categories">‹</button><div class="category-carousel" id="category-carousel" aria-label="Photography categories"></div><button class="category-arrow" id="category-next" type="button" aria-label="Next categories">›</button></div>
   <div id="portfolio-galleries"></div>
 </div></section>
-
-<section id="experience"><div class="wrap">
-  <div class="section-head"><div class="eyebrow">A Personal Process</div><h2 class="experience-title">A Creative Process.<br><span>A Timeless Result.</span></h2><div class="goldline"></div><p>A considered experience, built around your vision from the first conversation to the finished photographs.</p></div>
-  <div class="steps">
-    <article class="step"><b>01</b><h3>Share Your Vision</h3><p>Share the occasion, the look you love, and what you want your photographs to say.</p></article>
-    <article class="step"><b>02</b><h3>Bring It to Life</h3><p>I’ll discuss the details with you, plan the session, and make sure everything feels considered.</p></article>
-    <article class="step"><b>03</b><h3>Keep the Moment</h3><p>Enjoy a thoughtful, personal photography experience and images made to be revisited for years.</p></article>
-  </div>
-</div></section>
-
-
-
-
-
-
-
-
 
 
 
@@ -534,6 +538,26 @@ const galleries = [
   {title:'Business / Branding', folder:'business-branding', prefixes:['business','branding','business-branding']}
 ];
 const root = document.getElementById('portfolio-galleries');
+const categoryCarousel = document.getElementById('category-carousel');
+galleries.forEach(item => {
+  const tile = document.createElement('a');
+  tile.className = 'category-tile';
+  tile.href = '#gallery-' + item.folder;
+  tile.setAttribute('aria-label', 'View ' + item.title + ' photographs');
+  const preview = document.createElement('img');
+  preview.alt = '';
+  preview.loading = 'lazy';
+  preview.onerror = () => preview.remove();
+  tile.appendChild(preview);
+  const label = document.createElement('span');
+  label.textContent = item.title;
+  tile.appendChild(label);
+  item.carouselTile = tile;
+  item.carouselPreview = preview;
+  categoryCarousel.appendChild(tile);
+});
+document.getElementById('category-prev').addEventListener('click', () => categoryCarousel.scrollBy({left:-categoryCarousel.clientWidth * 0.8,behavior:'smooth'}));
+document.getElementById('category-next').addEventListener('click', () => categoryCarousel.scrollBy({left:categoryCarousel.clientWidth * 0.8,behavior:'smooth'}));
 
 function buildGallery(item) {
   const section = document.createElement('div');
@@ -571,6 +595,7 @@ function buildGallery(item) {
       img.loading = 'lazy';
       figure.appendChild(img);
       gallery.appendChild(figure);
+      if (found === 0 && item.carouselPreview) item.carouselPreview.src = img.src;
       found++;
       misses = 0;
       checkCandidate(number + 1, 0);
