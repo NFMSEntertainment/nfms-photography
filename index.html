@@ -459,24 +459,26 @@
     /* NFMS infinity identity and smoother handwritten wordmark */
     .topbar .brand{
       display:inline-flex;
-      align-items:baseline;
-      gap:9px;
+      align-items:center;
+      gap:8px;
       white-space:nowrap;
-      font-size:29px;
-      line-height:1.08;
+      font-size:27px;
+      line-height:1;
       letter-spacing:0;
       text-shadow:0 2px 16px rgba(0,0,0,.42);
     }
-    .topbar .brand-main{
-      font-family:'Playfair Display',Georgia,serif;
-      font-weight:600;
-      font-size:1em;
-      letter-spacing:1.8px;
+    .topbar .header-infinity{
+      display:block;
+      width:76px;
+      height:46px;
+      flex:0 0 auto;
+      color:var(--gold-light);
+      overflow:visible;
     }
     .topbar .brand-script{
       font-family:'Satisfy',cursive;
       font-weight:400;
-      font-size:1.16em;
+      font-size:1.12em;
       letter-spacing:.1px;
     }
     .intro-mark{
@@ -528,7 +530,7 @@
       text-transform:none!important;
     }
     @media(max-width:520px){
-      .topbar .brand{font-size:25px;gap:7px}
+      .topbar .brand{font-size:23px;gap:5px}.topbar .header-infinity{width:66px;height:41px}
       .intro-mark{min-height:230px;padding:16px 4px}
       .infinity-flow{font-size:15px;letter-spacing:2.5px}
       .infinity-center{font-size:42px}
@@ -539,7 +541,7 @@
 </head>
 <body>
 <header class="topbar"><div class="wrap nav">
-  <a class="brand" href="#home"><span class="brand-main">NFMS</span> <span class="brand-script">Photography</span></a>
+  <a class="brand" href="#home" aria-label="NFMS Photography"><svg class="header-infinity" viewBox="0 0 120 70" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M60 35 C45 10 12 10 12 35 C12 60 45 60 60 35 C75 10 108 10 108 35 C108 60 75 60 60 35" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><g fill="currentColor" font-family="Georgia,serif" font-size="17" font-weight="600" text-anchor="middle"><text x="29" y="27">N</text><text x="91" y="27">F</text><text x="29" y="57">M</text><text x="91" y="57">S</text></g></svg><span class="brand-script">Photography</span></a>
   <nav class="navlinks"><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#portfolio">Portfolio</a><a href="#booking">Book</a><a href="#collaborate">Collaborate</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a></nav>
 </div></header>
 
