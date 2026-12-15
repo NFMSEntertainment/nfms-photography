@@ -486,7 +486,24 @@
       .nfms-tagline{font-size:14px!important}
     }
 
-  </style>
+  
+    /* NFMS story / photographer profile */
+    .why-nfms{position:relative;padding:clamp(64px,8vw,104px) 0;background:linear-gradient(180deg,rgba(16,15,14,.98),rgba(24,21,18,.98));text-align:center;overflow:hidden}
+    .why-nfms-wrap{max-width:900px;margin:0 auto}
+    .why-nfms h2{margin:8px 0 4px;color:var(--gold-light);font-family:'Playfair Display',Georgia,serif;font-size:clamp(36px,5vw,54px);font-weight:500}
+    .why-subtitle{margin:0 0 28px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;font-size:11px}
+    .photographer-lens{position:relative;width:clamp(230px,34vw,330px);aspect-ratio:1;border-radius:50%;margin:0 auto;padding:13px;background:radial-gradient(circle at 35% 28%,#514633 0,#1c1a17 27%,#090909 63%,#b99a62 68%,#29231a 72%,#0b0a09 79%);box-shadow:0 0 0 2px rgba(223,201,158,.8),0 0 0 8px rgba(185,154,98,.16),0 16px 42px rgba(0,0,0,.5)}
+    .photographer-lens:before,.photographer-lens:after{content:"";position:absolute;inset:7px;border:1px solid rgba(223,201,158,.55);border-radius:50%;pointer-events:none}
+    .photographer-lens:after{inset:19px;border-color:rgba(223,201,158,.2)}
+    .photographer-lens-inner{width:100%;height:100%;border-radius:50%;overflow:hidden;border:2px solid rgba(10,10,10,.95);background:#171513}
+    .photographer-lens img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 38%}
+    .photographer-caption{margin:18px 0 42px;color:var(--muted);font-size:12px;letter-spacing:1.5px;text-transform:uppercase}
+    .why-story{max-width:760px;margin:0 auto;padding:0 12px}
+    .why-story h3{margin:10px 0 22px;color:var(--gold-light);font-family:'Playfair Display',Georgia,serif;font-size:clamp(25px,3.5vw,36px);font-weight:500;line-height:1.25}
+    .why-story p{max-width:680px;margin:0 auto 15px;color:var(--cream);font-size:clamp(15px,1.5vw,17px);line-height:1.85}
+    .why-signature{margin-top:28px;color:var(--gold-light);font-family:'Playfair Display',Georgia,serif;font-size:clamp(20px,2.4vw,26px);font-style:italic}
+    @media(max-width:600px){.why-nfms{padding:58px 0}.photographer-caption{margin-bottom:32px}.why-story p{line-height:1.75}}
+</style>
 </head>
 <body>
 <header class="topbar"><div class="wrap nav">
@@ -561,8 +578,32 @@
 
 
 
+
+<section class="why-nfms" id="why-nfms">
+  <div class="wrap why-nfms-wrap">
+    <div class="eyebrow">The Creative Behind The Lens</div>
+    <h2>Meet The Photographer</h2>
+    <p class="why-subtitle">The Vision. The Passion. The Story.</p>
+    <div class="photographer-lens" aria-label="Photographer portrait in a camera-lens frame">
+      <div class="photographer-lens-inner">
+        <img src="assets/nfms-photographer.jpg" alt="NFMS Photography founder and photographer" loading="lazy">
+      </div>
+    </div>
+    <div class="photographer-caption">Photographer &amp; Creative Visionary</div>
+    <div class="why-story">
+      <div class="eyebrow">Why Choose NFMS?</div>
+      <h3>More Than A Photograph. A Moment Worth Remembering.</h3>
+      <p>In a world that moves so quickly, I wanted to create something that lasts.</p>
+      <p>My passion for modeling and photography grew from wanting to understand both sides of the lens—not only how to capture an image, but how to create something polished, intentional, and meaningful.</p>
+      <p>There's truth behind the saying that a picture is worth a thousand words. A photograph has a unique way of taking you back to a specific moment. It sparks memories, brings back emotions, and preserves details that time might otherwise leave behind.</p>
+      <p>That's what NFMS Photography represents: creating timeless moments in a world that often feels temporary.</p>
+      <div class="why-signature">Nostalgic Frames. Meaningful Stories.</div>
+    </div>
+  </div>
+</section>
+
 <section class="booking" id="booking"><div class="wrap booking-layout">
-  <div class="booking-copy"><div class="eyebrow">Let's Plan Your Session</div><h2 style="font-size:clamp(38px,5vw,56px);line-height:1.1">Ready When<br><span style="color:var(--gold-light);font-style:italic">You Are.</span></h2>
+  <div class="booking-copy"><div class="eyebrow">Let's Plan Your Session</div><h2 style="font-size:clamp(38px,5vw,56px);line-height:1.1">Let’s Create<br><span style="color:var(--gold-light);font-style:italic">Something Meaningful.</span></h2>
     <p>If you know which package you want, send a booking request below. Submitting the form is an inquiry, not a confirmed reservation. NFMS Photography will follow up to confirm availability and provide payment details.</p>
     <p>Still deciding, have questions, or need help planning your shoot? Email directly and we can talk through your ideas.</p>
     <a class="btn" href="mailto:nfms.entertainment@gmail.com?subject=Photography%20Guidance%20Inquiry">Email Me For Guidance</a>
