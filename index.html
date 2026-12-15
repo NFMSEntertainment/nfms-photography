@@ -675,7 +675,7 @@
     <p class="why-subtitle">The Vision. The Passion. The Story.</p>
     <div class="photographer-lens" aria-label="Photographer portrait in a camera-lens frame">
       <div class="photographer-lens-inner">
-        <img src="assets/nfms-photographer.jpg" alt="NFMS Photography founder and photographer" loading="lazy">
+        <img src="assets/nfms-photographer.JPG" alt="NFMS Photography founder and photographer" loading="lazy">
       </div>
     </div>
     <div class="photographer-caption">Photographer &amp; Creative Visionary</div>
@@ -1068,6 +1068,7 @@ const categoryCarousel = document.getElementById('category-carousel');
 galleries.forEach(item => {
   const tile = document.createElement('a');
   tile.className = 'category-tile';
+  tile.dataset.folder = item.folder;
   tile.href = '#gallery-' + item.folder;
   tile.setAttribute('aria-label', 'View ' + item.title + ' photographs');
   const preview = document.createElement('img');
@@ -1161,6 +1162,8 @@ function buildGallery(item) {
         note.className = 'empty-note';
         note.textContent = 'Portfolio images will appear here once photos are uploaded with the supported numbered filenames.';
         section.appendChild(note);
+        // Keep categories with no portfolio photos out of the rotating carousel.
+        categoryCarousel.querySelectorAll('[data-folder="' + item.folder + '"]').forEach(tile => tile.remove());
       }
       return;
     }
