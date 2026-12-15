@@ -504,6 +504,22 @@
     .why-signature{margin-top:28px;color:var(--gold-light);font-family:'Playfair Display',Georgia,serif;font-size:clamp(20px,2.4vw,26px);font-style:italic}
     @media(max-width:600px){.why-nfms{padding:58px 0}.photographer-caption{margin-bottom:32px}.why-story p{line-height:1.75}}
 
+    
+    /* Keep sentence wrapping visually balanced on narrow screens */
+    @media(max-width:600px){
+      p,li,.faq-item summary,.policy-copy,.review-card{
+        text-wrap:pretty;
+        orphans:2;
+        widows:2;
+      }
+      .hero p,.intro p,.why-story p,.review-feature p,.section-head p{
+        max-width:38ch;
+        margin-left:auto;
+        margin-right:auto;
+      }
+      .why-story p + p,.intro p + p{margin-top:16px}
+    }
+
     /* MOBILE TYPOGRAPHY & WORD-WRAP REFINEMENT */
     @media(max-width:600px){
       html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
