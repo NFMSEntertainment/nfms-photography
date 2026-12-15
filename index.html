@@ -574,11 +574,29 @@
       .why-subtitle{letter-spacing:1px}
     }
 
+    /* Restore the original clean, uppercase NFMS header wordmark */
+    .topbar .brand{
+      display:inline-block;
+      font-family:'DM Sans',Arial,Helvetica,sans-serif!important;
+      font-size:14px!important;
+      font-weight:600!important;
+      letter-spacing:.24em!important;
+      line-height:1.2!important;
+      text-transform:uppercase!important;
+      white-space:nowrap;
+      color:var(--cream)!important;
+      text-shadow:none!important;
+    }
+    .topbar .brand span{color:var(--gold)!important}
+    @media(max-width:520px){
+      .topbar .brand{font-size:12px!important;letter-spacing:.2em!important}
+    }
+
   </style>
 </head>
 <body>
 <header class="topbar"><div class="wrap nav">
-  <a class="brand" href="#home">NFMS Photography</a>
+  <a class="brand" href="#home">NFMS <span>PHOTOGRAPHY</span></a>
   <nav class="navlinks"><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#portfolio">Portfolio</a><a href="#booking">Book</a><a href="#collaborate">Collaborate</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a></nav>
 </div></header>
 
