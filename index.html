@@ -645,24 +645,28 @@
     }
 
 
-    /* NFMS SOFT SEVEN-SIDED PORTRAIT FRAME — first-category prototype */
-    .category#gallery-portraits .gallery figure{
+    /* NFMS SOFT SEVEN-SIDED CHAMPAGNE FRAME — all portfolio categories and carousel tiles */
+    .category .gallery figure,
+    .category-tile{
       position:relative;
       isolation:isolate;
     }
-    .category#gallery-portraits .gallery figure::before{
+    .category .gallery figure::before,
+    .category-tile::before{
       content:"";
       position:absolute;
       z-index:2;
-      inset:5px;
+      inset:6px;
       pointer-events:none;
       background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 125' preserveAspectRatio='none'%3E%3Cpath d='M24 3 Q27 2 31 2 L76 4 Q81 4 83 8 L98 42 Q100 46 98 50 L81 91 Q79 96 75 97 L35 99 Q31 99 28 96 L3 65 Q0 61 2 57 L17 9 Q19 4 24 3 Z' fill='none' stroke='%23dfc99e' stroke-width='1.15' vector-effect='non-scaling-stroke' stroke-linejoin='round'/%3E%3C/svg%3E");
       background-repeat:no-repeat;
       background-size:100% 100%;
-      opacity:.88;
+      opacity:.9;
     }
+    .category-tile span{z-index:3}
     @media(max-width:520px){
-      .category#gallery-portraits .gallery figure::before{inset:4px;opacity:.82}
+      .category .gallery figure::before,
+      .category-tile::before{inset:4px;opacity:.84}
     }
   </style>
 </head>
