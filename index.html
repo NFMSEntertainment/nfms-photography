@@ -592,6 +592,32 @@
       .topbar .brand{font-size:12px!important;letter-spacing:.2em!important}
     }
 
+
+    /* SITE-WIDE TYPE RHYTHM: balanced headings and natural paragraph wrapping */
+    h1,h2,h3,.section-head h2,.category-head h3,.faq-item summary{
+      text-wrap:balance;
+      overflow-wrap:normal;
+      word-break:normal;
+      hyphens:none;
+    }
+    p{
+      text-wrap:pretty;
+      orphans:2;
+      widows:2;
+    }
+    .why-story h3{
+      max-width:27ch;
+      margin-left:auto;
+      margin-right:auto;
+    }
+    @media(max-width:600px){
+      .why-story h3{
+        max-width:27ch;
+        font-size:clamp(22px,6vw,32px);
+        line-height:1.22;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -681,7 +707,7 @@
     <div class="photographer-caption">Photographer &amp; Creative Visionary</div>
     <div class="why-story">
       <div class="eyebrow">Why Choose NFMS?</div>
-      <h3>More Than A Photograph. A Moment Worth Remembering.</h3>
+      <h3>More Than A Photograph.<br>A Moment Worth Remembering.</h3>
       <p>In a world that moves so quickly, I wanted to create something that lasts.</p>
       <p>My passion for modeling and photography grew from wanting to understand both sides of the lens—not only how to capture an image, but how to create something polished, intentional, and meaningful.</p>
       <p>There's truth behind the saying that a picture is worth a thousand words. A photograph has a unique way of taking you back to a specific moment. It sparks memories, brings back emotions, and preserves details that time might otherwise leave behind.</p>
