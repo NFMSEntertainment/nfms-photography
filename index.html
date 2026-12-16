@@ -1154,8 +1154,8 @@ const categoryCarousel = document.getElementById('category-carousel');
 galleries.forEach(item => {
   const tile = document.createElement('a');
   tile.className = 'category-tile';
-  // Keep this carousel tile hidden until a real portfolio image loads.
-  tile.hidden = true;
+  // Show all active service categories in the carousel immediately.
+  tile.hidden = false;
   tile.dataset.folder = item.folder;
   tile.href = '#gallery-' + item.folder;
   tile.setAttribute('aria-label', 'View ' + item.title + ' photographs');
@@ -1190,7 +1190,7 @@ function moveCategoryCarousel(direction) {
       currentIndex = index;
     }
   });
-  const nextIndex = Math.max(0, Math.min(tiles.length - 1, currentIndex + direction));
+  const nextIndex = (currentIndex + direction + tiles.length) % tiles.length;
   const target = tiles[nextIndex];
   const targetCenter = target.offsetLeft + target.offsetWidth / 2;
   categoryCarousel.scrollTo({
@@ -1200,6 +1200,19 @@ function moveCategoryCarousel(direction) {
 }
 document.getElementById('category-prev').addEventListener('click', () => moveCategoryCarousel(-1));
 document.getElementById('category-next').addEventListener('click', () => moveCategoryCarousel(1));
+
+// Automatically cycle through the active categories and pause while visitors interact.
+let categoryCarouselTimer = setInterval(() => moveCategoryCarousel(1), 4500);
+categoryCarousel.addEventListener('mouseenter', () => clearInterval(categoryCarouselTimer));
+categoryCarousel.addEventListener('mouseleave', () => {
+  clearInterval(categoryCarouselTimer);
+  categoryCarouselTimer = setInterval(() => moveCategoryCarousel(1), 4500);
+});
+categoryCarousel.addEventListener('focusin', () => clearInterval(categoryCarouselTimer));
+categoryCarousel.addEventListener('focusout', () => {
+  clearInterval(categoryCarouselTimer);
+  categoryCarouselTimer = setInterval(() => moveCategoryCarousel(1), 4500);
+});
 
 function showPortfolioCategory(folder) {
   const selected = document.getElementById('gallery-' + folder);
