@@ -1169,7 +1169,10 @@ galleries.forEach(item => {
   tile.appendChild(label);
   item.carouselTile = tile;
   item.carouselPreview = preview;
-  categoryCarousel.appendChild(tile);
+  // Weddings and Graduations remain available in Services, but are not shown in the portfolio carousel yet.
+  if (!['weddings', 'graduations'].includes(item.folder)) {
+    categoryCarousel.appendChild(tile);
+  }
 });
 // Keep the category carousel calm and user-controlled: no duplicated cards or autoplay.
 function finishGalleryLoad() {}
