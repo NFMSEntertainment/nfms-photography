@@ -1154,7 +1154,7 @@ const categoryCarousel = document.getElementById('category-carousel');
 galleries.forEach(item => {
   const tile = document.createElement('a');
   tile.className = 'category-tile';
-  tile.hidden = true;
+  tile.hidden = false;
   tile.dataset.folder = item.folder;
   tile.href = '#gallery-' + item.folder;
   tile.setAttribute('aria-label', 'View ' + item.title + ' photographs');
@@ -1244,8 +1244,6 @@ function buildGallery(item) {
         note.className = 'empty-note';
         note.textContent = 'Portfolio images will appear here once photos are uploaded with the supported numbered filenames.';
         section.appendChild(note);
-        // Keep categories with no portfolio photos out of the rotating carousel.
-        categoryCarousel.querySelectorAll('[data-folder="' + item.folder + '"]').forEach(tile => tile.remove());
       }
       return;
     }
