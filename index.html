@@ -678,6 +678,25 @@
       .category-tile{flex:0 0 86%;width:86%;height:340px}
       .category-tile span{font-size:25px}
     }
+
+    /* Slim, elongated oval frames for the portfolio carousel */
+    .category-tile{
+      flex:0 0 clamp(245px,27vw,330px)!important;
+      height:450px!important;
+      border:1px solid rgba(201,164,92,.72)!important;
+      border-radius:50% / 50%!important;
+      box-shadow:none!important;
+    }
+    .category-tile img,
+    .category-tile:after{border-radius:inherit}
+    .category-tile:after{inset:38% 0 0}
+    .category-tile span{left:18px;right:18px;bottom:34px;text-align:center}
+    @media(max-width:800px){
+      .category-tile{flex-basis:72%!important;height:390px!important}
+    }
+    @media(max-width:520px){
+      .category-tile{flex-basis:74%!important;height:340px!important}
+    }
 </style>
 </head>
 <body>
