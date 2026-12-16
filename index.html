@@ -645,28 +645,10 @@
     }
 
 
-    /* NFMS SOFT SEVEN-SIDED CHAMPAGNE FRAME — all portfolio categories and carousel tiles */
+    /* Keep portfolio photos clean: no decorative frames or image borders. */
     .category .gallery figure,
     .category-tile{
-      position:relative;
-      isolation:isolate;
-    }
-    .category .gallery figure::before,
-    .category-tile::before{
-      content:"";
-      position:absolute;
-      z-index:2;
-      inset:6px;
-      pointer-events:none;
-      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 125' preserveAspectRatio='none'%3E%3Cpath d='M50 2 Q55 2 59 4 L87 17 Q92 20 94 26 L98 57 Q99 63 96 68 L80 91 Q77 96 71 97 L32 100 Q26 100 22 96 L5 72 Q1 67 2 61 L8 29 Q9 23 14 19 L42 4 Q46 2 50 2 Z' fill='none' stroke='%23dfc99e' stroke-width='1.15' vector-effect='non-scaling-stroke' stroke-linejoin='round'/%3E%3C/svg%3E");
-      background-repeat:no-repeat;
-      background-size:100% 100%;
-      opacity:.9;
-    }
-    .category-tile span{z-index:3}
-    @media(max-width:520px){
-      .category .gallery figure::before,
-      .category-tile::before{inset:4px;opacity:.84}
+      border:0;
     }
   </style>
 </head>
