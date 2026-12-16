@@ -1143,14 +1143,46 @@ galleries.forEach(item => {
   categoryCarousel.appendChild(tile);
 });
 const categoryTiles = Array.from(categoryCarousel.children);
-categoryTiles.forEach(tile => categoryCarousel.appendChild(tile.cloneNode(true)));
+categoryTiles.forEach(tile => { const copy = tile.cloneNode(true); copy.dataset.loopCopy = 'true'; categoryCarousel.appendChild(copy); });
 let carouselPaused = false;
 let resumeCarouselTimer;
+let carouselLoopWidth = 0;
+let completedGalleryLoads = 0;
+let carouselLoopReady = false;
 const pauseCarousel = () => { carouselPaused = true; clearTimeout(resumeCarouselTimer); };
 const resumeCarousel = () => {
   clearTimeout(resumeCarouselTimer);
   resumeCarouselTimer = setTimeout(() => { carouselPaused = false; }, 1800);
 };
+function measureCarouselLoop() {
+  const originals = Array.from(categoryCarousel.children).filter(tile => !tile.dataset.loopCopy && !tile.hidden);
+  const copies = Array.from(categoryCarousel.children).filter(tile => tile.dataset.loopCopy === 'true' && !tile.hidden);
+  if (!originals.length || !copies.length) return 0;
+  const firstOriginal = originals[0];
+  const matchingCopy = copies.find(tile => tile.dataset.folder === firstOriginal.dataset.folder);
+  return matchingCopy ? matchingCopy.offsetLeft - firstOriginal.offsetLeft : 0;
+}
+function finishGalleryLoad() {
+  completedGalleryLoads++;
+  if (completedGalleryLoads !== galleries.length) return;
+  requestAnimationFrame(() => {
+    carouselLoopWidth = measureCarouselLoop();
+    if (carouselLoopWidth > 0) {
+      categoryCarousel.scrollLeft = carouselLoopWidth;
+      carouselLoopReady = true;
+    }
+  });
+}
+function keepCarouselLooping() {
+  if (!carouselLoopReady || !carouselLoopWidth) return;
+  const position = categoryCarousel.scrollLeft;
+  if (position < carouselLoopWidth * 0.2) {
+    categoryCarousel.scrollLeft = position + carouselLoopWidth;
+  } else if (position > carouselLoopWidth * 1.8) {
+    categoryCarousel.scrollLeft = position - carouselLoopWidth;
+  }
+}
+categoryCarousel.addEventListener('scroll', keepCarouselLooping, {passive:true});
 categoryCarousel.addEventListener('pointerdown', pauseCarousel);
 categoryCarousel.addEventListener('pointerup', resumeCarousel);
 categoryCarousel.addEventListener('pointercancel', resumeCarousel);
@@ -1159,36 +1191,31 @@ categoryCarousel.addEventListener('mouseleave', resumeCarousel);
 categoryCarousel.addEventListener('focusin', pauseCarousel);
 categoryCarousel.addEventListener('focusout', resumeCarousel);
 function animateCategoryCarousel() {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  if (!window.matchMedia('(max-width:600px)').matches &&
-      !carouselPaused && categoryCarousel.scrollWidth > categoryCarousel.clientWidth) {
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
+      !window.matchMedia('(max-width:600px)').matches &&
+      !carouselPaused && carouselLoopReady && categoryCarousel.scrollWidth > categoryCarousel.clientWidth) {
     categoryCarousel.scrollLeft += 0.55;
-    const loopPoint = categoryCarousel.scrollWidth / 2;
-    if (categoryCarousel.scrollLeft >= loopPoint) categoryCarousel.scrollLeft -= loopPoint;
+    keepCarouselLooping();
   }
   requestAnimationFrame(animateCategoryCarousel);
 }
 requestAnimationFrame(animateCategoryCarousel);
 function moveCategoryCarousel(direction) {
   pauseCarousel();
-  if (window.matchMedia('(max-width:600px)').matches) {
-    const tiles = Array.from(categoryCarousel.querySelectorAll('.category-tile'));
-    if (!tiles.length) return;
-    const viewportCenter = categoryCarousel.getBoundingClientRect().left + categoryCarousel.clientWidth / 2;
-    let currentIndex = 0;
-    let smallestDistance = Infinity;
-    tiles.forEach((tile, index) => {
-      const rect = tile.getBoundingClientRect();
-      const distance = Math.abs((rect.left + rect.width / 2) - viewportCenter);
-      if (distance < smallestDistance) { smallestDistance = distance; currentIndex = index; }
-    });
-    const nextIndex = (currentIndex + direction + tiles.length) % tiles.length;
-    const target = tiles[nextIndex];
-    const targetCenter = target.offsetLeft + target.offsetWidth / 2;
-    categoryCarousel.scrollTo({left:targetCenter - categoryCarousel.clientWidth / 2,behavior:'smooth'});
-  } else {
-    categoryCarousel.scrollBy({left:direction * categoryCarousel.clientWidth * 0.8,behavior:'smooth'});
-  }
+  const tiles = Array.from(categoryCarousel.querySelectorAll('.category-tile')).filter(tile => !tile.hidden);
+  if (!tiles.length) return;
+  const viewportCenter = categoryCarousel.getBoundingClientRect().left + categoryCarousel.clientWidth / 2;
+  let currentIndex = 0;
+  let smallestDistance = Infinity;
+  tiles.forEach((tile, index) => {
+    const rect = tile.getBoundingClientRect();
+    const distance = Math.abs((rect.left + rect.width / 2) - viewportCenter);
+    if (distance < smallestDistance) { smallestDistance = distance; currentIndex = index; }
+  });
+  const nextIndex = (currentIndex + direction + tiles.length) % tiles.length;
+  const target = tiles[nextIndex];
+  const targetCenter = target.offsetLeft + target.offsetWidth / 2;
+  categoryCarousel.scrollTo({left:targetCenter - categoryCarousel.clientWidth / 2,behavior:'smooth'});
   resumeCarousel();
 }
 document.getElementById('category-prev').addEventListener('click', () => moveCategoryCarousel(-1));
@@ -1234,6 +1261,7 @@ function buildGallery(item) {
   function checkCandidate(number, candidateIndex) {
     // Scan the full numbered range so a missing number never hides later uploads.
     if (number > 100) {
+      finishGalleryLoad();
       if (!found) {
         const note = document.createElement('p');
         note.className = 'empty-note';
