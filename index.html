@@ -46,7 +46,7 @@
     .category-carousel-wrap{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:14px;align-items:center;margin:30px 0 46px}
     .category-carousel{display:flex;gap:18px;overflow-x:auto;scroll-behavior:auto;padding:6px 2px 18px;scrollbar-width:none;overscroll-behavior-x:contain}
     .category-carousel::-webkit-scrollbar{display:none}
-    .category-tile{position:relative;display:block;flex:0 0 clamp(340px,52%,600px);height:450px;overflow:hidden;border:1px solid #ffffff30;background:linear-gradient(145deg,#292115,#101010);text-decoration:none}
+    .category-tile[hidden]{display:none!important}\n    .category-tile{position:relative;display:block;flex:0 0 clamp(340px,52%,600px);height:450px;overflow:hidden;border:1px solid #ffffff30;background:linear-gradient(145deg,#292115,#101010);text-decoration:none}
     .category-tile img{width:100%;height:100%;object-fit:cover;display:block;opacity:.76;transition:transform .45s,opacity .45s}
     .category-tile:hover img{transform:scale(1.06);opacity:.95}
     .category-tile:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.92))}
@@ -1126,6 +1126,7 @@ const categoryCarousel = document.getElementById('category-carousel');
 galleries.forEach(item => {
   const tile = document.createElement('a');
   tile.className = 'category-tile';
+  tile.hidden = true;
   tile.dataset.folder = item.folder;
   tile.href = '#gallery-' + item.folder;
   tile.setAttribute('aria-label', 'View ' + item.title + ' photographs');
@@ -1260,6 +1261,10 @@ function buildGallery(item) {
       img.loading = 'lazy';
       figure.appendChild(img);
       gallery.appendChild(figure);
+      if (found === 0) {
+        // Reveal this category only after its first real portfolio photo loads.
+        categoryCarousel.querySelectorAll('[data-folder="' + item.folder + '"]').forEach(tile => { tile.hidden = false; });
+      }
       if (found === 0 && item.carouselPreview) {
         item.carouselPreview.src = img.src;
         const duplicate = item.carouselTile.cloneNode(true);
