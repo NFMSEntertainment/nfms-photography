@@ -753,7 +753,7 @@
   <div class="booking-copy"><div class="eyebrow">Let's Plan Your Session</div><h2 style="font-size:clamp(38px,5vw,56px);line-height:1.1">Let’s Create<br><span style="color:var(--gold-light);font-style:italic">Something Timeless.</span></h2>
     <p>If you know which package you want, send a booking request below. Submitting the form is an inquiry, not a confirmed reservation. NFMS Photography will follow up to confirm availability and provide payment details.</p>
     <p>Still deciding, have questions, or need help planning your shoot? Email directly and we can talk through your ideas.</p>
-    <a class="btn" href="mailto:nfms.entertainment@gmail.com?subject=Photography%20Guidance%20Inquiry">Email Me For Guidance</a>
+    <a class="btn" href="mailto:inquiries@nfmsphotography.com?subject=Photography%20Guidance%20Inquiry">Email Me For Guidance</a>
   </div>
   <form id="booking-request-form" class="booking-form" action="https://script.google.com/macros/s/AKfycbyi0_fZQIyi6WkP3RCmkMtuFJwhLffdgXFgjvQRPrImDDDS2CusVf59_7MbWFzSNeVD/exec" method="POST" target="booking-submit-frame">
     <input type="hidden" name="formType" value="booking">
@@ -781,7 +781,7 @@
     <p>Are you a new model, an aspiring model, or someone interested in building a portfolio? NFMS Photography welcomes collaboration inquiries from creatives who are excited to develop concepts, create strong images, and bring fresh ideas to life.</p>
     <p>Tell me a little about yourself, your experience, and the kind of work you want to create. Collaboration details, expectations, image usage, and any compensation or trade arrangements will be discussed and agreed upon before a shoot is confirmed.</p>
   </div>
-  <form class="booking-form" action="https://formsubmit.co/nfms.entertainment@gmail.com" method="POST">
+  <form class="booking-form" action="https://formsubmit.co/inquiries@nfmsphotography.com" method="POST">
     <input type="hidden" name="_subject" value="New NFMS Photography Model Collaboration Inquiry">
     <input type="hidden" name="_template" value="table">
     <input type="hidden" name="_captcha" value="true">
@@ -837,7 +837,7 @@
 <section class="cta" id="contact"><div class="wrap">
   <div class="eyebrow">Let's Create Something Lasting</div><h2>Your Moment.<br><span style="color:var(--gold-light);font-style:italic">My Perspective.</span></h2>
   <p>Based in Virginia · Serving Virginia, the DMV &amp; surrounding areas · Custom quotes available</p>
-  <div class="actions" style="justify-content:center"><a class="btn primary" href="#booking">Submit A Booking Request</a><a class="btn" href="mailto:nfms.entertainment@gmail.com?subject=Photography%20Guidance%20Inquiry">Email Me For Guidance</a><a class="btn" href="https://www.instagram.com/nfms.photography/" target="_blank" rel="noopener">Instagram @nfms.photography</a></div>
+  <div class="actions" style="justify-content:center"><a class="btn primary" href="#booking">Submit A Booking Request</a><a class="btn" href="mailto:inquiries@nfmsphotography.com?subject=Photography%20Guidance%20Inquiry">Email Me For Guidance</a><a class="btn" href="https://www.instagram.com/nfms.photography/" target="_blank" rel="noopener">Instagram @nfms.photography</a></div>
 </div></section>
 </main>
 <div class="music-player" aria-label="NFMS Radio music player">
@@ -1039,7 +1039,7 @@ bookingForm.addEventListener('submit', () => {
   bookingResponseTimer = setTimeout(() => {
     if (!bookingSubmitted) return;
     bookingSubmitted = false;
-    bookingStatus.textContent = 'We could not verify that your request reached NFMS Photography. Please email nfms.entertainment@gmail.com so your inquiry is not missed.';
+    bookingStatus.textContent = 'We could not verify that your request reached NFMS Photography. Please email bookings@nfmsphotography.com so your inquiry is not missed.';
   }, 15000);
 });
 window.addEventListener('message', event => {
@@ -1053,7 +1053,7 @@ window.addEventListener('message', event => {
     updateDepositEstimate();
     bookingStatus.textContent = 'Thank you! Your booking request was received. It is not confirmed until NFMS Photography approves the date and receives the 50% deposit.';
   } else {
-    bookingStatus.textContent = 'Your booking request could not be saved: ' + (response.message || 'Please email nfms.entertainment@gmail.com for help.');
+    bookingStatus.textContent = 'Your booking request could not be saved: ' + (response.message || 'Please email bookings@nfmsphotography.com for help.');
   }
 });
 
