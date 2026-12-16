@@ -1154,7 +1154,8 @@ const categoryCarousel = document.getElementById('category-carousel');
 galleries.forEach(item => {
   const tile = document.createElement('a');
   tile.className = 'category-tile';
-  tile.hidden = false;
+  // Keep this carousel tile hidden until a real portfolio image loads.
+  tile.hidden = true;
   tile.dataset.folder = item.folder;
   tile.href = '#gallery-' + item.folder;
   tile.setAttribute('aria-label', 'View ' + item.title + ' photographs');
