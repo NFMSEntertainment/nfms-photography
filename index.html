@@ -1307,7 +1307,9 @@ function buildGallery(item) {
         // Reveal this category only after its first real portfolio photo loads.
         categoryCarousel.querySelectorAll('[data-folder="' + item.folder + '"]').forEach(tile => { tile.hidden = false; });
       }
-      if (found === 0 && item.carouselPreview) {
+      if (item.carouselPreview && (found === 0 || (item.folder === 'celebrations' && number === 6))) {
+        // Use the woman with sunglasses (celebration006.jpeg) as the Celebrations carousel cover.
+        // Keep the first available image as a fallback if that featured file is ever absent.
         item.carouselPreview.src = img.src;
       }
       found++;
