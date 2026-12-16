@@ -46,7 +46,8 @@
     .category-carousel-wrap{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:14px;align-items:center;margin:30px 0 46px}
     .category-carousel{display:flex;gap:18px;overflow-x:auto;scroll-behavior:auto;padding:6px 2px 18px;scrollbar-width:none;overscroll-behavior-x:contain}
     .category-carousel::-webkit-scrollbar{display:none}
-    .category-tile[hidden]{display:none!important}\n    .category-tile{position:relative;display:block;flex:0 0 clamp(340px,52%,600px);height:450px;overflow:hidden;border:1px solid #ffffff30;background:linear-gradient(145deg,#292115,#101010);text-decoration:none}
+    .category-tile[hidden]{display:none!important}
+    .category-tile{position:relative;display:block;flex:0 0 clamp(340px,52%,600px);height:450px;overflow:hidden;border:1px solid #ffffff30;background:linear-gradient(145deg,#292115,#101010);text-decoration:none}
     .category-tile img{width:100%;height:100%;object-fit:cover;display:block;opacity:.76;transition:transform .45s,opacity .45s}
     .category-tile:hover img{transform:scale(1.06);opacity:.95}
     .category-tile:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.92))}
@@ -55,7 +56,8 @@
     .category-arrow:hover{background:var(--gold);color:#090909}
     .category-tile:focus-visible,.category-arrow:focus-visible{outline:2px solid var(--gold-light);outline-offset:3px}
     .category[hidden]{display:none!important}
-    @media(max-width:600px){.category-carousel{scroll-snap-type:x mandatory;scroll-padding-inline:7%;scroll-behavior:smooth;touch-action:pan-x;overscroll-behavior-x:contain}.category-tile{flex-basis:86%;scroll-snap-align:center;scroll-snap-stop:always}}\n    @media(max-width:520px){.category-carousel-wrap{grid-template-columns:32px minmax(0,1fr) 32px;gap:6px}.category-arrow{width:32px;height:42px;font-size:25px}.category-tile{height:340px}.category-tile span{font-size:24px}}
+    @media(max-width:600px){.category-carousel{scroll-snap-type:x mandatory;scroll-padding-inline:7%;scroll-behavior:smooth;touch-action:pan-x;overscroll-behavior-x:contain}.category-tile{flex-basis:86%;scroll-snap-align:center;scroll-snap-stop:always}}
+    @media(max-width:520px){.category-carousel-wrap{grid-template-columns:32px minmax(0,1fr) 32px;gap:6px}.category-arrow{width:32px;height:42px;font-size:25px}.category-tile{height:340px}.category-tile span{font-size:24px}}
     .gallery figure{cursor:zoom-in}
     .lightbox{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;padding:64px 20px 24px}
     .lightbox.open{display:flex}
@@ -650,7 +652,33 @@
     .category-tile{
       border:0;
     }
-  </style>
+  
+    /* Simplified Vision layout and calm, readable category carousel */
+    .intro-grid{grid-template-columns:minmax(260px,.85fr) minmax(0,1.15fr);align-items:center}
+    .intro-mark{grid-column:1;grid-row:1;display:flex;align-items:center;justify-content:center;min-width:0}
+    .intro-copy{grid-column:2;grid-row:1;min-width:0}
+    .nfms-camera-logo{width:min(100%,390px);max-height:300px}
+    .category-carousel-wrap{grid-template-columns:44px minmax(0,1fr) 44px;gap:12px}
+    .category-carousel{gap:16px;scroll-behavior:smooth;scroll-snap-type:x mandatory}
+    .category-tile{flex:0 0 clamp(260px,38%,440px);height:390px;scroll-snap-align:center;scroll-snap-stop:always}
+    .category-tile:after{inset:25% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.96))}
+    .category-tile span{z-index:2;display:block;padding:12px 14px;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.95);font-size:clamp(23px,2.5vw,32px);line-height:1.2}
+    .category-arrow{flex:0 0 auto}
+    @media(max-width:800px){
+      .intro-grid{grid-template-columns:minmax(0,1fr);gap:20px}
+      .intro-mark,.intro-copy{grid-column:1;grid-row:auto}
+      .intro-mark{grid-row:1}
+      .intro-copy{grid-row:2;text-align:center}
+      .intro-copy p{margin-left:auto;margin-right:auto}
+      .category-tile{flex-basis:72%;height:350px}
+    }
+    @media(max-width:600px){
+      .category-carousel-wrap{grid-template-columns:30px minmax(0,1fr) 30px;gap:5px}
+      .category-carousel{gap:12px;scroll-snap-type:x mandatory;scroll-padding-inline:7%;padding:8px 7% 18px}
+      .category-tile{flex:0 0 86%;width:86%;height:340px}
+      .category-tile span{font-size:25px}
+    }
+</style>
 </head>
 <body>
 <header class="topbar"><div class="wrap nav">
@@ -667,7 +695,7 @@
 </div></section>
 
 <section class="intro" id="about"><div class="wrap intro-grid">
-  <div><div class="eyebrow">The Vision</div><h2>NFMS<br><span style="color:var(--gold-light);font-style:italic">Perspective.</span></h2>
+  <div class="intro-copy"><div class="eyebrow">The Vision</div><h2>NFMS<br><span style="color:var(--gold-light);font-style:italic">Perspective.</span></h2>
   <p>I believe a photograph should do more than show what a moment looked like. It should bring you back to how it felt. My approach blends creative direction with genuine moments to create images that feel elevated, personal, and lasting.</p>
   <p>From portraits and celebrations to meaningful milestones, I bring intention to every detail and every frame.</p></div>
   <div class="intro-mark" role="group" aria-label="NFMS Photography logo">
@@ -1142,66 +1170,9 @@ galleries.forEach(item => {
   item.carouselPreview = preview;
   categoryCarousel.appendChild(tile);
 });
-const categoryTiles = Array.from(categoryCarousel.children);
-categoryTiles.forEach(tile => { const copy = tile.cloneNode(true); copy.dataset.loopCopy = 'true'; categoryCarousel.appendChild(copy); });
-let carouselPaused = false;
-let resumeCarouselTimer;
-let carouselLoopWidth = 0;
-let completedGalleryLoads = 0;
-let carouselLoopReady = false;
-const pauseCarousel = () => { carouselPaused = true; clearTimeout(resumeCarouselTimer); };
-const resumeCarousel = () => {
-  clearTimeout(resumeCarouselTimer);
-  resumeCarouselTimer = setTimeout(() => { carouselPaused = false; }, 1800);
-};
-function measureCarouselLoop() {
-  const originals = Array.from(categoryCarousel.children).filter(tile => !tile.dataset.loopCopy && !tile.hidden);
-  const copies = Array.from(categoryCarousel.children).filter(tile => tile.dataset.loopCopy === 'true' && !tile.hidden);
-  if (!originals.length || !copies.length) return 0;
-  const firstOriginal = originals[0];
-  const matchingCopy = copies.find(tile => tile.dataset.folder === firstOriginal.dataset.folder);
-  return matchingCopy ? matchingCopy.offsetLeft - firstOriginal.offsetLeft : 0;
-}
-function finishGalleryLoad() {
-  completedGalleryLoads++;
-  if (completedGalleryLoads !== galleries.length) return;
-  requestAnimationFrame(() => {
-    carouselLoopWidth = measureCarouselLoop();
-    if (carouselLoopWidth > 0) {
-      categoryCarousel.scrollLeft = carouselLoopWidth;
-      carouselLoopReady = true;
-    }
-  });
-}
-function keepCarouselLooping() {
-  if (!carouselLoopReady || !carouselLoopWidth) return;
-  const position = categoryCarousel.scrollLeft;
-  if (position < carouselLoopWidth * 0.2) {
-    categoryCarousel.scrollLeft = position + carouselLoopWidth;
-  } else if (position > carouselLoopWidth * 1.8) {
-    categoryCarousel.scrollLeft = position - carouselLoopWidth;
-  }
-}
-categoryCarousel.addEventListener('scroll', keepCarouselLooping, {passive:true});
-categoryCarousel.addEventListener('pointerdown', pauseCarousel);
-categoryCarousel.addEventListener('pointerup', resumeCarousel);
-categoryCarousel.addEventListener('pointercancel', resumeCarousel);
-categoryCarousel.addEventListener('mouseenter', pauseCarousel);
-categoryCarousel.addEventListener('mouseleave', resumeCarousel);
-categoryCarousel.addEventListener('focusin', pauseCarousel);
-categoryCarousel.addEventListener('focusout', resumeCarousel);
-function animateCategoryCarousel() {
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
-      !window.matchMedia('(max-width:600px)').matches &&
-      !carouselPaused && carouselLoopReady && categoryCarousel.scrollWidth > categoryCarousel.clientWidth) {
-    categoryCarousel.scrollLeft += 0.55;
-    keepCarouselLooping();
-  }
-  requestAnimationFrame(animateCategoryCarousel);
-}
-requestAnimationFrame(animateCategoryCarousel);
+// Keep the category carousel calm and user-controlled: no duplicated cards or autoplay.
+function finishGalleryLoad() {}
 function moveCategoryCarousel(direction) {
-  pauseCarousel();
   const tiles = Array.from(categoryCarousel.querySelectorAll('.category-tile')).filter(tile => !tile.hidden);
   if (!tiles.length) return;
   const viewportCenter = categoryCarousel.getBoundingClientRect().left + categoryCarousel.clientWidth / 2;
@@ -1210,16 +1181,22 @@ function moveCategoryCarousel(direction) {
   tiles.forEach((tile, index) => {
     const rect = tile.getBoundingClientRect();
     const distance = Math.abs((rect.left + rect.width / 2) - viewportCenter);
-    if (distance < smallestDistance) { smallestDistance = distance; currentIndex = index; }
+    if (distance < smallestDistance) {
+      smallestDistance = distance;
+      currentIndex = index;
+    }
   });
-  const nextIndex = (currentIndex + direction + tiles.length) % tiles.length;
+  const nextIndex = Math.max(0, Math.min(tiles.length - 1, currentIndex + direction));
   const target = tiles[nextIndex];
   const targetCenter = target.offsetLeft + target.offsetWidth / 2;
-  categoryCarousel.scrollTo({left:targetCenter - categoryCarousel.clientWidth / 2,behavior:'smooth'});
-  resumeCarousel();
+  categoryCarousel.scrollTo({
+    left: targetCenter - categoryCarousel.clientWidth / 2,
+    behavior: 'smooth'
+  });
 }
 document.getElementById('category-prev').addEventListener('click', () => moveCategoryCarousel(-1));
 document.getElementById('category-next').addEventListener('click', () => moveCategoryCarousel(1));
+
 function showPortfolioCategory(folder) {
   const selected = document.getElementById('gallery-' + folder);
   if (!selected) return;
@@ -1295,14 +1272,6 @@ function buildGallery(item) {
       }
       if (found === 0 && item.carouselPreview) {
         item.carouselPreview.src = img.src;
-        const duplicate = item.carouselTile.cloneNode(true);
-        const duplicateImage = duplicate.querySelector('img');
-        if (duplicateImage) duplicateImage.src = img.src;
-        const originals = Array.from(categoryCarousel.children).slice(0, galleries.length);
-        const originalIndex = originals.indexOf(item.carouselTile);
-        if (originalIndex >= 0 && categoryCarousel.children[originalIndex + galleries.length]) {
-          categoryCarousel.children[originalIndex + galleries.length].querySelector('img').src = img.src;
-        }
       }
       found++;
       misses = 0;
