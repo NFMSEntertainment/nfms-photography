@@ -700,7 +700,30 @@
     @media(max-width:520px){
       .category-tile{flex-basis:74%!important;height:340px!important}
     }
-</style>
+
+    /* Compact homepage-only NFMS Radio dock */
+    .music-player{
+      left:auto;right:18px;bottom:18px;width:min(310px,calc(100% - 36px));
+      min-height:58px;padding:9px 11px;gap:10px;border-radius:3px 16px 3px 16px;
+      background:rgba(15,15,15,.94);box-shadow:0 8px 28px #0008;
+    }
+    .music-brandmark{display:none!important}
+    .music-player .music-kicker{font-size:8px;letter-spacing:1.5px}
+    .music-player .music-title{font-size:13px}
+    .music-player .music-artist{font-size:10px}
+    .music-player .music-progress{display:none!important}
+    .music-player .music-controls{gap:5px}
+    .music-player .music-control{padding:7px 9px;font-size:9px}
+    .music-player .music-skip{width:28px;height:28px;padding:0;font-size:17px}
+    .music-player .music-toggle{min-width:48px}
+    body{padding-bottom:24px}
+    @media(max-width:520px){
+      .music-player{right:10px;bottom:10px;width:min(278px,calc(100% - 20px));padding:8px 9px;gap:8px}
+      .music-player .music-title{font-size:12px}
+      .music-player .music-kicker{font-size:7px}
+    }
+
+  </style>
 <link rel="stylesheet" href="site.css"><style>#pricing{display:none!important}body{padding-bottom:112px!important}.hero{min-height:760px;height:100svh;max-height:940px;background-image:linear-gradient(90deg,rgba(0,0,0,.84),rgba(0,0,0,.34)),linear-gradient(0deg,rgba(0,0,0,.62),transparent 50%),url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=2200&q=90')!important;background-position:center 35%;background-size:cover}
     /* Restore the framed portrait treatment in Meet the Photographer. */
     .photographer-lens{
