@@ -701,11 +701,11 @@
       .category-tile{flex-basis:74%!important;height:340px!important}
     }
 </style>
-</head>
+<link rel="stylesheet" href="site.css"><style>#pricing,.music-player{display:none!important}body{padding-bottom:0!important}</style></head>
 <body>
 <header class="topbar"><div class="wrap nav">
   <a class="brand" href="#home">NFMS <span>PHOTOGRAPHY</span></a>
-  <nav class="navlinks"><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#portfolio">Portfolio</a><a href="#booking">Book</a><a href="#collaborate">Collaborate</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a></nav>
+  <nav class="navlinks"><a href="#services">Services</a><a href="portraits/">Portraits</a><a href="fashion-modeling/">Fashion &amp; Modeling</a><a href="events/">Events</a><a href="commercial/">Commercial</a><a href="projects/">Projects</a><a href="about/">About</a><a href="booking/">Booking</a><a href="contact/">Contact</a><a href="#reviews">Reviews</a></nav>
 </div></header>
 
 <main>
@@ -803,7 +803,7 @@
   <div class="booking-copy"><div class="eyebrow">Let's Plan Your Session</div><h2 style="font-size:clamp(38px,5vw,56px);line-height:1.1">Let’s Create<br><span style="color:var(--gold-light);font-style:italic">Something Timeless.</span></h2>
     <p>If you know which package you want, send a booking request below. Submitting the form is an inquiry, not a confirmed reservation. NFMS Photography will follow up to confirm availability and provide payment details.</p>
     <p>Still deciding, have questions, or need help planning your shoot? Email directly and we can talk through your ideas.</p>
-    <a class="btn" href="mailto:inquiries@nfmsphotography.com?subject=Photography%20Guidance%20Inquiry">Email Me For Guidance</a>
+    <a class="btn" href="mailto:nfms.entertainment@gmail.com?subject=Photography%20Guidance%20Inquiry">Email Me For Guidance</a>
   </div>
   <form id="booking-request-form" class="booking-form" action="https://script.google.com/macros/s/AKfycbyi0_fZQIyi6WkP3RCmkMtuFJwhLffdgXFgjvQRPrImDDDS2CusVf59_7MbWFzSNeVD/exec" method="POST" target="booking-submit-frame">
     <input type="hidden" name="formType" value="booking">
@@ -812,15 +812,15 @@
       <div class="form-field"><label for="client-email">Email Address *</label><input id="client-email" name="Email" type="email" autocomplete="email" required></div>
       <div class="form-field"><label for="client-phone">Phone Number</label><input id="client-phone" name="Phone" type="tel" autocomplete="tel"></div>
       <div class="form-field"><label for="shoot-type">Type Of Shoot *</label><select id="shoot-type" name="Shoot Type" required><option value="">Select one</option><option>Portraits</option><option>Fashion / Modeling</option><option>Wedding</option><option>Graduation</option><option>Event</option><option>Birthday / Celebration</option><option>Lifestyle</option><option>Business / Branding</option><option>Other</option></select></div>
-      <div class="form-field"><label for="package-choice">Package *</label><select id="package-choice" name="Selected Package" required><option value="">Choose a package</option><option value="Quick Shoot - $50">Quick Shoot — $50</option><option value="NFMS Session - $75">NFMS Session — $75</option><option value="Standard Session - $100">Standard Session — $100</option><option value="Premium Session - $150">Premium Session — $150</option><option value="Full Session - $200">Full Session — $200</option><option value="Event Coverage - Custom Quote">Event Coverage — Custom Quote</option></select></div>
+      <div class="form-field"><label for="package-choice">Package *</label><select id="package-choice" name="Selected Package" required><option value="">Choose a package</option><option value="Custom Quote">Custom Quote — Discussed After Inquiry</option></select></div>
       <div class="form-field"><label for="shoot-date">Preferred Date</label><input id="shoot-date" name="Preferred Date" type="date"></div>
-      <div class="form-field"><label for="location-choice">Session Location *</label><select id="location-choice" name="Session Location" required><option value="">Choose a location option</option><option value="Photographer's location (20% package discount)">A Location I Choose — 20% Package Discount</option><option value="Mutually agreed location">Mutually agreed location</option><option value="Not sure yet - please discuss">Not sure yet</option></select></div>
+      <div class="form-field"><label for="location-choice">Session Location *</label><select id="location-choice" name="Session Location" required><option value="">Choose a location option</option><option value="Photographer's location (20% package discount)">A Location I Choose</option><option value="Mutually agreed location">Mutually agreed location</option><option value="Not sure yet - please discuss">Not sure yet</option></select></div>
       <div class="form-field"><label for="location-details">Preferred Location / City</label><input id="location-details" name="Preferred Location or City" type="text" placeholder="City or location idea"></div>
       <div class="form-field full"><label for="session-ideas">Tell Me About Your Vision</label><textarea id="session-ideas" name="Session Details" placeholder="Share your ideas, event details, preferred looks, questions, or anything else I should know."></textarea></div>
     </div>
-    <div class="deposit-estimate" id="deposit-estimate" aria-live="polite">Choose a package to see the 50% booking retainer estimate. Event coverage is quoted individually.</div>
+    <div class="deposit-estimate" id="deposit-estimate" aria-live="polite">Pricing is shared by custom quote after your inquiry.</div>
     <button class="btn primary form-submit" type="submit">Submit Booking Request</button>
-    <p class="form-disclaimer">Your date is not reserved until availability is confirmed and the 50% retainer is received. The retainer is non-refundable. The photographer-location discount applies to standard packages only.</p>
+    <p class="form-disclaimer">Your inquiry is not a confirmed booking. Availability, quote, and booking terms will be confirmed directly before your date is secured.</p>
     <p class="booking-status" id="booking-status" role="status" aria-live="polite"></p>
   </form>
   <iframe name="booking-submit-frame" id="booking-submit-frame" title="Booking request submission" hidden></iframe>
@@ -831,7 +831,7 @@
     <p>Are you a new model, an aspiring model, or someone interested in building a portfolio? NFMS Photography welcomes collaboration inquiries from creatives who are excited to develop concepts, create strong images, and bring fresh ideas to life.</p>
     <p>Tell me a little about yourself, your experience, and the kind of work you want to create. Collaboration details, expectations, image usage, and any compensation or trade arrangements will be discussed and agreed upon before a shoot is confirmed.</p>
   </div>
-  <form class="booking-form" action="https://formsubmit.co/inquiries@nfmsphotography.com" method="POST">
+  <form class="booking-form" action="https://formsubmit.co/nfms.entertainment@gmail.com" method="POST">
     <input type="hidden" name="_subject" value="New NFMS Photography Model Collaboration Inquiry">
     <input type="hidden" name="_template" value="table">
     <input type="hidden" name="_captcha" value="true">
@@ -873,12 +873,12 @@
   <div class="section-head"><div class="eyebrow">Good To Know</div><h2>Frequently Asked Questions</h2><div class="goldline"></div>
   <p>A few helpful details before we plan your session. If you have a question that is not covered here, just reach out.</p></div>
   <div class="faq-list">
-    <details class="faq-item"><summary>How Do I Book A Photography Session?</summary><p>Choose a package and submit the booking request form. I will follow up to discuss your details and confirm availability. Your date is secured only after availability is confirmed and the 50% non-refundable retainer is received.</p></details>
-    <details class="faq-item"><summary>When Is The Remaining Balance Due?</summary><p>The remaining balance is due before or on the day of your session. Any additional locations, services, or applicable travel fees will be discussed and confirmed separately.</p></details>
-    <details class="faq-item"><summary>How Many Edited Photos Will I Receive?</summary><p>Each package includes a set number of professionally edited images, listed in the Packages &amp; Pricing section. Additional images may be available for purchase depending on the session.</p></details>
+    <details class="faq-item"><summary>How Do I Book A Photography Session?</summary><p>Choose a package and submit the booking request form. I will follow up to discuss your details and confirm availability. Your date is secured only after availability and the custom quote are confirmed directly.</p></details>
+    <details class="faq-item"><summary>When Is The Remaining Balance Due?</summary><p>Payment timing and any applicable retainer are outlined in your custom quote before booking is confirmed.</p></details>
+    <details class="faq-item"><summary>How Many Edited Photos Will I Receive?</summary><p>The number of edited images and delivery details are confirmed in your custom quote.</p></details>
     <details class="faq-item"><summary>How Will I Receive My Photos?</summary><p>Final edited images are delivered digitally. Delivery details will be shared after your session. If you have a deadline or are planning around a special event, please mention it when you inquire.</p></details>
     <details class="faq-item"><summary>Can I Bring Multiple Outfits Or Change Locations?</summary><p>Yes, within the limits of your selected package. A look means a complete outfit or style change, and outfit changes count toward your session time. Additional locations are $25 each; travel time between locations also counts toward your scheduled time.</p></details>
-    <details class="faq-item"><summary>What If I Need To Reschedule?</summary><p>Sessions may be rescheduled up to two times, subject to availability. At least 24 hours' notice is appreciated. The booking retainer is non-refundable.</p></details>
+    <details class="faq-item"><summary>What If I Need To Reschedule?</summary><p>Rescheduling details and any applicable booking terms are shared before your date is confirmed.</p></details>
     <details class="faq-item"><summary>Do You Photograph Events And Travel Outside Of Virginia?</summary><p>Event coverage is customized based on the event, duration, location, and coverage requested. NFMS Photography is based in Virginia and serves Virginia, the DMV, and surrounding areas. Additional travel fees may apply outside the standard service area.</p></details>
     <details class="faq-item"><summary>Can You Help Me Plan The Look Or Creative Direction?</summary><p>Absolutely. Share your ideas, inspiration, outfits, and the feeling you want your images to capture. We can discuss poses, locations, and creative direction before your session.</p></details>
   </div>
@@ -886,8 +886,8 @@
 
 <section class="cta" id="contact"><div class="wrap">
   <div class="eyebrow">Let's Create Something Lasting</div><h2>Your Moment.<br><span style="color:var(--gold-light);font-style:italic">My Perspective.</span></h2>
-  <p>Based in Virginia · Serving Virginia, the DMV &amp; surrounding areas · Custom quotes available</p>
-  <div class="actions" style="justify-content:center"><a class="btn primary" href="#booking">Submit A Booking Request</a><a class="btn" href="mailto:inquiries@nfmsphotography.com?subject=Photography%20Guidance%20Inquiry">Email Me For Guidance</a><a class="btn" href="https://www.instagram.com/nfms.photography/" target="_blank" rel="noopener">Instagram @nfms.photography</a></div>
+  <p>Serving Virginia, the DMV, New York, Pennsylvania, New Jersey, North Carolina, South Carolina &amp; beyond.</p>
+  <div class="actions" style="justify-content:center"><a class="btn primary" href="#booking">Submit A Booking Request</a><a class="btn" href="mailto:nfms.entertainment@gmail.com?subject=Photography%20Guidance%20Inquiry">Email Me For Guidance</a><a class="btn" href="https://www.instagram.com/nfms.photography/" target="_blank" rel="noopener">Instagram @nfms.photography</a></div>
 </div></section>
 </main>
 <div class="music-player" aria-label="NFMS Radio music player">
@@ -906,7 +906,7 @@
   </div>
   <audio id="site-audio" preload="none" playsinline></audio>
 </div>
-<footer><div class="wrap"><span class="brand">NFMS PHOTOGRAPHY</span>© <span id="year"></span> NFMS Photography. All Rights Reserved.</div></footer>
+<footer><div class="wrap"><span class="brand">NFMS PHOTOGRAPHY</span>© <span id="year"></span> NFMS Photography. All Rights Reserved. · <a href="mailto:nfms.entertainment@gmail.com">nfms.entertainment@gmail.com</a> · 804-636-5959</div></footer>
 
 
 <script>
@@ -928,19 +928,14 @@ function updateDepositEstimate() {
     depositEstimate.textContent = 'Choose a package to see the 50% booking retainer estimate. Event coverage is quoted individually.';
     return;
   }
-  if (selected.startsWith('Event Coverage')) {
-    depositEstimate.innerHTML = '<strong>Event Coverage:</strong> Custom quote. The booking retainer is 50% of the agreed event package price.';
+  if (selected === 'Custom Quote' || selected.startsWith('Event Coverage')) {
+    depositEstimate.textContent = 'Pricing and booking details are shared by custom quote after your inquiry.';
     return;
   }
   let price = packagePrices[selected];
   const atPhotographer = locationChoice.value.startsWith("Photographer's location");
   if (atPhotographer) price *= 0.8;
-  const retainer = price * 0.5;
-  const balance = price - retainer;
-  depositEstimate.innerHTML = '<strong>Estimated package total: $' + price.toFixed(2) +
-    ' · 50% booking retainer: $' + retainer.toFixed(2) +
-    ' · Remaining balance: $' + balance.toFixed(2) +
-    '</strong><br>Additional locations, services, and applicable travel fees are separate. Final amounts will be confirmed with you.';
+  depositEstimate.textContent = 'Pricing and booking details are shared by custom quote after your inquiry.';
 }
 packageChoice.addEventListener('change', updateDepositEstimate);
 document.querySelectorAll('.package-link').forEach(link => {
@@ -1063,7 +1058,7 @@ siteAudio.addEventListener('pause', () => {
 });
 document.querySelector('.music-player').addEventListener('contextmenu', event => event.preventDefault());
 chooseRandomTrack();
-startMusic();
+// Music playback is visitor-controlled; no automatic playback.
 
 // If the browser blocks startup autoplay, start audio on the visitor's first
 // interaction anywhere on the page (without interfering with the player buttons).
@@ -1089,7 +1084,7 @@ bookingForm.addEventListener('submit', () => {
   bookingResponseTimer = setTimeout(() => {
     if (!bookingSubmitted) return;
     bookingSubmitted = false;
-    bookingStatus.textContent = 'We could not verify that your request reached NFMS Photography. Please email bookings@nfmsphotography.com so your inquiry is not missed.';
+    bookingStatus.textContent = 'We could not verify that your request reached NFMS Photography. Please email nfms.entertainment@gmail.com so your inquiry is not missed.';
   }, 15000);
 });
 window.addEventListener('message', event => {
@@ -1103,7 +1098,7 @@ window.addEventListener('message', event => {
     updateDepositEstimate();
     bookingStatus.textContent = 'Thank you! Your booking request was received. It is not confirmed until NFMS Photography approves the date and receives the 50% deposit.';
   } else {
-    bookingStatus.textContent = 'Your booking request could not be saved: ' + (response.message || 'Please email bookings@nfmsphotography.com for help.');
+    bookingStatus.textContent = 'Your booking request could not be saved: ' + (response.message || 'Please email nfms.entertainment@gmail.com for help.');
   }
 });
 
