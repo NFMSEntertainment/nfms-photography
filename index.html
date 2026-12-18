@@ -701,29 +701,48 @@
       .category-tile{flex-basis:74%!important;height:340px!important}
     }
 
-    /* Compact homepage-only NFMS Radio dock */
+    /* Refined compact NFMS Radio dock */
     .music-player{
-      left:auto;right:18px;bottom:18px;width:min(310px,calc(100% - 36px));
-      min-height:58px;padding:9px 11px;gap:10px;border-radius:3px 16px 3px 16px;
-      background:rgba(15,15,15,.94);box-shadow:0 8px 28px #0008;
+      position:fixed!important;z-index:900;left:auto!important;right:18px!important;bottom:18px!important;
+      width:290px!important;max-width:calc(100vw - 36px)!important;min-height:64px!important;
+      display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;
+      gap:10px!important;margin:0!important;padding:10px 12px!important;
+      border:1px solid #c6a15a!important;border-radius:4px 14px 4px 14px!important;
+      background:rgba(12,12,12,.97)!important;box-shadow:0 8px 28px rgba(0,0,0,.55)!important;
+      backdrop-filter:blur(12px);
     }
     .music-brandmark{display:none!important}
-    .music-player .music-kicker{font-size:8px;letter-spacing:1.5px}
-    .music-player .music-title{font-size:13px}
-    .music-player .music-artist{font-size:10px}
-    .music-player .music-progress{display:none!important}
-    .music-player .music-controls{gap:5px}
-    .music-player .music-control{padding:7px 9px;font-size:9px}
-    .music-player .music-skip{width:28px;height:28px;padding:0;font-size:17px}
-    .music-player .music-toggle{min-width:48px}
-    body{padding-bottom:24px}
-    @media(max-width:520px){
-      .music-player{right:10px;bottom:10px;width:min(278px,calc(100% - 20px));padding:8px 9px;gap:8px}
-      .music-player .music-title{font-size:12px}
-      .music-player .music-kicker{font-size:7px}
+    .music-meta{display:flex!important;flex:1 1 auto!important;min-width:0!important;flex-direction:column!important;gap:3px!important}
+    .music-player .music-kicker{display:block!important;color:#d7b66f!important;font:700 8px/1.2 Arial,sans-serif!important;letter-spacing:1.5px!important;white-space:nowrap!important}
+    .music-player .music-title{display:block!important;color:#f2eadb!important;font:14px/1.25 Georgia,serif!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+    .music-player .music-artist{display:block!important;color:#b8ad9b!important;font:10px/1.2 Arial,sans-serif!important}
+    .music-player .music-progress,.music-player .music-note{display:none!important}
+    .music-controls{display:flex!important;flex:0 0 auto!important;align-items:center!important;gap:5px!important}
+    .music-player .music-control{display:inline-flex!important;align-items:center!important;justify-content:center!important;
+      min-width:30px!important;height:30px!important;padding:0 8px!important;border:1px solid #9b793e!important;
+      border-radius:3px!important;background:#17130c!important;color:#ead39d!important;
+      font:700 11px/1 Arial,sans-serif!important;letter-spacing:.5px!important;cursor:pointer!important}
+    .music-player .music-toggle{min-width:48px!important}
+    .music-player .music-skip{font-size:18px!important}
+    .music-player .music-control:hover{background:#2a2112!important}
+    body{padding-bottom:0!important}
+    .photographer-lens{
+      box-sizing:border-box!important;border:4px solid #d8b66e!important;
+      outline:3px solid #8f6b32!important;outline-offset:5px!important;
+      box-shadow:0 0 0 2px #090909,0 0 0 8px rgba(216,182,110,.3),0 18px 46px rgba(0,0,0,.65)!important;
+      background:#17130d!important;
     }
-
-  </style>
+    .photographer-lens-inner{box-sizing:border-box!important;border:3px solid #17130d!important}
+    .photographer-lens:before{inset:5px!important;border:1px solid rgba(255,231,181,.9)!important}
+    .photographer-lens:after{inset:16px!important;border:1px solid rgba(216,182,110,.45)!important}
+    @media(max-width:520px){
+      .music-player{right:10px!important;bottom:10px!important;width:270px!important;max-width:calc(100vw - 20px)!important;padding:8px 9px!important;gap:8px!important}
+      .music-player .music-title{font-size:12px!important}
+      .music-player .music-kicker{font-size:7px!important}
+      .music-player .music-control{min-width:27px!important;height:28px!important}
+      .music-player .music-toggle{min-width:44px!important}
+    }
+</style>
 <link rel="stylesheet" href="site.css"><style>#pricing{display:none!important}body{padding-bottom:112px!important}.hero{min-height:760px;height:100svh;max-height:940px;background-image:linear-gradient(90deg,rgba(0,0,0,.84),rgba(0,0,0,.34)),linear-gradient(0deg,rgba(0,0,0,.62),transparent 50%),url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=2200&q=90')!important;background-position:center 35%;background-size:cover}
     /* Restore the framed portrait treatment in Meet the Photographer. */
     .photographer-lens{
@@ -941,7 +960,7 @@
   </div>
   <audio id="site-audio" preload="none" playsinline></audio>
 </div>
-<footer><div class="wrap"><span class="brand">NFMS PHOTOGRAPHY</span>© <span id="year"></span> NFMS Photography. All Rights Reserved. · <a href="mailto:nfms.entertainment@gmail.com">nfms.entertainment@gmail.com</a> · 804-636-5959</div></footer>
+<footer><div class="wrap"><span class="brand">NFMS PHOTOGRAPHY</span>© <span id="year"></span> NFMS Photography. All Rights Reserved.</div></footer>
 
 
 <script>
