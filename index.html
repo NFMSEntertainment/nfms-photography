@@ -947,7 +947,7 @@
 <div class="music-player" aria-label="NFMS Radio music player">
   <div class="music-brandmark" aria-hidden="true">N</div>
   <div class="music-meta">
-    <span class="music-kicker"><span class="music-live-dot"></span> NFMS RADIO · YOUR SOUNDTRACK</span>
+    <span class="music-kicker"><span class="music-live-dot"></span> NFMS RADIO</span>
     <span class="music-title" id="music-title">Do Ya Thing</span>
     <span class="music-artist" id="music-artist">NFMS ky</span>
     <div class="music-progress" aria-hidden="true"><span id="music-progress-fill"></span></div>
@@ -1112,7 +1112,7 @@ siteAudio.addEventListener('pause', () => {
 });
 document.querySelector('.music-player').addEventListener('contextmenu', event => event.preventDefault());
 chooseRandomTrack();
-// Music playback is visitor-controlled; no automatic playback.
+// Attempt playback on page load. If the browser blocks it, the first visitor interaction starts it.
 
 // If the browser blocks startup autoplay, start audio on the visitor's first
 // interaction anywhere on the page (without interfering with the player buttons).
