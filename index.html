@@ -1112,6 +1112,7 @@ siteAudio.addEventListener('pause', () => {
 });
 document.querySelector('.music-player').addEventListener('contextmenu', event => event.preventDefault());
 chooseRandomTrack();
+startMusic();
 // Attempt playback on page load. If the browser blocks it, the first visitor interaction starts it.
 
 // If the browser blocks startup autoplay, start audio on the visitor's first
