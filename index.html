@@ -1057,7 +1057,7 @@ function playPreviousTrack() {
   siteAudio.load();
   startMusic();
 }
-let musicNeedsGesture = false;
+let musicNeedsGesture = true;
 async function startMusic() {
   try {
     if (!siteAudio.src) chooseRandomTrack();
@@ -1070,7 +1070,7 @@ async function startMusic() {
     musicPlay.textContent = 'Play';
     musicPlay.setAttribute('aria-label','Play music');
     musicNote.style.display = 'block';
-    musicNote.textContent = 'Your browser may block automatic sound. Press Play or interact with the page to listen.';
+    musicNote.textContent = 'Press Play to listen.';
     musicNeedsGesture = true;
   }
 }
@@ -1112,11 +1112,10 @@ siteAudio.addEventListener('pause', () => {
 });
 document.querySelector('.music-player').addEventListener('contextmenu', event => event.preventDefault());
 chooseRandomTrack();
-startMusic();
-// Attempt playback on page load. If the browser blocks it, the first visitor interaction starts it.
 
-// If the browser blocks startup autoplay, start audio on the visitor's first
-// interaction anywhere on the page (without interfering with the player buttons).
+// Wait for a real visitor gesture before requesting audio playback.
+// This avoids a blocked autoplay attempt and starts music on the first
+// tap, click, or key press anywhere on the page.
 function resumeMusicAfterGesture(event) {
   if (!musicNeedsGesture) return;
   if (event.target.closest && event.target.closest('.music-control')) return;
