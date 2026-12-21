@@ -1010,11 +1010,11 @@ const locationChoice = document.getElementById('location-choice');
 const locationCount = document.getElementById('location-count');
 const depositEstimate = document.getElementById('deposit-estimate');
 const packagePrices = {
-  'Quick Shoot - $50': {price:50, locations:1},
-  'NFMS Session - $75': {price:75, locations:1},
-  'Standard Session - $100': {price:100, locations:1},
-  'Premium Session - $150': {price:150, locations:2},
-  'Full Session - $200': {price:200, locations:2}
+  'Quick Shoot - $50': {price:50, locations:1, details:'30-minute session · 3 edited photos · 1 location · 1 look'},
+  'NFMS Session - $75': {price:75, locations:1, details:'45-minute session · 7 edited photos · 1 location · 1 look'},
+  'Standard Session - $100': {price:100, locations:1, details:'1-hour session · 15 edited photos · 1 location · up to 2 looks'},
+  'Premium Session - $150': {price:150, locations:2, details:'1.5-hour session · 25 edited photos · up to 2 locations · up to 3 looks'},
+  'Full Session - $200': {price:200, locations:2, details:'2-hour session · 40 edited photos · up to 2 locations · up to 4 looks'}
 };
 const money = amount => '$' + amount.toFixed(2).replace(/\.00$/, '');
 function updateDepositEstimate() {
@@ -1052,6 +1052,8 @@ function updateDepositEstimate() {
   fields.retainer.value = money(retainer);
   fields.balance.value = money(balance);
   depositEstimate.innerHTML =
+    '<strong>Selected Package</strong><br>' +
+    pkg.details + '<br>' +
     '<strong>Price Breakdown</strong><br>' +
     'Package: ' + money(base) + '<br>' +
     (discount ? '20% photographer-selected location discount: −' + money(discount) + '<br>' : '') +
