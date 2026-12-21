@@ -795,7 +795,7 @@ body{padding-bottom:78px!important}
 <body>
 <header class="topbar"><div class="wrap nav">
   <a class="brand" href="#home">NFMS <span>PHOTOGRAPHY</span></a>
-  <nav class="navlinks"><a href="/">Home</a><a href="/portfolio/">Portfolio</a><a href="/about/">About</a><a href="/booking/">Booking &amp; Contact</a></nav>
+  <nav class="navlinks"><a href="/">Home</a><a href="/portfolio/">Portfolio</a><a href="/about/">About</a><a href="/#faq">FAQ</a><a href="/#collaborate">Collab</a><a href="/booking/">Booking &amp; Contact</a></nav>
 </div></header>
 
 <main>
@@ -900,13 +900,20 @@ body{padding-bottom:78px!important}
       <div class="form-field"><label for="client-email">Email Address *</label><input id="client-email" name="Email" type="email" autocomplete="email" required></div>
       <div class="form-field"><label for="client-phone">Phone Number</label><input id="client-phone" name="Phone" type="tel" autocomplete="tel"></div>
       <div class="form-field"><label for="shoot-type">Type Of Shoot *</label><select id="shoot-type" name="Shoot Type" required><option value="">Select one</option><option>Portraits</option><option>Fashion / Modeling</option><option>Wedding</option><option>Graduation</option><option>Event</option><option>Birthday / Celebration</option><option>Lifestyle</option><option>Business / Branding</option><option>Other</option></select></div>
-      <div class="form-field"><label for="package-choice">Package *</label><select id="package-choice" name="Selected Package" required><option value="">Choose a package</option><option value="Custom Quote">Custom Quote — Discussed After Inquiry</option></select></div>
+      <div class="form-field"><label for="package-choice">Package *</label><select id="package-choice" name="Selected Package" required><option value="">Choose a package</option><option value="Quick Shoot - $50">Quick Shoot — $50</option><option value="NFMS Session - $75">NFMS Session — $75</option><option value="Standard Session - $100">Standard Session — $100</option><option value="Premium Session - $150">Premium Session — $150</option><option value="Full Session - $200">Full Session — $200</option><option value="Event Coverage - Custom Quote">Event Coverage — Custom Quote</option><option value="Custom Quote">Other / Custom Quote</option></select></div>
       <div class="form-field"><label for="shoot-date">Preferred Date</label><input id="shoot-date" name="Preferred Date" type="date"></div>
       <div class="form-field"><label for="location-choice">Session Location *</label><select id="location-choice" name="Session Location" required><option value="">Choose a location option</option><option value="Photographer's location (20% package discount)">A Location I Choose</option><option value="Mutually agreed location">Mutually agreed location</option><option value="Not sure yet - please discuss">Not sure yet</option></select></div>
+      <div class="form-field"><label for="location-count">Number Of Locations</label><select id="location-count" name="Number Of Locations"><option value="1">1 location</option><option value="2">2 locations</option><option value="3">3 locations</option><option value="4">4 locations</option></select></div>
       <div class="form-field"><label for="location-details">Preferred Location / City</label><input id="location-details" name="Preferred Location or City" type="text" placeholder="City or location idea"></div>
       <div class="form-field full"><label for="session-ideas">Tell Me About Your Vision</label><textarea id="session-ideas" name="Session Details" placeholder="Share your ideas, event details, preferred looks, questions, or anything else I should know."></textarea></div>
     </div>
-    <div class="deposit-estimate" id="deposit-estimate" aria-live="polite">Pricing is shared by custom quote after your inquiry.</div>
+    <div class="deposit-estimate" id="deposit-estimate" aria-live="polite">Select a package to see your price estimate, any eligible discount, and the 50% booking retainer.</div>
+    <input type="hidden" name="Package Base Price" id="calc-base" value="">
+    <input type="hidden" name="Location Discount" id="calc-discount" value="">
+    <input type="hidden" name="Additional Location Fee" id="calc-location-fee" value="">
+    <input type="hidden" name="Estimated Total" id="calc-total" value="">
+    <input type="hidden" name="Booking Retainer" id="calc-retainer" value="">
+    <input type="hidden" name="Remaining Balance" id="calc-balance" value="">
     <button class="btn primary form-submit" type="submit">Submit Booking Request</button>
     <p class="form-disclaimer">Your inquiry is not a confirmed booking. Availability, quote, and booking terms will be confirmed directly before your date is secured.</p>
     <p class="booking-status" id="booking-status" role="status" aria-live="polite"></p>
@@ -999,28 +1006,58 @@ document.getElementById('year').textContent = new Date().getFullYear();
 
 const packageChoice = document.getElementById('package-choice');
 const locationChoice = document.getElementById('location-choice');
+const locationCount = document.getElementById('location-count');
 const depositEstimate = document.getElementById('deposit-estimate');
 const packagePrices = {
-  'Quick Shoot - $50': 50,
-  'NFMS Session - $75': 75,
-  'Standard Session - $100': 100,
-  'Premium Session - $150': 150,
-  'Full Session - $200': 200
+  'Quick Shoot - $50': {price:50, locations:1},
+  'NFMS Session - $75': {price:75, locations:1},
+  'Standard Session - $100': {price:100, locations:1},
+  'Premium Session - $150': {price:150, locations:2},
+  'Full Session - $200': {price:200, locations:2}
 };
+const money = amount => '$' + amount.toFixed(2).replace(/\.00$/, '');
 function updateDepositEstimate() {
   const selected = packageChoice.value;
+  const fields = {
+    base: document.getElementById('calc-base'),
+    discount: document.getElementById('calc-discount'),
+    locationFee: document.getElementById('calc-location-fee'),
+    total: document.getElementById('calc-total'),
+    retainer: document.getElementById('calc-retainer'),
+    balance: document.getElementById('calc-balance')
+  };
+  Object.values(fields).forEach(field => field.value = '');
   if (!selected) {
-    depositEstimate.textContent = 'Choose a package to see the 50% booking retainer estimate. Event coverage is quoted individually.';
+    depositEstimate.textContent = 'Select a package to see your price estimate, any eligible discount, and the 50% booking retainer.';
     return;
   }
-  if (selected === 'Custom Quote' || selected.startsWith('Event Coverage')) {
-    depositEstimate.textContent = 'Pricing and booking details are shared by custom quote after your inquiry.';
+  const pkg = packagePrices[selected];
+  if (!pkg) {
+    depositEstimate.innerHTML = '<strong>Custom quote required.</strong> Event coverage and other custom requests are priced according to the event, coverage time, location, and services requested. Submit your inquiry and NFMS Photography will follow up.';
     return;
   }
-  let price = packagePrices[selected];
-  const atPhotographer = locationChoice.value.startsWith("Photographer's location");
-  if (atPhotographer) price *= 0.8;
-  depositEstimate.textContent = 'Pricing and booking details are shared by custom quote after your inquiry.';
+  const base = pkg.price;
+  const discount = locationChoice.value.startsWith("Photographer's location") ? base * 0.20 : 0;
+  const extraLocations = Math.max(0, Number(locationCount.value || pkg.locations) - pkg.locations);
+  const locationFee = extraLocations * 25;
+  const total = base - discount + locationFee;
+  const retainer = total * 0.50;
+  const balance = total - retainer;
+  fields.base.value = money(base);
+  fields.discount.value = money(discount);
+  fields.locationFee.value = money(locationFee);
+  fields.total.value = money(total);
+  fields.retainer.value = money(retainer);
+  fields.balance.value = money(balance);
+  depositEstimate.innerHTML =
+    '<strong>Price Breakdown</strong><br>' +
+    'Package: ' + money(base) + '<br>' +
+    (discount ? '20% photographer-selected location discount: −' + money(discount) + '<br>' : '') +
+    (locationFee ? 'Additional locations: ' + money(locationFee) + '<br>' : '') +
+    '<strong>Estimated total: ' + money(total) + '</strong><br>' +
+    '50% non-refundable booking retainer: <strong>' + money(retainer) + '</strong><br>' +
+    'Remaining balance: ' + money(balance) +
+    '<br><small>Additional locations are $25 each beyond the locations included in your package. Final details and availability are confirmed directly.';
 }
 packageChoice.addEventListener('change', updateDepositEstimate);
 document.querySelectorAll('.package-link').forEach(link => {
@@ -1030,6 +1067,7 @@ document.querySelectorAll('.package-link').forEach(link => {
   });
 });
 locationChoice.addEventListener('change', updateDepositEstimate);
+locationCount.addEventListener('change', updateDepositEstimate);
 
 const siteAudio = document.getElementById('site-audio');
 const musicTitle = document.getElementById('music-title');
