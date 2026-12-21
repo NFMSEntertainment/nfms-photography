@@ -12,3 +12,9 @@
 @media(max-width:800px){.portfolio-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.portfolio-category-card>img,.portfolio-card-placeholder{height:180px}}
 @media(max-width:520px){.portfolio-category-grid{grid-template-columns:1fr}.portfolio-category-card>img,.portfolio-card-placeholder{height:210px}}
 .feature-grid img{border:1px solid var(--gold);padding:7px;background:#100f0e}
+
+/* Center the portfolio category cards, including the final incomplete row. */
+.portfolio-category-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.portfolio-category-grid>.portfolio-category-card{flex:0 1 calc((100% - 28px)/3)}
+@media(max-width:800px){.portfolio-category-grid>.portfolio-category-card{flex-basis:calc((100% - 14px)/2)}}
+@media(max-width:520px){.portfolio-category-grid>.portfolio-category-card{flex-basis:100%}}
