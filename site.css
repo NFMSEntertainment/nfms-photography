@@ -18,3 +18,17 @@
 .portfolio-category-grid>.portfolio-category-card{flex:0 1 calc((100% - 28px)/3)}
 @media(max-width:800px){.portfolio-category-grid>.portfolio-category-card{flex-basis:calc((100% - 14px)/2)}}
 @media(max-width:520px){.portfolio-category-grid>.portfolio-category-card{flex-basis:100%}}
+
+/* Connected navigation between portfolio categories. */
+.category-journey{padding:42px 0 54px;background:linear-gradient(180deg,rgba(201,164,92,.035),rgba(0,0,0,0));border-top:1px solid rgba(201,164,92,.18)}
+.category-journey-heading{text-align:center;max-width:650px;margin:0 auto 24px}
+.category-journey-heading h2{margin:8px 0;font:400 clamp(27px,3.5vw,38px) 'Playfair Display',Georgia,serif}
+.category-journey-heading p{color:var(--muted);margin:0}
+.category-journey-links{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.category-step,.category-all{display:flex;flex-direction:column;justify-content:center;gap:7px;min-height:82px;padding:16px 18px;border:1px solid rgba(201,164,92,.25);background:rgba(255,255,255,.018);text-decoration:none;transition:border-color .2s,background .2s}
+.category-step:hover,.category-all:hover{border-color:var(--gold2);background:rgba(201,164,92,.06)}
+.category-step span,.category-all span{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold2)}
+.category-step strong,.category-all strong{font:400 17px 'Playfair Display',Georgia,serif;color:var(--text)}
+.category-all{text-align:center;align-items:center}
+.category-journey-action{display:flex;justify-content:center;margin-top:22px}
+@media(max-width:620px){.category-journey-links{grid-template-columns:1fr 1fr}.category-all{grid-column:1/-1;grid-row:1}.category-step{min-height:74px;padding:13px}.category-step strong{font-size:15px}}
