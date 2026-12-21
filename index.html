@@ -903,7 +903,7 @@ body{padding-bottom:78px!important}
       <div class="form-field"><label for="package-choice">Package *</label><select id="package-choice" name="Selected Package" required><option value="">Choose a package</option><option value="Quick Shoot - $50">Quick Shoot — $50</option><option value="NFMS Session - $75">NFMS Session — $75</option><option value="Standard Session - $100">Standard Session — $100</option><option value="Premium Session - $150">Premium Session — $150</option><option value="Full Session - $200">Full Session — $200</option><option value="Event Coverage - Custom Quote">Event Coverage — Custom Quote</option><option value="Custom Quote">Other / Custom Quote</option></select></div>
       <div class="form-field"><label for="shoot-date">Preferred Date</label><input id="shoot-date" name="Preferred Date" type="date"></div>
       <div class="form-field"><label for="location-choice">Session Location *</label><select id="location-choice" name="Session Location" required><option value="">Choose a location option</option><option value="Photographer's location (20% package discount)">A Location I Choose</option><option value="Mutually agreed location">Mutually agreed location</option><option value="Not sure yet - please discuss">Not sure yet</option></select></div>
-      <div class="form-field"><label for="location-count">Number Of Locations</label><select id="location-count" name="Number Of Locations"><option value="1">1 location</option><option value="2">2 locations</option><option value="3">3 locations</option><option value="4">4 locations</option></select></div>
+      <div class="form-field"><label for="location-count">Number Of Locations</label><select id="location-count" name="Number Of Locations"><option value="" selected>Use the locations included in my package</option><option value="1">1 location</option><option value="2">2 locations</option><option value="3">3 locations</option><option value="4">4 locations</option></select></div>
       <div class="form-field"><label for="location-details">Preferred Location / City</label><input id="location-details" name="Preferred Location or City" type="text" placeholder="City or location idea"></div>
       <div class="form-field full"><label for="session-ideas">Tell Me About Your Vision</label><textarea id="session-ideas" name="Session Details" placeholder="Share your ideas, event details, preferred looks, questions, or anything else I should know."></textarea></div>
     </div>
@@ -1038,7 +1038,8 @@ function updateDepositEstimate() {
   }
   const base = pkg.price;
   const discount = locationChoice.value.startsWith("Photographer's location") ? base * 0.20 : 0;
-  const extraLocations = Math.max(0, Number(locationCount.value || pkg.locations) - pkg.locations);
+  const requestedLocations = locationCount.value === '' ? pkg.locations : Number(locationCount.value);
+  const extraLocations = Math.max(0, requestedLocations - pkg.locations);
   const locationFee = extraLocations * 25;
   const total = base - discount + locationFee;
   const retainer = (base - discount) * 0.50;
@@ -1053,11 +1054,12 @@ function updateDepositEstimate() {
     '<strong>Price Breakdown</strong><br>' +
     'Package: ' + money(base) + '<br>' +
     (discount ? '20% photographer-selected location discount: −' + money(discount) + '<br>' : '') +
+    'Package includes up to ' + pkg.locations + ' location' + (pkg.locations === 1 ? '' : 's') + '.<br>' +
     (locationFee ? 'Additional locations: ' + money(locationFee) + '<br>' : '') +
     '<strong>Estimated total: ' + money(total) + '</strong><br>' +
     '50% non-refundable booking retainer: <strong>' + money(retainer) + '</strong><br>' +
     'Remaining balance: ' + money(balance) +
-    '<br><small>Additional locations are $25 each beyond the locations included in your package. Final details and availability are confirmed directly.';
+    '<br><small>Additional locations are $25 each beyond the locations included in your package. Final details and availability are confirmed directly.</small>';
 }
 packageChoice.addEventListener('change', updateDepositEstimate);
 document.querySelectorAll('.package-link').forEach(link => {
