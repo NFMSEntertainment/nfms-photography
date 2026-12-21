@@ -792,10 +792,10 @@
 <section id="services"><div class="wrap">
   <div class="section-head"><div class="eyebrow">What I Photograph</div><h2>Services</h2><div class="goldline"></div><p>Thoughtfully captured experiences, from personal portraits to the occasions that bring people together.</p></div>
   <div class="services-grid">
-    <a class="service" href="#gallery-portraits"><h3>Portraits</h3></a><a class="service" href="#gallery-events"><h3>Events</h3></a>
-    <a class="service" href="#gallery-celebrations"><h3>Birthdays &amp; Celebrations</h3></a><a class="service" href="#gallery-lifestyle"><h3>Lifestyle</h3></a>
-    <a class="service" href="#gallery-fashion-modeling"><h3>Fashion / Modeling</h3></a><a class="service" href="#gallery-business-branding"><h3>Business / Branding</h3></a>
-    <a class="service" href="#gallery-weddings"><h3>Weddings</h3></a><a class="service" href="#gallery-graduations"><h3>Graduations</h3></a>
+    <a class="service" href="/portraits/"><h3>Portraits</h3></a><a class="service" href="/events/"><h3>Events</h3></a>
+    <a class="service" href="/celebrations/"><h3>Birthdays &amp; Celebrations</h3></a><a class="service" href="/lifestyle/"><h3>Lifestyle</h3></a>
+    <a class="service" href="/fashion-modeling/"><h3>Fashion / Modeling</h3></a><a class="service" href="/commercial/"><h3>Business / Branding</h3></a>
+    <a class="service" href="/weddings/"><h3>Weddings</h3></a><a class="service" href="/graduations/"><h3>Graduations</h3></a>
   </div>
 </div></section>
 
@@ -821,9 +821,7 @@
 </div></section>
 
 <section class="portfolio" id="portfolio"><div class="wrap">
-  <div class="section-head"><div class="eyebrow">Explore My Work</div><h2>Browse By Category</h2><div class="goldline"></div><p>Swipe through the photography categories, then select one to explore its photographs.</p></div>
-  <div class="category-carousel-wrap"><button class="category-arrow" id="category-prev" type="button" aria-label="Previous categories">‹</button><div class="category-carousel" id="category-carousel" aria-label="Photography categories"></div><button class="category-arrow" id="category-next" type="button" aria-label="Next categories">›</button></div>
-  <div id="portfolio-galleries"></div>
+  <div class="section-head"><div class="eyebrow">Explore My Work</div><h2>A Portfolio With Its Own Space.</h2><div class="goldline"></div><p>Explore each photography category separately. Every collection has its own page, keeping the experience simple and focused.</p><div class="actions" style="justify-content:center"><a class="btn primary" href="/portfolio/">Explore The Portfolio</a></div></div>
 </div></section>
 
 
@@ -1210,213 +1208,6 @@ reviewFrame.addEventListener('load', () => {
 });
 loadNFMSReviews();
 
-const galleries = [
-  {title:'Portraits', folder:'portraits', prefixes:['portrait','portraits']},
-  {title:'Events', folder:'events', prefixes:['event','events']},
-  {title:'Birthdays & Celebrations', folder:'celebrations', prefixes:['celebration','celebrations','birthday']},
-  {title:'Lifestyle', folder:'lifestyle', prefixes:['lifestyle']},
-  {title:'Fashion / Modeling', folder:'fashion-modeling', prefixes:['fashion','modeling','fashion-modeling']},
-  {title:'Business / Branding', folder:'business-branding', prefixes:['business','branding','business-branding']},
-  {title:'Weddings', folder:'weddings', prefixes:['wedding','weddings']},
-  {title:'Graduations', folder:'graduations', prefixes:['graduation','graduations','grad']}
-];
-const root = document.getElementById('portfolio-galleries');
-const categoryCarousel = document.getElementById('category-carousel');
-galleries.forEach(item => {
-  const tile = document.createElement('a');
-  tile.className = 'category-tile';
-  // Show all active service categories in the carousel immediately.
-  tile.hidden = false;
-  tile.dataset.folder = item.folder;
-  tile.href = '#gallery-' + item.folder;
-  tile.setAttribute('aria-label', 'View ' + item.title + ' photographs');
-  const preview = document.createElement('img');
-  preview.alt = '';
-  preview.loading = 'lazy';
-  preview.onerror = () => preview.remove();
-  tile.appendChild(preview);
-  const label = document.createElement('span');
-  label.textContent = item.title;
-  tile.appendChild(label);
-  item.carouselTile = tile;
-  item.carouselPreview = preview;
-  // Weddings and Graduations remain available in Services, but are not shown in the portfolio carousel yet.
-  if (!['weddings', 'graduations'].includes(item.folder)) {
-    categoryCarousel.appendChild(tile);
-  }
-});
-// Keep the category carousel calm and user-controlled: no duplicated cards or autoplay.
-function finishGalleryLoad() {}
-function moveCategoryCarousel(direction) {
-  const tiles = Array.from(categoryCarousel.querySelectorAll('.category-tile')).filter(tile => !tile.hidden);
-  if (!tiles.length) return;
-  const viewportCenter = categoryCarousel.getBoundingClientRect().left + categoryCarousel.clientWidth / 2;
-  let currentIndex = 0;
-  let smallestDistance = Infinity;
-  tiles.forEach((tile, index) => {
-    const rect = tile.getBoundingClientRect();
-    const distance = Math.abs((rect.left + rect.width / 2) - viewportCenter);
-    if (distance < smallestDistance) {
-      smallestDistance = distance;
-      currentIndex = index;
-    }
-  });
-  const nextIndex = (currentIndex + direction + tiles.length) % tiles.length;
-  const target = tiles[nextIndex];
-  const targetCenter = target.offsetLeft + target.offsetWidth / 2;
-  categoryCarousel.scrollTo({
-    left: targetCenter - categoryCarousel.clientWidth / 2,
-    behavior: 'smooth'
-  });
-}
-document.getElementById('category-prev').addEventListener('click', () => moveCategoryCarousel(-1));
-document.getElementById('category-next').addEventListener('click', () => moveCategoryCarousel(1));
-
-// Automatically cycle through the active categories and pause while visitors interact.
-let categoryCarouselTimer = setInterval(() => moveCategoryCarousel(1), 4500);
-categoryCarousel.addEventListener('mouseenter', () => clearInterval(categoryCarouselTimer));
-categoryCarousel.addEventListener('mouseleave', () => {
-  clearInterval(categoryCarouselTimer);
-  categoryCarouselTimer = setInterval(() => moveCategoryCarousel(1), 4500);
-});
-categoryCarousel.addEventListener('focusin', () => clearInterval(categoryCarouselTimer));
-categoryCarousel.addEventListener('focusout', () => {
-  clearInterval(categoryCarouselTimer);
-  categoryCarouselTimer = setInterval(() => moveCategoryCarousel(1), 4500);
-});
-
-function showPortfolioCategory(folder) {
-  const selected = document.getElementById('gallery-' + folder);
-  if (!selected) return;
-  root.querySelectorAll('.category').forEach(section => { section.hidden = section !== selected; });
-  selected.scrollIntoView({behavior:'smooth',block:'start'});
-}
-categoryCarousel.addEventListener('click', event => {
-  const tile = event.target.closest('.category-tile');
-  if (!tile) return;
-  event.preventDefault();
-  const folder = tile.getAttribute('href').replace('#gallery-','');
-  showPortfolioCategory(folder);
-  history.replaceState(null,'','#gallery-' + folder);
-});
-document.addEventListener('click', event => {
-  const serviceLink = event.target.closest('.service[href^="#gallery-"]');
-  if (!serviceLink) return;
-  event.preventDefault();
-  const folder = serviceLink.getAttribute('href').replace('#gallery-','');
-  document.getElementById('portfolio').scrollIntoView({behavior:'smooth',block:'start'});
-  showPortfolioCategory(folder);
-  history.replaceState(null,'','#gallery-' + folder);
-});
-
-function buildGallery(item) {
-  const section = document.createElement('div');
-  section.className = 'category';
-  section.id = 'gallery-' + item.folder;
-  section.hidden = true;
-  section.innerHTML = '<div class="category-head"><h3>' + item.title + '</h3><span>NFMS Photography</span></div><div class="gallery"></div>';
-  const gallery = section.querySelector('.gallery');
-  root.appendChild(section);
-  let found = 0;
-  // Prefer JPEG uploads, which are commonly added alongside older JPG versions.
-  const extensions = ['jpeg','jpg','png','webp'];
-  // Change this version whenever gallery uploads are replaced, so browsers request fresh image files.
-  const galleryImageVersion = '20261215-1';
-
-  function checkCandidate(number, candidateIndex) {
-    // Scan the full numbered range so a missing number never hides later uploads.
-    if (number > 100) {
-      finishGalleryLoad();
-      if (!found) {
-        const note = document.createElement('p');
-        note.className = 'empty-note';
-        note.textContent = 'Portfolio images will appear here once photos are uploaded with the supported numbered filenames.';
-        section.appendChild(note);
-      }
-      return;
-    }
-    const paths = item.prefixes.flatMap(prefix =>
-      extensions.map(ext => 'assets/' + item.folder + '/' + prefix + String(number).padStart(3,'0') + '.' + ext)
-    );
-    if (candidateIndex >= paths.length) {
-      checkCandidate(number + 1, 0);
-      return;
-    }
-    const img = new Image();
-    img.onload = () => {
-      const figure = document.createElement('figure');
-      figure.tabIndex = 0;
-      figure.setAttribute('role','button');
-      figure.setAttribute('aria-label','View full-size ' + item.title + ' photograph');
-      img.alt = item.title + ' photography by NFMS Photography';
-      img.loading = 'lazy';
-      figure.appendChild(img);
-      gallery.appendChild(figure);
-      if (found === 0) {
-        // Reveal this category only after its first real portfolio photo loads.
-        categoryCarousel.querySelectorAll('[data-folder="' + item.folder + '"]').forEach(tile => { tile.hidden = false; });
-      }
-      if (item.carouselPreview && (found === 0 || (item.folder === 'celebrations' && number === 1))) {
-        // Use celebration001.jpeg as the Celebrations carousel cover.
-        // Keep the first available image as a fallback if that featured file is ever absent.
-        item.carouselPreview.src = img.src;
-      }
-      found++;
-      misses = 0;
-      checkCandidate(number + 1, 0);
-    };
-    img.onerror = () => checkCandidate(number, candidateIndex + 1);
-    img.src = paths[candidateIndex] + '?v=' + galleryImageVersion;
-  }
-  checkCandidate(1, 0);
-}
-galleries.forEach(buildGallery);
-
-const lightbox = document.createElement('div');
-lightbox.className = 'lightbox';
-lightbox.setAttribute('role','dialog');
-lightbox.setAttribute('aria-modal','true');
-lightbox.setAttribute('aria-label','Full-size portfolio photograph');
-lightbox.innerHTML = '<div class="lightbox-caption">NFMS PHOTOGRAPHY</div><button class="lightbox-close" type="button" aria-label="Close full-size image">×</button><img alt="">';
-document.body.appendChild(lightbox);
-const lightboxImage = lightbox.querySelector('img');
-const closeLightboxButton = lightbox.querySelector('.lightbox-close');
-let previouslyFocused = null;
-
-function closeLightbox() {
-  lightbox.classList.remove('open');
-  document.body.classList.remove('lightbox-open');
-  lightboxImage.removeAttribute('src');
-  if (previouslyFocused) previouslyFocused.focus();
-}
-function openLightboxFromFigure(figure) {
-  const image = figure && figure.querySelector('img');
-  if (!image) return;
-  previouslyFocused = figure;
-  lightboxImage.src = image.currentSrc || image.src;
-  lightboxImage.alt = image.alt;
-  lightbox.classList.add('open');
-  document.body.classList.add('lightbox-open');
-  closeLightboxButton.focus();
-}
-root.addEventListener('click', event => {
-  const figure = event.target.closest('.gallery figure');
-  if (figure) openLightboxFromFigure(figure);
-});
-root.addEventListener('keydown', event => {
-  if (event.key !== 'Enter' && event.key !== ' ') return;
-  const figure = event.target.closest('.gallery figure[role="button"]');
-  if (!figure) return;
-  event.preventDefault();
-  openLightboxFromFigure(figure);
-});
-closeLightboxButton.addEventListener('click', closeLightbox);
-lightbox.addEventListener('click', event => {
-  if (event.target === lightbox) closeLightbox();
-});
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
-});
 </script>
 
 </body>
