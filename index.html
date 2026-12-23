@@ -898,8 +898,10 @@ body{padding-bottom:78px!important}
   </div>
   <form id="booking-request-form" class="booking-form" action="https://script.google.com/macros/s/AKfycbyi0_fZQIyi6WkP3RCmkMtuFJwhLffdgXFgjvQRPrImDDDS2CusVf59_7MbWFzSNeVD/exec" method="POST" target="booking-submit-frame">
     <input type="hidden" name="formType" value="booking">
+    <input type="hidden" name="Inquiry Category" id="inquiry-category" value="">
+    <input type="hidden" name="Event Coverage Summary" id="event-coverage-summary" value="">
     <div class="form-grid">
-      <div class="form-field"><label for="client-name">Your Name *</label><input id="client-name" name="Name" type="text" autocomplete="name" required></div>
+      <div class="form-field"><label for="client-name">Full Name / Contact Person *</label><input id="client-name" name="Name" type="text" autocomplete="name" required></div>
       <div class="form-field"><label for="client-email">Email Address *</label><input id="client-email" name="Email" type="email" autocomplete="email" required></div>
       <div class="form-field"><label for="client-phone">Phone Number</label><input id="client-phone" name="Phone" type="tel" autocomplete="tel"></div>
       <div class="form-field full"><label for="client-organization">Business / Organization (If Applicable)</label><input id="client-organization" name="Business / Organization" type="text" autocomplete="organization"></div>
@@ -914,7 +916,7 @@ body{padding-bottom:78px!important}
     <div class="conditional-panel form-grid" id="event-inquiry-fields" hidden>
       <div class="form-field full"><h3>Event Information &amp; Coverage</h3><p class="panel-intro">Tell me about the occasion and the coverage you have in mind.</p></div>
       <div class="form-field"><label for="event-name">Event Name</label><input id="event-name" name="Event Name" type="text" placeholder="Name of the event"></div>
-      <div class="form-field"><label for="event-type">Event Type</label><select id="event-type" name="Event Type"><option value="">Choose event type</option><option>Birthday Party</option><option>Private Party</option><option>Anniversary</option><option>Baby Shower</option><option>Engagement Celebration</option><option>Family Celebration</option><option>Nightlife / Bar / Lounge</option><option>Nightclub</option><option>DJ Event</option><option>Corporate Event</option><option>Networking Event</option><option>Concert / Performance</option><option>Grand Opening</option><option>Special Occasion</option><option>Other</option></select></div>
+      <div class="form-field"><label for="event-type">Event Type</label><select id="event-type" name="Event Type" required><option value="">Choose event type</option><option>Birthday Party</option><option>Private Party</option><option>Anniversary</option><option>Baby Shower</option><option>Engagement Celebration</option><option>Family Celebration</option><option>Nightlife / Bar / Lounge</option><option>Nightclub</option><option>DJ Event</option><option>Corporate Event</option><option>Networking Event</option><option>Concert / Performance</option><option>Grand Opening</option><option>Special Occasion</option><option>Other</option></select></div>
       <div class="form-field"><label for="event-start">Event Start Time</label><input id="event-start" name="Event Start Time" type="time"></div>
       <div class="form-field"><label for="event-end">Event End Time</label><input id="event-end" name="Event End Time" type="time"></div>
       <div class="form-field"><label for="guest-count">Estimated Guest Count</label><input id="guest-count" name="Estimated Guest Count" type="number" min="1" step="1" placeholder="Approximate number"></div>
@@ -1042,10 +1044,13 @@ const packageChoice = document.getElementById('package-choice');
 const shootTypeChoice = document.getElementById('shoot-type');
 const eventInquiryFields = document.getElementById('event-inquiry-fields');
 const commercialInquiryFields = document.getElementById('commercial-inquiry-fields');
+const inquiryCategoryField = document.getElementById('inquiry-category');
+const eventCoverageSummary = document.getElementById('event-coverage-summary');
 function updateConditionalInquiryFields() {
   const selectedType = shootTypeChoice.value;
   const showEvent = selectedType === 'Events & Celebrations';
   const showCommercial = selectedType === 'Commercial & Business Photography';
+  inquiryCategoryField.value = selectedType;
   [[eventInquiryFields,showEvent],[commercialInquiryFields,showCommercial]].forEach(([panel,show]) => {
     panel.hidden = !show;
     panel.querySelectorAll('input,select,textarea').forEach(field => { field.disabled = !show; });
