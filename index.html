@@ -91,7 +91,7 @@
     .booking-copy p{color:var(--muted)}
     .booking-form{background:#111;border:1px solid #ffffff25;padding:28px}
     .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-    .form-field{display:flex;flex-direction:column;gap:6px;margin-bottom:15px}
+    .form-field{display:flex;flex-direction:column;gap:6px;margin-bottom:15px}.form-field[hidden]{display:none!important}
     .form-field.full{grid-column:1/-1}
     .form-field label{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--gold-light)}
     .form-field input,.form-field select,.form-field textarea{width:100%;padding:12px;background:#090909;border:1px solid #ffffff35;color:var(--cream);font:14px Arial,sans-serif;border-radius:0}
@@ -906,10 +906,10 @@ body{padding-bottom:78px!important}
       <div class="form-field"><label for="client-phone">Phone Number</label><input id="client-phone" name="Phone" type="tel" autocomplete="tel"></div>
       <div class="form-field full"><label for="client-organization">Business / Organization (If Applicable)</label><input id="client-organization" name="Business / Organization" type="text" autocomplete="organization"></div>
       <div class="form-field"><label for="shoot-type">Type Of Shoot *</label><select id="shoot-type" name="Shoot Type" required><option value="">Select one</option><option>Portraits</option><option>Lifestyle</option><option>Fashion &amp; Modeling</option><option>Wedding</option><option>Graduation</option><option>Events &amp; Celebrations</option><option>Commercial &amp; Business Photography</option><option>Other</option></select></div>
-      <div class="form-field"><label for="package-choice">Preferred Package (If Applicable)</label><select id="package-choice" name="Selected Package"><option value="">Choose a package</option><option value="Quick Shoot - $50">Quick Shoot — $50</option><option value="NFMS Session - $75">NFMS Session — $75</option><option value="Standard Session - $100">Standard Session — $100</option><option value="Premium Session - $150">Premium Session — $150</option><option value="Full Session - $200">Full Session — $200</option><option value="Event Coverage - Custom Quote">Event Coverage — Custom Quote</option><option value="Custom Quote">Other / Custom Quote</option></select></div>
+      <div class="form-field" id="package-field"><label for="package-choice">Preferred Package (If Applicable)</label><select id="package-choice" name="Selected Package"><option value="">Choose a package</option><option value="Quick Shoot - $50">Quick Shoot — $50</option><option value="NFMS Session - $75">NFMS Session — $75</option><option value="Standard Session - $100">Standard Session — $100</option><option value="Premium Session - $150">Premium Session — $150</option><option value="Full Session - $200">Full Session — $200</option><option value="Event Coverage - Custom Quote">Event Coverage — Custom Quote</option><option value="Custom Quote">Other / Custom Quote</option></select></div>
       <div class="form-field"><label for="shoot-date">Preferred Session / Event Date</label><input id="shoot-date" name="Preferred Date" type="date"></div>
-      <div class="form-field"><label for="location-choice">Session / Event Location *</label><select id="location-choice" name="Session Location" required><option value="">Choose a location option</option><option value="Photographer's location (20% package discount)">A Location I Choose</option><option value="Mutually agreed location">Mutually agreed location</option><option value="Not sure yet - please discuss">Not sure yet</option></select></div>
-      <div class="form-field"><label for="location-count">Number Of Locations</label><select id="location-count" name="Number Of Locations"><option value="" selected>Use the locations included in my package</option><option value="1">1 location</option><option value="2">2 locations</option><option value="3">3 locations</option><option value="4">4 locations</option></select></div>
+      <div class="form-field" id="location-choice-field"><label for="location-choice">Session / Event Location *</label><select id="location-choice" name="Session Location" required><option value="">Choose a location option</option><option value="Photographer's location (20% package discount)">A Location I Choose</option><option value="Mutually agreed location">Mutually agreed location</option><option value="Not sure yet - please discuss">Not sure yet</option></select></div>
+      <div class="form-field" id="location-count-field"><label for="location-count">Number Of Locations</label><select id="location-count" name="Number Of Locations"><option value="" selected>Use the locations included in my package</option><option value="1">1 location</option><option value="2">2 locations</option><option value="3">3 locations</option><option value="4">4 locations</option></select></div>
       <div class="form-field"><label for="location-details">Session / Event Location &amp; Address</label><input id="location-details" name="Preferred Location or City" type="text" placeholder="Venue name, street address, city, and state"></div>
       <div class="form-field full"><label for="session-ideas">Additional Information / Requests</label><textarea id="session-ideas" name="Session Details" placeholder="Share your ideas, event details, preferred looks, questions, or anything else I should know."></textarea></div>
     </div>
@@ -1046,21 +1046,30 @@ const eventInquiryFields = document.getElementById('event-inquiry-fields');
 const commercialInquiryFields = document.getElementById('commercial-inquiry-fields');
 const inquiryCategoryField = document.getElementById('inquiry-category');
 const eventCoverageSummary = document.getElementById('event-coverage-summary');
+const packageField = document.getElementById('package-field');
+const locationChoiceField = document.getElementById('location-choice-field');
+const locationCountField = document.getElementById('location-count-field');
 function updateConditionalInquiryFields() {
   const selectedType = shootTypeChoice.value;
   const showEvent = selectedType === 'Events & Celebrations';
   const showCommercial = selectedType === 'Commercial & Business Photography';
+  const customInquiry = showEvent || showCommercial;
   inquiryCategoryField.value = selectedType;
   if (!showEvent) eventCoverageSummary.value = '';
   [[eventInquiryFields,showEvent],[commercialInquiryFields,showCommercial]].forEach(([panel,show]) => {
     panel.hidden = !show;
     panel.querySelectorAll('input,select,textarea').forEach(field => { field.disabled = !show; });
   });
-  if (showEvent || showCommercial) {
-    const preferred = showEvent ? 'Event Coverage - Custom Quote' : 'Custom Quote';
-    if (!packageChoice.value || packageChoice.value === 'Event Coverage - Custom Quote' || packageChoice.value === 'Custom Quote') packageChoice.value = preferred;
+  packageField.hidden = customInquiry;
+  locationChoiceField.hidden = customInquiry;
+  locationCountField.hidden = customInquiry;
+  locationChoice.disabled = customInquiry;
+  locationCount.disabled = customInquiry;
+  if (customInquiry) {
+    packageChoice.value = showEvent ? 'Event Coverage - Custom Quote' : 'Custom Quote';
+  } else if (packageChoice.value === 'Event Coverage - Custom Quote' || packageChoice.value === 'Custom Quote') {
+    packageChoice.value = '';
   }
-  if (!showEvent && !showCommercial && (packageChoice.value === 'Event Coverage - Custom Quote' || packageChoice.value === 'Custom Quote')) packageChoice.value = '';
   updateDepositEstimate();
 }
 shootTypeChoice.addEventListener('change', updateConditionalInquiryFields);
@@ -1086,8 +1095,16 @@ function updateDepositEstimate() {
     balance: document.getElementById('calc-balance')
   };
   Object.values(fields).forEach(field => field.value = '');
+  if (shootTypeChoice.value === 'Events & Celebrations') {
+    depositEstimate.innerHTML = '<strong>Event Coverage — Custom Quote</strong><br>Coverage is tailored to your event type, schedule, location, guest count, and selected photography services. Share the event details above to receive a quote.';
+    return;
+  }
+  if (shootTypeChoice.value === 'Commercial & Business Photography') {
+    depositEstimate.innerHTML = '<strong>Commercial &amp; Business Photography — Custom Quote</strong><br>Pricing is tailored to your business, requested photography services, image needs, intended usage, and whether you need one-time or recurring coverage. Share the details above to receive a quote.';
+    return;
+  }
   if (!selected) {
-    depositEstimate.textContent = (shootTypeChoice.value === 'Events & Celebrations' || shootTypeChoice.value === 'Commercial & Business Photography') ? 'Custom quote required. Share the details above and NFMS Photography will follow up with availability and pricing.' : 'Select a preferred package to see your price estimate, any eligible discount, and the 50% booking retainer.';
+    depositEstimate.textContent = 'Select a preferred package to see your price estimate, any eligible discount, and the 50% booking retainer.';
     return;
   }
   const pkg = packagePrices[selected];
