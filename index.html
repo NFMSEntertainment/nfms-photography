@@ -1057,7 +1057,7 @@ function updateConditionalInquiryFields() {
   });
   if (showEvent || showCommercial) {
     const preferred = showEvent ? 'Event Coverage - Custom Quote' : 'Custom Quote';
-    if (!packageChoice.value) packageChoice.value = preferred;
+    if (!packageChoice.value || packageChoice.value === 'Event Coverage - Custom Quote' || packageChoice.value === 'Custom Quote') packageChoice.value = preferred;
   }
   if (!showEvent && !showCommercial && (packageChoice.value === 'Event Coverage - Custom Quote' || packageChoice.value === 'Custom Quote')) packageChoice.value = '';
   updateDepositEstimate();
