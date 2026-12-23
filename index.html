@@ -1233,6 +1233,7 @@ const bookingStatus = document.getElementById('booking-status');
 let bookingSubmitted = false;
 let bookingResponseTimer = null;
 bookingForm.addEventListener('submit', () => {
+  eventCoverageSummary.value = Array.from(eventInquiryFields.querySelectorAll('input[name="Event Coverage Requested"]:checked')).map(input => input.value).join(', ');
   bookingSubmitted = true;
   bookingStatus.textContent = 'Sending your booking request…';
   if (bookingResponseTimer) clearTimeout(bookingResponseTimer);
