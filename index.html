@@ -1051,6 +1051,7 @@ function updateConditionalInquiryFields() {
   const showEvent = selectedType === 'Events & Celebrations';
   const showCommercial = selectedType === 'Commercial & Business Photography';
   inquiryCategoryField.value = selectedType;
+  if (!showEvent) eventCoverageSummary.value = '';
   [[eventInquiryFields,showEvent],[commercialInquiryFields,showCommercial]].forEach(([panel,show]) => {
     panel.hidden = !show;
     panel.querySelectorAll('input,select,textarea').forEach(field => { field.disabled = !show; });
@@ -1233,7 +1234,7 @@ const bookingStatus = document.getElementById('booking-status');
 let bookingSubmitted = false;
 let bookingResponseTimer = null;
 bookingForm.addEventListener('submit', () => {
-  eventCoverageSummary.value = Array.from(eventInquiryFields.querySelectorAll('input[name="Event Coverage Requested"]:checked')).map(input => input.value).join(', ');
+  eventCoverageSummary.value = eventInquiryFields.hidden ? '' : Array.from(eventInquiryFields.querySelectorAll('input[name="Event Coverage Requested"]:checked')).map(input => input.value).join(', ');
   bookingSubmitted = true;
   bookingStatus.textContent = 'Sending your booking request…';
   if (bookingResponseTimer) clearTimeout(bookingResponseTimer);
