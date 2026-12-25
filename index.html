@@ -907,13 +907,22 @@ body{padding-bottom:78px!important}
       <div class="form-field"><label for="client-email">Email Address *</label><input id="client-email" name="Email" type="email" autocomplete="email" required></div>
       <div class="form-field"><label for="client-phone">Phone Number</label><input id="client-phone" name="Phone" type="tel" autocomplete="tel"></div>
       <div class="form-field full"><label for="client-organization">Business / Organization (If Applicable)</label><input id="client-organization" name="Business / Organization" type="text" autocomplete="organization"></div>
-      <div class="form-field"><label for="shoot-type">Type Of Shoot *</label><select id="shoot-type" name="Shoot Type" required><option value="">Select one</option><option>Portraits</option><option>Lifestyle</option><option>Fashion &amp; Modeling</option><option>Wedding</option><option>Graduation</option><option>Events &amp; Celebrations</option><option>Commercial &amp; Business Photography</option><option>Other</option></select></div>
-      <div class="form-field" id="package-field"><label for="package-choice">Preferred Package (If Applicable)</label><select id="package-choice" name="Selected Package"><option value="">Choose a package</option><option value="Quick Shoot - $50">Quick Shoot — $50</option><option value="NFMS Session - $75">NFMS Session — $75</option><option value="Standard Session - $100">Standard Session — $100</option><option value="Premium Session - $150">Premium Session — $150</option><option value="Full Session - $200">Full Session — $200</option><option value="Event Coverage - Custom Quote">Event Coverage — Custom Quote</option><option value="Custom Quote">Other / Custom Quote</option></select></div>
+      <div class="form-field full"><label for="booking-category">Booking Category *</label><select id="booking-category" name="Booking Category" required><option value="">Choose a category</option><option value="Standard">Standard</option><option value="Editorial">Editorial</option><option value="Special">Special</option><option value="Events">Events</option></select></div>
+      <div class="form-field"><label for="shoot-type">Photography Service *</label><select id="shoot-type" name="Shoot Type" required disabled><option value="">Choose a booking category first</option></select></div>
+      <div class="form-field" id="package-field"><label for="package-choice">Preferred Package (If Applicable)</label><select id="package-choice" name="Selected Package" disabled><option value="">Choose a photography service first</option></select></div>
       <div class="form-field"><label for="shoot-date">Preferred Session / Event Date</label><input id="shoot-date" name="Preferred Date" type="date"></div>
       <div class="form-field" id="location-choice-field"><label for="location-choice">Session / Event Location *</label><select id="location-choice" name="Session Location" required><option value="">Choose a location option</option><option value="Photographer's location (20% package discount)">A Location I Choose</option><option value="Mutually agreed location">Mutually agreed location</option><option value="Not sure yet - please discuss">Not sure yet</option></select></div>
       <div class="form-field" id="location-count-field"><label for="location-count">Number Of Locations</label><select id="location-count" name="Number Of Locations"><option value="" selected>Use the locations included in my package</option><option value="1">1 location</option><option value="2">2 locations</option><option value="3">3 locations</option><option value="4">4 locations</option></select></div>
       <div class="form-field"><label for="location-details">Session / Event Location &amp; Address</label><input id="location-details" name="Preferred Location or City" type="text" placeholder="Venue name, street address, city, and state"></div>
       <div class="form-field full"><label for="session-ideas">Additional Information / Requests</label><textarea id="session-ideas" name="Session Details" placeholder="Share your ideas, event details, preferred looks, questions, or anything else I should know."></textarea></div>
+    </div>
+    <div class="conditional-panel form-grid" id="special-inquiry-fields" hidden>
+      <div class="form-field full"><h3>Wedding &amp; Graduation Details</h3><p class="panel-intro">Share the details that will help plan your special occasion coverage.</p></div>
+      <div class="form-field"><label for="special-occasion-date">Ceremony / Graduation Time</label><input id="special-occasion-date" name="Special Occasion Time" type="time"></div>
+      <div class="form-field"><label for="special-guest-count">Estimated Guest Count</label><input id="special-guest-count" name="Special Occasion Guest Count" type="number" min="1" step="1" placeholder="Approximate number"></div>
+      <div class="form-field"><label for="special-coverage">Coverage Requested</label><select id="special-coverage" name="Special Occasion Coverage"><option value="">Choose coverage</option><option>Individual / Portraits</option><option>Group / Family Photos</option><option>Ceremony / Main Event</option><option>Getting Ready / Behind the Scenes</option><option>Full Event Coverage</option><option>Not sure yet</option></select></div>
+      <div class="form-field"><label for="special-budget">Estimated Budget</label><select id="special-budget" name="Special Occasion Budget"><option value="">Prefer to discuss</option><option>Under $250</option><option>$250–$500</option><option>$500–$1,000</option><option>$1,000–$2,500</option><option>$2,500+</option></select></div>
+      <div class="form-field full"><label for="special-details">Additional Details</label><textarea id="special-details" name="Special Occasion Details" placeholder="For weddings, share the ceremony/reception plans. For graduations, share the school, ceremony, or portrait plans."></textarea></div>
     </div>
     <div class="conditional-panel form-grid" id="event-inquiry-fields" hidden>
       <div class="form-field full"><h3>Event Information &amp; Coverage</h3><p class="panel-intro">Tell me about the occasion and the coverage you have in mind.</p></div>
@@ -936,7 +945,7 @@ body{padding-bottom:78px!important}
       <div class="form-field full"><label for="event-additional-services">Additional Services / Requests</label><textarea id="event-additional-services" name="Event Additional Services" placeholder="Share any additional coverage, deliverables, or special requests."></textarea></div>
     </div>
     <div class="conditional-panel form-grid" id="commercial-inquiry-fields" hidden>
-      <div class="form-field full"><h3>Commercial &amp; Business Photography</h3><p class="panel-intro">Share a little about your business and the visual content you need.</p></div>
+      <div class="form-field full"><h3>Business Photography</h3><p class="panel-intro">Share a little about your business and the visual content you need.</p></div>
       <div class="form-field"><label for="business-type">Type Of Business</label><input id="business-type" name="Type of Business" type="text" placeholder="Restaurant, retail, lounge, professional service, etc."></div>
       <div class="form-field"><label for="business-service">Requested Photography Service</label><select id="business-service" name="Requested Photography Service"><option value="">Choose a service</option><option>Restaurant Photography</option><option>Food &amp; Beverage Photography</option><option>Bar / Lounge Promotional Photography</option><option>Product Photography</option><option>Business Branding</option><option>Employee &amp; Team Photography</option><option>Retail Photography</option><option>Interior &amp; Exterior Photography</option><option>Promotional Photography</option><option>Social Media Content</option><option>Recurring Business Photography</option><option>Multiple Services</option></select></div>
       <div class="form-field"><label for="business-frequency">One-Time Or Recurring</label><select id="business-frequency" name="Photography Frequency"><option value="">Choose one</option><option>One-time session</option><option>Recurring sessions</option><option>Ongoing monthly content</option><option>Not sure yet</option></select></div>
@@ -945,7 +954,8 @@ body{padding-bottom:78px!important}
       <div class="form-field"><label for="business-budget">Estimated Budget</label><select id="business-budget" name="Estimated Budget"><option value="">Prefer to discuss</option><option>Under $250</option><option>$250–$500</option><option>$500–$1,000</option><option>$1,000–$2,500</option><option>$2,500+</option><option>Ongoing / monthly budget</option></select></div>
       <div class="form-field full"><p class="panel-intro">Business name, contact person, email, phone, location, and desired date are collected in the main inquiry fields above.</p></div>
     </div>
-    <div class="deposit-estimate" id="deposit-estimate" aria-live="polite">Select a package to see your price estimate, any eligible discount, and the 50% booking retainer.</div>
+    <div class="conditional-panel" id="editorial-disclaimer" hidden><h3>Editorial Photography Acknowledgment</h3><p class="panel-intro">Editorial sessions are created around a creative concept or visual story. Brand / Publication Editorials may be intended to pursue exposure, features, or professional opportunities. NFMS Photography cannot guarantee publication, brand acceptance, reposting, collaboration, endorsement, or future opportunities. Your selected package covers the agreed photography, creative direction, and deliverables—not guaranteed exposure or third-party participation.</p><label class="checkbox-grid" style="display:flex;align-items:flex-start;gap:10px"><input type="checkbox" id="editorial-acknowledgment" name="Editorial Disclaimer Acknowledged" value="Yes" required disabled><span>I understand and acknowledge the editorial disclaimer.</span></label></div>
+    <div class="deposit-estimate" id="deposit-estimate" aria-live="polite">Choose a category and photography service to see the relevant package or inquiry details.</div>
     <input type="hidden" name="Package Base Price" id="calc-base" value="">
     <input type="hidden" name="Location Discount" id="calc-discount" value="">
     <input type="hidden" name="Additional Location Fee" id="calc-location-fee" value="">
@@ -1043,50 +1053,121 @@ body{padding-bottom:78px!important}
 document.getElementById('year').textContent = new Date().getFullYear();
 
 const packageChoice = document.getElementById('package-choice');
+const bookingCategoryChoice = document.getElementById('booking-category');
 const shootTypeChoice = document.getElementById('shoot-type');
 const eventInquiryFields = document.getElementById('event-inquiry-fields');
 const commercialInquiryFields = document.getElementById('commercial-inquiry-fields');
+const specialInquiryFields = document.getElementById('special-inquiry-fields');
+const editorialDisclaimer = document.getElementById('editorial-disclaimer');
+const editorialAcknowledgment = document.getElementById('editorial-acknowledgment');
 const inquiryCategoryField = document.getElementById('inquiry-category');
 const eventCoverageSummary = document.getElementById('event-coverage-summary');
 const packageField = document.getElementById('package-field');
 const locationChoiceField = document.getElementById('location-choice-field');
 const locationCountField = document.getElementById('location-count-field');
+const locationChoice = document.getElementById('location-choice');
+const locationCount = document.getElementById('location-count');
+const depositEstimate = document.getElementById('deposit-estimate');
+
+const servicesByCategory = {
+  Standard: [
+    ['Portraits','Portraits'],['Lifestyle','Lifestyle'],['Fashion & Modeling','Fashion & Modeling'],['Other','Other / Custom Request']
+  ],
+  Editorial: [
+    ['Standard Editorial','Standard Editorial'],['Brand / Publication Editorial','Brand / Publication Editorial']
+  ],
+  Special: [
+    ['Wedding','Wedding'],['Graduation','Graduation']
+  ],
+  Events: [
+    ['Events & Celebrations','Events & Celebrations'],['Commercial & Business Photography','Business & Branding Photography']
+  ]
+};
+const standardPackageOptions = [
+  ['Quick Shoot - $50','Quick Shoot — $50'],
+  ['NFMS Session - $75','NFMS Session — $75'],
+  ['Standard Session - $100','Standard Session — $100'],
+  ['Premium Session - $150','Premium Session — $150'],
+  ['Full Session - $200','Full Session — $200'],
+  ['Custom Quote','Other / Custom Quote']
+];
+const editorialPackageOptions = [
+  ['Editorial Mini - $100','Editorial Mini — $100'],
+  ['Editorial Standard - $175','Editorial Standard — $175'],
+  ['Editorial Premium - $250','Editorial Premium — $250'],
+  ['Editorial Full Production - $400','Editorial Full Production — $400']
+];
+function setSelectOptions(select, options, placeholder) {
+  select.replaceChildren(new Option(placeholder,''));
+  options.forEach(([value,label]) => select.add(new Option(label,value)));
+}
+function updateCategoryOptions() {
+  const category = bookingCategoryChoice.value;
+  const services = servicesByCategory[category] || [];
+  setSelectOptions(shootTypeChoice,services,'Choose a photography service');
+  shootTypeChoice.disabled = !category;
+  shootTypeChoice.value = '';
+  setSelectOptions(packageChoice,category === 'Editorial' ? editorialPackageOptions : standardPackageOptions,
+    category === 'Events' || category === 'Special' ? 'Custom quote — no standard package' : 'Choose a package');
+  packageChoice.disabled = category === 'Events' || category === 'Special';
+  if (category === 'Events' || category === 'Special') {
+    packageChoice.value = 'Custom Quote';
+  }
+  updateConditionalInquiryFields();
+}
+function setPanelEnabled(panel,show) {
+  panel.hidden = !show;
+  panel.querySelectorAll('input,select,textarea').forEach(field => { field.disabled = !show; });
+}
 function updateConditionalInquiryFields() {
+  const category = bookingCategoryChoice.value;
   const selectedType = shootTypeChoice.value;
-  const showEvent = selectedType === 'Events & Celebrations';
-  const showCommercial = selectedType === 'Commercial & Business Photography';
-  const customInquiry = showEvent || showCommercial;
-  inquiryCategoryField.value = selectedType;
+  const showEvent = category === 'Events' && selectedType === 'Events & Celebrations';
+  const showBusiness = category === 'Events' && selectedType === 'Commercial & Business Photography';
+  const showSpecial = category === 'Special' && !!selectedType;
+  const showEditorial = category === 'Editorial' && !!selectedType;
+  const customInquiry = category === 'Events' || category === 'Special' || (category === 'Standard' && selectedType === 'Other');
+  inquiryCategoryField.value = category ? category + ' — ' + selectedType : '';
   if (!showEvent) eventCoverageSummary.value = '';
-  [[eventInquiryFields,showEvent],[commercialInquiryFields,showCommercial]].forEach(([panel,show]) => {
-    panel.hidden = !show;
-    panel.querySelectorAll('input,select,textarea').forEach(field => { field.disabled = !show; });
-  });
+  setPanelEnabled(eventInquiryFields,showEvent);
+  setPanelEnabled(commercialInquiryFields,showBusiness);
+  setPanelEnabled(specialInquiryFields,showSpecial);
+  setPanelEnabled(editorialDisclaimer,showEditorial);
+  if (editorialAcknowledgment) editorialAcknowledgment.required = showEditorial;
   packageField.hidden = customInquiry;
-  locationChoiceField.hidden = customInquiry;
-  locationCountField.hidden = customInquiry;
-  locationChoice.disabled = customInquiry;
-  locationCount.disabled = customInquiry;
-  if (customInquiry) {
-    packageChoice.value = showEvent ? 'Event Coverage - Custom Quote' : 'Custom Quote';
-  } else if (packageChoice.value === 'Event Coverage - Custom Quote' || packageChoice.value === 'Custom Quote') {
+  locationChoiceField.hidden = category !== 'Standard';
+  locationCountField.hidden = category !== 'Standard';
+  locationChoice.disabled = category !== 'Standard';
+  locationCount.disabled = category !== 'Standard';
+  if (category === 'Events' || category === 'Special' || (category === 'Standard' && selectedType === 'Other')) {
+    packageChoice.value = 'Custom Quote';
+  } else if (category === 'Editorial' && !editorialPackageOptions.some(([value]) => value === packageChoice.value)) {
+    packageChoice.value = '';
+  } else if (category === 'Standard' && !standardPackageOptions.some(([value]) => value === packageChoice.value)) {
     packageChoice.value = '';
   }
   updateDepositEstimate();
 }
-shootTypeChoice.addEventListener('change', updateConditionalInquiryFields);
-const locationChoice = document.getElementById('location-choice');
-const locationCount = document.getElementById('location-count');
-const depositEstimate = document.getElementById('deposit-estimate');
-const packagePrices = {
+bookingCategoryChoice.addEventListener('change',updateCategoryOptions);
+shootTypeChoice.addEventListener('change',updateConditionalInquiryFields);
+
+const standardPackagePrices = {
   'Quick Shoot - $50': {price:50, locations:1, details:'30-minute session · 3 edited photos · 1 location · 1 look'},
   'NFMS Session - $75': {price:75, locations:1, details:'45-minute session · 7 edited photos · 1 location · 1 look'},
   'Standard Session - $100': {price:100, locations:1, details:'1-hour session · 15 edited photos · 1 location · up to 2 looks'},
   'Premium Session - $150': {price:150, locations:2, details:'1.5-hour session · 25 edited photos · up to 2 locations · up to 3 looks'},
   'Full Session - $200': {price:200, locations:2, details:'2-hour session · 40 edited photos · up to 2 locations · up to 4 looks'}
 };
-const money = amount => '$' + amount.toFixed(2).replace(/\.00$/, '');
+const editorialPackagePrices = {
+  'Editorial Mini - $100': {price:100, details:'Up to 45 minutes · 1 creative concept · 1 outfit · 5 professionally edited images · basic creative direction'},
+  'Editorial Standard - $175': {price:175, details:'Up to 1 hour · 1 developed concept · up to 2 outfits · 10 professionally edited images · creative direction and posing guidance · concept planning'},
+  'Editorial Premium - $250': {price:250, details:'Up to 1.5 hours · up to 2 concepts · up to 3 outfits · 20 professionally edited images · personalized moodboard · advanced creative direction'},
+  'Editorial Full Production - $400': {price:400, details:'Up to 3 hours · multiple concepts and setups · multiple outfits · 30+ professionally edited images · detailed creative planning · advanced artistic direction · production coordination'}
+};
+const money = amount => '$' + amount.toFixed(2).replace(/\\.00$/, '');
 function updateDepositEstimate() {
+  const category = bookingCategoryChoice.value;
+  const selectedType = shootTypeChoice.value;
   const selected = packageChoice.value;
   const fields = {
     base: document.getElementById('calc-base'),
@@ -1097,30 +1178,43 @@ function updateDepositEstimate() {
     balance: document.getElementById('calc-balance')
   };
   Object.values(fields).forEach(field => field.value = '');
-  if (shootTypeChoice.value === 'Events & Celebrations') {
-    depositEstimate.innerHTML = '<strong>Event Coverage — Custom Quote</strong><br>Coverage is tailored to your event type, schedule, location, guest count, and selected photography services. Share the event details above to receive a quote.';
+  if (!category || !selectedType) {
+    depositEstimate.textContent = 'Choose a category and photography service to see the relevant package or inquiry details.';
     return;
   }
-  if (shootTypeChoice.value === 'Commercial & Business Photography') {
-    depositEstimate.innerHTML = '<strong>Commercial &amp; Business Photography — Custom Quote</strong><br>Pricing is tailored to your business, requested photography services, image needs, intended usage, and whether you need one-time or recurring coverage. Share the details above to receive a quote.';
+  if (category === 'Events' || category === 'Special' || (category === 'Standard' && selectedType === 'Other')) {
+    const title = category === 'Events'
+      ? (selectedType === 'Events & Celebrations' ? 'Event Photography — Custom Quote' : 'Business & Branding Photography — Custom Quote')
+      : category === 'Special' ? selectedType + ' Photography — Custom Quote' : 'Custom Photography Request';
+    depositEstimate.innerHTML = '<strong>' + title + '</strong><br>' +
+      (category === 'Special'
+        ? 'Wedding and graduation coverage is quoted individually based on the occasion, schedule, location, coverage requested, and deliverables. Share your details above to receive a tailored quote.'
+        : category === 'Events' && selectedType === 'Events & Celebrations'
+          ? 'Event coverage is tailored to the event type, schedule, location, guest count, and requested services. Share the details above to receive a quote.'
+          : category === 'Events'
+            ? 'Business photography is tailored to your business, requested services, image needs, intended usage, and whether you need one-time or recurring coverage.'
+            : 'Share the details of your request to receive a custom quote.');
     return;
   }
+  const pkg = category === 'Editorial' ? editorialPackagePrices[selected] : standardPackagePrices[selected];
   if (!selected) {
-    depositEstimate.textContent = 'Select a preferred package to see your price estimate, any eligible discount, and the 50% booking retainer.';
+    depositEstimate.textContent = category === 'Editorial'
+      ? 'Choose an editorial package to see its inclusions, estimated total, and 50% booking retainer.'
+      : 'Choose a standard package to see its price estimate, any eligible discount, and the 50% booking retainer.';
     return;
   }
-  const pkg = packagePrices[selected];
   if (!pkg) {
-    depositEstimate.innerHTML = '<strong>Custom quote required.</strong> Event coverage and other custom requests are priced according to the event, coverage time, location, and services requested. Submit your inquiry and NFMS Photography will follow up.';
+    depositEstimate.innerHTML = '<strong>Custom quote required.</strong> Submit your inquiry and NFMS Photography will follow up with pricing.';
     return;
   }
   const base = pkg.price;
-  const discount = locationChoice.value.startsWith("Photographer's location") ? base * 0.20 : 0;
-  const requestedLocations = locationCount.value === '' ? pkg.locations : Number(locationCount.value);
-  const extraLocations = Math.max(0, requestedLocations - pkg.locations);
+  const isStandard = category === 'Standard';
+  const discount = isStandard && locationChoice.value.startsWith("Photographer's location") ? base * 0.20 : 0;
+  const requestedLocations = isStandard ? (locationCount.value === '' ? pkg.locations : Number(locationCount.value)) : 0;
+  const extraLocations = Math.max(0, requestedLocations - (pkg.locations || 0));
   const locationFee = extraLocations * 25;
   const total = base - discount + locationFee;
-  const retainer = (base - discount) * 0.50;
+  const retainer = total * 0.50;
   const balance = total - retainer;
   fields.base.value = money(base);
   fields.discount.value = money(discount);
@@ -1129,27 +1223,28 @@ function updateDepositEstimate() {
   fields.retainer.value = money(retainer);
   fields.balance.value = money(balance);
   depositEstimate.innerHTML =
-    '<strong>Selected Package</strong><br>' +
-    pkg.details + '<br>' +
-    '<strong>Price Breakdown</strong><br>' +
-    'Package: ' + money(base) + '<br>' +
+    '<strong>' + (category === 'Editorial' ? 'Selected Editorial Package' : 'Selected Standard Package') + '</strong><br>' +
+    pkg.details + '<br><strong>Price: ' + money(base) + '</strong><br>' +
     (discount ? '20% photographer-selected location discount: −' + money(discount) + '<br>' : '') +
-    'Package includes up to ' + pkg.locations + ' location' + (pkg.locations === 1 ? '' : 's') + '.<br>' +
+    (isStandard ? 'Package includes up to ' + pkg.locations + ' location' + (pkg.locations === 1 ? '' : 's') + '.<br>' : '') +
     (locationFee ? 'Additional locations: ' + money(locationFee) + '<br>' : '') +
     '<strong>Estimated total: ' + money(total) + '</strong><br>' +
-    '50% non-refundable booking retainer: <strong>' + money(retainer) + '</strong><br>' +
+    '50% booking retainer: <strong>' + money(retainer) + '</strong><br>' +
     'Remaining balance: ' + money(balance) +
-    '<br><small>Additional locations are $25 each beyond the locations included in your package. Final details and availability are confirmed directly.</small>';
+    (isStandard ? '<br><small>Additional locations are $25 each beyond the locations included in your package. Final details and availability are confirmed directly.</small>' : '<br><small>Final details and availability are confirmed directly.</small>');
 }
-packageChoice.addEventListener('change', updateDepositEstimate);
+packageChoice.addEventListener('change',updateDepositEstimate);
 document.querySelectorAll('.package-link').forEach(link => {
-  link.addEventListener('click', () => {
+  link.addEventListener('click',() => {
+    const category = bookingCategoryChoice.value || 'Standard';
+    if (category !== 'Standard') return;
     packageChoice.value = link.dataset.package;
     updateDepositEstimate();
   });
 });
-locationChoice.addEventListener('change', updateDepositEstimate);
-locationCount.addEventListener('change', updateDepositEstimate);
+locationChoice.addEventListener('change',updateDepositEstimate);
+locationCount.addEventListener('change',updateDepositEstimate);
+updateCategoryOptions();
 
 const siteAudio = document.getElementById('site-audio');
 const musicTitle = document.getElementById('music-title');
