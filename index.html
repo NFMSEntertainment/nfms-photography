@@ -745,10 +745,10 @@
 
 .topbar .nav-logo-link{display:inline-flex;align-items:center;justify-content:flex-start;flex:0 0 auto;width:68px;min-width:68px;height:52px;line-height:0;letter-spacing:0}.topbar .nav-logo-link .nfms-nav-logo{display:block;width:100%;height:100%;max-height:52px;object-fit:contain}@media(max-width:520px){.topbar .nav-logo-link{width:54px;min-width:54px;height:40px}.topbar .nav-logo-link .nfms-nav-logo{max-height:40px}}
 
-    /* Spotify playlist embed — retain the existing fixed-player placement. */
-    .music-player.spotify-player{display:block!important;position:fixed!important;z-index:900!important;left:50%!important;right:auto!important;bottom:18px!important;top:auto!important;transform:translateX(-50%)!important;width:min(380px,calc(100% - 24px))!important;max-width:380px!important;height:152px!important;padding:0!important;overflow:hidden!important;border:0!important;border-radius:12px!important;background:transparent!important;box-shadow:0 10px 30px rgba(0,0,0,.45)!important}
-    .music-player.spotify-player iframe{display:block!important;width:100%!important;height:152px!important;border:0!important;border-radius:12px!important}
-    @media(max-width:520px){.music-player.spotify-player{bottom:10px!important;width:calc(100% - 20px)!important;max-width:380px!important;height:152px!important}}
+    /* Spotify playlist embed — compact black-and-gold player in the lower-left corner. */
+    .music-player.spotify-player{display:block!important;position:fixed!important;z-index:900!important;left:18px!important;right:auto!important;bottom:18px!important;top:auto!important;transform:none!important;width:min(340px,calc(100% - 36px))!important;max-width:340px!important;height:152px!important;padding:3px!important;overflow:hidden!important;border:1px solid #b99a62!important;border-radius:3px 16px 3px 16px!important;background:#100f0e!important;box-shadow:0 8px 28px rgba(0,0,0,.65)!important}
+    .music-player.spotify-player iframe{display:block!important;width:100%!important;height:152px!important;border:0!important;border-radius:2px 14px 2px 14px!important}
+    @media(max-width:520px){.music-player.spotify-player{left:12px!important;right:auto!important;bottom:12px!important;width:min(320px,calc(100% - 24px))!important;max-width:320px!important;height:152px!important}}
 </style>
 <link rel="stylesheet" href="site.css"><style>#pricing{display:none!important}body{padding-bottom:112px!important}.hero{min-height:760px;height:100svh;max-height:940px;background-image:linear-gradient(90deg,rgba(0,0,0,.84),rgba(0,0,0,.34)),linear-gradient(0deg,rgba(0,0,0,.62),transparent 50%),url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=2200&q=90')!important;background-position:center 35%;background-size:cover}
     /* Restore the framed portrait treatment in Meet the Photographer. */
@@ -1048,7 +1048,8 @@ window.onSpotifyIframeApiReady = function (IFrameAPI) {
   const options = {
     width: '100%',
     height: '152',
-    uri: 'spotify:playlist:0jfaNfmWF8uB0KS0AVluE6'
+    uri: 'spotify:playlist:0jfaNfmWF8uB0KS0AVluE6',
+    theme: 'dark'
   };
   IFrameAPI.createController(embedTarget, options, function (EmbedController) {
     // Attempt playback on each page load; browser autoplay policies may require visitor interaction.
