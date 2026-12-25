@@ -1164,7 +1164,7 @@ const editorialPackagePrices = {
   'Editorial Premium - $250': {price:250, details:'Up to 1.5 hours · up to 2 concepts · up to 3 outfits · 20 professionally edited images · personalized moodboard · advanced creative direction'},
   'Editorial Full Production - $400': {price:400, details:'Up to 3 hours · multiple concepts and setups · multiple outfits · 30+ professionally edited images · detailed creative planning · advanced artistic direction · production coordination'}
 };
-const money = amount => '$' + amount.toFixed(2).replace(/\\.00$/, '');
+const money = amount => '$' + amount.toFixed(2).replace(/\.00$/, '');
 function updateDepositEstimate() {
   const category = bookingCategoryChoice.value;
   const selectedType = shootTypeChoice.value;
