@@ -1134,11 +1134,12 @@ function updateConditionalInquiryFields() {
   setPanelEnabled(specialInquiryFields,showSpecial);
   setPanelEnabled(editorialDisclaimer,showEditorial);
   if (editorialAcknowledgment) editorialAcknowledgment.required = showEditorial;
-  packageField.hidden = customInquiry;
-  locationChoiceField.hidden = category !== 'Standard';
-  locationCountField.hidden = category !== 'Standard';
-  locationChoice.disabled = category !== 'Standard';
-  locationCount.disabled = category !== 'Standard';
+  packageField.hidden = !category || !selectedType || customInquiry;
+  packageChoice.disabled = !category || !selectedType || category === 'Events' || category === 'Special';
+  locationChoiceField.hidden = category !== 'Standard' || !selectedType;
+  locationCountField.hidden = category !== 'Standard' || !selectedType;
+  locationChoice.disabled = category !== 'Standard' || !selectedType;
+  locationCount.disabled = category !== 'Standard' || !selectedType;
   if (category === 'Events' || category === 'Special' || (category === 'Standard' && selectedType === 'Other')) {
     packageChoice.value = 'Custom Quote';
   } else if (category === 'Editorial' && !editorialPackageOptions.some(([value]) => value === packageChoice.value)) {
@@ -1236,8 +1237,11 @@ function updateDepositEstimate() {
 packageChoice.addEventListener('change',updateDepositEstimate);
 document.querySelectorAll('.package-link').forEach(link => {
   link.addEventListener('click',() => {
-    const category = bookingCategoryChoice.value || 'Standard';
-    if (category !== 'Standard') return;
+    if (bookingCategoryChoice.value && bookingCategoryChoice.value !== 'Standard') return;
+    bookingCategoryChoice.value = 'Standard';
+    updateCategoryOptions();
+    shootTypeChoice.value = 'Portraits';
+    updateConditionalInquiryFields();
     packageChoice.value = link.dataset.package;
     updateDepositEstimate();
   });
