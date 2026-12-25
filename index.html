@@ -1039,16 +1039,28 @@ body{padding-bottom:78px!important}
 </div></section>
 </main>
 <div class="music-player spotify-player" aria-label="NFMS ky Spotify playlist">
-  <iframe
-    title="NFMS ky on Spotify"
-    src="https://open.spotify.com/embed/playlist/0jfaNfmWF8uB0KS0AVluE6?utm_source=generator&amp;theme=0"
-    width="100%"
-    height="152"
-    frameborder="0"
-    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-    loading="lazy">
-  </iframe>
+  <div id="nfms-spotify-embed" title="NFMS ky on Spotify"></div>
 </div>
+<script>
+window.onSpotifyIframeApiReady = function (IFrameAPI) {
+  const embedTarget = document.getElementById('nfms-spotify-embed');
+  if (!embedTarget) return;
+  const options = {
+    width: '100%',
+    height: '152',
+    uri: 'spotify:playlist:0jfaNfmWF8uB0KS0AVluE6'
+  };
+  IFrameAPI.createController(embedTarget, options, function (EmbedController) {
+    // Attempt playback on each page load; browser autoplay policies may require visitor interaction.
+    try {
+      EmbedController.play();
+    } catch (error) {
+      // Keep the Spotify player available for manual playback if autoplay is blocked.
+    }
+  });
+};
+</script>
+<script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
 <footer><div class="wrap"><span class="brand">NFMS PHOTOGRAPHY</span><span class="nfms-tagline footer-tagline"><span class="nfms-tagline-line">Timeless <em>Images,</em></span><span class="nfms-tagline-line"><em>Authentic</em> Perspective.</span></span>© <span id="year"></span> NFMS Photography. All Rights Reserved.</div></footer>
 
 
@@ -1253,7 +1265,7 @@ locationChoice.addEventListener('change',updateDepositEstimate);
 locationCount.addEventListener('change',updateDepositEstimate);
 updateCategoryOptions();
 
-// Spotify's embedded playlist handles playback; it starts only when a visitor presses Play.
+// Spotify iFrame API attempts to start the NFMS ky playlist on each page load.
 updateConditionalInquiryFields();
 
 // Google Sheets review connection: paste the deployed Apps Script web-app URL here.
